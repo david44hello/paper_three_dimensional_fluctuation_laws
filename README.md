@@ -1,0 +1,25 @@
+# Bodineau and Derrida's (2004) Additivity Principle Holds for 3D KMP Heat Flow Between Reservoirs but Fails in Periodic Tubes
+
+**Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
+**Version:** `v1` (2026-12-29)  
+**Permanent record:** https://mathpreprints.org/KHWRF.LSLDG  
+**Preprint (Zenodo, v1):** https://doi.org/10.5281/zenodo.25746690  
+**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25746689
+
+## Abstract
+
+Macroscopic Fluctuation Theory assigns a cost to every rare current in a diffusive conductor. In one dimension the additivity principle of Bodineau and Derrida (2004) reduces this cost to a static minimization. We prove five variational laws in three dimensions. (1) For heat conduction in the Kipnis–Marchioro–Presutti (KMP) model, in a tube of any bounded Lipschitz cross-section between two reservoirs, additivity is exact: for every mean current and every period, the least cost over all time-periodic three-dimensional histories equals the area of the cross-section times the one-dimensional static cost. (2) In a KMP tube that is periodic along its axis and has a piecewise smooth wall, additivity fails. The least static cost of a large current $j$ is $(\theta LD^2/c)\ln|j|+O(1)$, where $L$ is the length, $D$ the diffusivity, $c\rho^2$ the mobility at density $\rho$, and $\theta$ the smallest corner angle of the cross-section ($\pi$ for a smooth wall). Moving droplets that shrink bring the time-dependent cost down to zero, and at constant diffusivity they do so for every mobility $c\rho^\alpha$ with $\alpha>3/2$. A bounded mobility rules this out. (3) For three or more reservoirs without a driving field, and with diffusivity and mobility proportional to one tensor, we prove a nonlinear upper bound on the cost of all terminal currents together, and for bounded mobility also a lower bound. Where a covariance matrix of these currents is defined, it has a lower bound that stays positive in directions in which the scalar thermodynamic uncertainty relation gives only zero. (4) We bound from below the covariance of the dipole moment of the current in curled driving fields, and we prove two-sided bounds on the static cost of a current in anisotropic media whose diffusivity and mobility are not proportional. (5) Among planar cross-sections with insulating walls and equal area, the disk has the largest threshold current for the static linear instability across the tube. Key consequences are tested by three-dimensional Monte Carlo simulations, two-dimensional Langevin simulations, and numerical solutions of the equations.
+
+## Contents
+
+- `paper/three_dimensional_fluctuation_laws_v1.pdf`: the paper (v1, 37 pages).
+- `paper/three_dimensional_fluctuation_laws_v1.tex`: its LaTeX source.
+- `paper/fig1_multiterminal_enclosures.pdf, paper/fig2_filamentation_szego_log_collapse.pdf, paper/fig3_uv_droplet_and_open_dirichlet.pdf, paper/fig4_curled_drive_and_anisotropic_dual.pdf`: the figures.
+- `SHA256SUMS`: checksums of the files.
+
+## License
+
+- The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+
+<!-- TIMESTAMP_PROOFS_START -->
+<!-- TIMESTAMP_PROOFS_END -->

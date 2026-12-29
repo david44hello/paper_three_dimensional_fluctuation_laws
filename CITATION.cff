@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you cite this preprint, please use the metadata below."
+title: "Bodineau and Derrida's (2004) Additivity Principle Holds for 3D KMP Heat Flow Between Reservoirs but Fails in Periodic Tubes"
+type: article
+authors:
+  - family-names: "Goel"
+    given-names: "Dave"
+    orcid: "https://orcid.org/0009-0008-7568-1943"
+version: "v1"
+date-released: 2026-12-29
+doi: "10.5281/zenodo.25746689"
+repository-code: "https://github.com/david44hello/paper_three_dimensional_fluctuation_laws"

@@ -1,0 +1,1237 @@
+
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage{graphicx,array,placeins,bm}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\allowdisplaybreaks
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.8}
+\hypersetup{
+  pdftitle={Bodineau and Derrida's (2004) Additivity Principle Holds for 3D KMP Heat Flow Between Reservoirs but Fails in Periodic Tubes},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[section]
+\newtheorem{openquestion}{Open Question}[section]
+\numberwithin{equation}{section}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\title[The additivity principle for 3D KMP heat flow]{Bodineau and Derrida's (2004) Additivity Principle Holds for 3D KMP Heat Flow Between Reservoirs but Fails in Periodic Tubes}
+\author{Dave Goel}
+\subjclass[2020]{Primary 82C22; Secondary 60F10, 82C70, 35A15}
+\keywords{macroscopic fluctuation theory, additivity principle, large deviations, Kipnis--Marchioro--Presutti model, current fluctuations, thermodynamic uncertainty relation, Moser--Trudinger--Onofri inequality, driven diffusive systems}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\xvec}{\mathbf{x}}
+\newcommand{\yvec}{\mathbf{y}}
+\newcommand{\zvec}{\mathbf{z}}
+\newcommand{\rvec}{\mathbf{r}}
+\newcommand{\evec}{\mathbf{e}}
+\newcommand{\nvec}{\mathbf{n}}
+\newcommand{\jvec}{\mathbf{j}}
+\newcommand{\Jvec}{\mathbf{J}}
+\newcommand{\Evec}{\mathbf{E}}
+\newcommand{\Dmat}{\mathbf{D}}
+\newcommand{\Amat}{\mathbf{A}}
+\newcommand{\Bmat}{\mathbf{B}}
+\newcommand{\Cmat}{\mathbf{C}}
+\newcommand{\Gmat}{\mathbf{G}}
+\newcommand{\Imat}{\mathbf{I}}
+\newcommand{\Mmat}{\mathbf{M}}
+\newcommand{\Qvec}{\mathbf{Q}}
+\newcommand{\Kvec}{\mathbf{K}}
+\newcommand{\qvec}{\mathbf{q}}
+\newcommand{\uvec}{\mathbf{u}}
+\newcommand{\vvec}{\mathbf{v}}
+\newcommand{\wvec}{\mathbf{w}}
+\newcommand{\mvec}{\mathbf{m}}
+\newcommand{\cvec}{\mathbf{c}}
+\newcommand{\sigmat}{\boldsymbol{\sigma}}
+\newcommand{\chimat}{\boldsymbol{\chi}}
+\newcommand{\Sigmat}{\boldsymbol{\Sigma}}
+\newcommand{\lamvec}{\boldsymbol{\lambda}}
+\newcommand{\alphavec}{\boldsymbol{\alpha}}
+\newcommand{\betavec}{\boldsymbol{\beta}}
+\newcommand{\gammavec}{\boldsymbol{\gamma}}
+\newcommand{\rhovec}{\boldsymbol{\rho}}
+\newcommand{\onevec}{\mathbf{1}}
+\newcommand{\Hdiv}{H_{\mathrm{div}}}
+\newcommand{\Pproj}{\mathbb{P}}
+\newcommand{\Iact}{\mathcal{I}}
+\newcommand{\PhiAP}{\Phi_{\mathrm{AP}}}
+\newcommand{\essinf}{\operatorname*{ess\,inf}}
+\newcommand{\esssup}{\operatorname*{ess\,sup}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\fint}{\mathop{\mathchoice{\,\rlap{-}\!\int}{\rlap{\hbox{$\scriptstyle-$}}\!\int}{\rlap{\hbox{$\scriptscriptstyle-$}}\!\int}{\rlap{\hbox{$\scriptscriptstyle-$}}\!\int}}\nolimits}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25746690}{December 29, 2026, 09:05 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/KHWRF.LSLDG}{mathpreprints.org/KHWRF.LSLDG}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Macroscopic Fluctuation Theory assigns a cost to every rare current in a diffusive conductor. In one dimension the additivity principle of Bodineau and Derrida (2004) reduces this cost to a static minimization. We prove five variational laws in three dimensions. (1)~For heat conduction in the Kipnis--Marchioro--Presutti (KMP) model, in a tube of any bounded Lipschitz cross-section between two reservoirs, additivity is exact: for every mean current and every period, the least cost over all time-periodic three-dimensional histories equals the area of the cross-section times the one-dimensional static cost. (2)~In a KMP tube that is periodic along its axis and has a piecewise smooth wall, additivity fails. The least static cost of a large current $j$ is $(\theta LD^2/c)\ln|j|+O(1)$, where $L$ is the length, $D$ the diffusivity, $c\rho^2$ the mobility at density $\rho$, and $\theta$ the smallest corner angle of the cross-section ($\pi$ for a smooth wall). Moving droplets that shrink bring the time-dependent cost down to zero, and at constant diffusivity they do so for every mobility $c\rho^\alpha$ with $\alpha>3/2$. A bounded mobility rules this out. (3)~For three or more reservoirs without a driving field, and with diffusivity and mobility proportional to one tensor, we prove a nonlinear upper bound on the cost of all terminal currents together, and for bounded mobility also a lower bound. Where a covariance matrix of these currents is defined, it has a lower bound that stays positive in directions in which the scalar thermodynamic uncertainty relation gives only zero. (4)~We bound from below the covariance of the dipole moment of the current in curled driving fields, and we prove two-sided bounds on the static cost of a current in anisotropic media whose diffusivity and mobility are not proportional. (5)~Among planar cross-sections with insulating walls and equal area, the disk has the largest threshold current for the static linear instability across the tube. Key consequences are tested by three-dimensional Monte Carlo simulations, two-dimensional Langevin simulations, and numerical solutions of the equations.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/KHWRF.LSLDG}{mathpreprints.org/KHWRF.LSLDG} and \href{https://github.com/david44hello/paper_three_dimensional_fluctuation_laws/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-29, 09:05 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25746690}{doi:10.5281/zenodo.25746690} (latest \href{https://doi.org/10.5281/zenodo.25746689}{25746689}) \textperiodcentered{} \href{https://github.com/david44hello/paper_three_dimensional_fluctuation_laws/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_three_dimensional_fluctuation_laws/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Introduction}\label{sec:intro}
+
+\suppressfloats[t]
+\begin{table}[t]
+\centering
+\caption{What was known, and what this paper proves. The exact hypotheses stand in the theorems.}
+\label{tab:known_new}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.41\textwidth}@{}}
+\toprule
+Setting & Known before & Proved here \\
+\midrule
+KMP tube between two reservoirs &
+The additivity principle, proposed for one-dimensional systems~\cite{BodineauDerrida2004}; a sufficient condition for time-independent optima~\cite{Bertini2015} that the convex KMP mobility does not satisfy &
+Additivity is exact in three dimensions among time-periodic histories, for every current, every period, and every bounded Lipschitz cross-section (Theorem~\ref{thm:filamentation}(4)) \\ \addlinespace
+Periodic tube &
+A zero-frequency threshold on the periodic torus~\cite{TizonEscamilla2017}; concentrated moving spikes of vanishing cost in the KMP model for $d\ge3$~\cite{Heydecker2026} &
+The static threshold for every cross-section; the static KMP cost $\theta_{\min}L_xD_0^2c_\sigma^{-1}\ln|j_*|+O(1)$ for piecewise smooth walls; at constant diffusivity, zero time-dependent cost for every mobility $c_\sigma\rho^\alpha$ with $\alpha>3/2$ (Theorem~\ref{thm:filamentation}(1)--(3)) \\ \addlinespace
+Three or more reservoirs &
+Reduction to one dimension for two terminals~\cite{Akkermans2013}; the linearized covariance~\cite{AgranovMeerson2017}; discrete networks~\cite{Vroylandt2019} &
+A nonlinear upper bound on the cost of all terminal currents together, for bounded mobility also a lower bound, and a covariance bound in all $M-1$ directions (Theorem~\ref{thm:multiterminal}) \\ \addlinespace
+Curled driving field &
+Localized vortex states in two dimensions~\cite{Gutierrez2021} &
+An upper bound on the cost of stopping all terminal currents, which eddies lower; a lower bound for the covariance of the dipole moment of the current; its exact value for a closed ball without a field at the density of largest mobility (Theorem~\ref{thm:curled}) \\ \addlinespace
+Anisotropic media &
+Isotropic media with proportional diffusivity and mobility~\cite{Akkermans2013} &
+The same static reduction for rough anisotropic coefficients if $\sigma''D\le\sigma'D'$, and two-sided bounds on the static cost when the two tensors are not proportional (Theorem~\ref{thm:nonprop}) \\ \addlinespace
+Shape of the conductor &
+The inequalities of Szeg\H{o} and Weinberger~\cite{Szego1954,Weinberger1956} and of P\'olya and Szeg\H{o}~\cite{PolyaSzego1951} &
+Among planar cross-sections with insulating walls and equal area, the disk has the largest threshold; bounds for bottlenecks and shells (Theorem~\ref{thm:isoperimetric}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A conductor between two reservoirs carries a typical current, and once in a while it carries a very different one. Macroscopic Fluctuation Theory (MFT)~\cite{Bertini2015,Bertini2005PRL,Bertini2006JSP,BodineauDerrida2004,BodineauDerrida2005} describes how unlikely this is. A density $\rho(\xvec,t)$ and a current $\jvec(\xvec,t)$ with $\partial_t\rho+\nabla\cdot\jvec=0$ have the cost
+\[
+  \Iact_{[0,T]}[\rho,\jvec]=\frac14\int_0^T\!\!\int_\Omega\bigl(\jvec-\Jvec_{\mathrm{hyd}}(\rho)\bigr)^\top\sigmat^{-1}\bigl(\jvec-\Jvec_{\mathrm{hyd}}(\rho)\bigr)\,d^3x\,dt,\qquad \Jvec_{\mathrm{hyd}}(\rho)=-\Dmat\nabla\rho+\sigmat\Evec,
+\]
+where $\Dmat$ is the diffusivity, $\sigmat$ the mobility, and $\Evec$ a driving field. The theory predicts that a large system follows this history with a probability that decays exponentially, with the cost as the rate. The cost of a mean current is the infimum of $\frac1T\Iact_{[0,T]}$ over all $T$-periodic histories that carry it, and its static cost is the infimum over the histories that do not depend on time. Two standard examples are the symmetric simple exclusion process (SSEP)~\cite{DerridaDoucotRoche2004,DerridaGerschenfeld2009}, with $\sigma(\rho)=\rho(1-\rho)$, and the Kipnis--Marchioro--Presutti (KMP) model of heat conduction~\cite{KMP1982,ZarfatyMeerson2016,MeersonSasorov2013}, with constant diffusivity $D_0$ and mobility $\sigma(\rho)=c_\sigma\rho^2$.
+
+In one dimension, Bodineau and Derrida~\cite{BodineauDerrida2004,BodineauDerrida2006JSP} proposed the additivity principle (AP): the best history does not depend on time, so the cost of a current follows from a static minimization. The principle can fail. On periodic rings, travelling waves can cost less than any static state, and this change of the optimal history is called a dynamical phase transition (DPT)~\cite{BodineauDerrida2005,EspigaresGarridoHurtado2013,BaekKafriLecomte2017}. A three-dimensional conductor has many more ways to carry a rare current. The heat can gather in a thin filament along a wall or a corner, it can travel in small droplets, and the current can form eddies. Does the static one-dimensional answer survive? We answer this question for the KMP model in tubes, and we prove related bounds for general conductors (Table~\ref{tab:known_new}).
+
+\subsection{Results}
+
+The main results concern the KMP model in tubes. We begin with them; the theorems themselves are ordered by setting.
+
+\smallskip
+\noindent\textbf{Between two reservoirs, additivity is exact.} Let the tube $[0,L_x]\times\Omega_\perp$ have insulating side walls and a cross-section $\Omega_\perp$ of area $A_\perp$, and let its ends be held at densities $\rho_a,\rho_b>0$. Let $\Phi_{\mathrm{1D}}^{\mathrm{open,KMP}}(j_*)$ be the least static cost per unit area of the current density $j_*$ in one dimension. For the KMP model we prove
+\[
+  \inf\,\frac1T\,\Iact_{[0,T]}[\rho,\jvec]=A_\perp\,\Phi_{\mathrm{1D}}^{\mathrm{open,KMP}}(j_*)\qquad\text{for every } j_*\in\R \text{ and every } T>0,
+\]
+where the infimum runs over all three-dimensional $T$-periodic histories with mean axial current density $j_*$ (Theorem~\ref{thm:filamentation}(4)). No filament, droplet, or wave is cheaper than a steady profile that varies only along the axis. The classical sufficient condition $\sigma''D\le\sigma'D'$ for time-independent optima~\cite[Eq.~(6.1)]{Bertini2015} does not apply here, because the KMP mobility is convex. The proof uses one function of the axial coordinate: the average $f(x)$ of $j_x/\rho$ over the slice at $x$ and over one period. Periodicity in time and the fixed end densities force $f(0)=j_*/\rho_a$ and $f(L_x)=j_*/\rho_b$ for every history. A completion of squares, or for small currents a supporting plane, with a weight taken from the one-dimensional optimum then bounds the cost from below by the one-dimensional value. Periodicity in time is needed: if the final density is free and the initial density costs nothing, the least cost at fixed $T$ is zero.
+
+\smallskip
+\noindent\textbf{In a periodic tube, additivity fails.} Now let the tube be periodic along its axis, with mean density $\rho_0$. The uniform state loses its static linear stability to modes that vary only across the tube at the current density
+\[
+  j_c^{\mathrm{3D}}=D(\rho_0)\sqrt{\frac{2\sigma(\rho_0)\lambda_2(\Omega_\perp)}{\sigma''(\rho_0)}}\qquad(\sigma''(\rho_0)>0),
+\]
+where $\lambda_2(\Omega_\perp)$ is the first positive Neumann eigenvalue of the cross-section. In the KMP model the heat gathers in a filament. If the wall is $C^2$, or piecewise $C^{1,\gamma}$ without cusps, the least static cost of a large current is
+\[
+  \Phi_{\mathrm{AP}}^{\mathrm{per,3D,KMP}}(j_*)=\frac{\theta_{\min}L_xD_0^2}{c_\sigma}\ln|j_*|+O(1)\qquad(|j_*|\to\infty),
+\]
+where $\theta_{\min}<\pi$ is the smallest corner angle of the cross-section; it is replaced by $\pi$ for a smooth wall and by $2\pi$ for a flat torus without walls. The logarithm belongs to three dimensions: the cross-section is two-dimensional, which is the critical dimension of the Moser--Trudinger--Onofri inequality~\cite{Moser1971,Onofri1982,ChangYang1988,Fontana1993,DingJostLiWang1999,Cianchi2005}. On a one-dimensional ring the static cost is quadratic in $j_*$, and in a two-dimensional strip it is linear (Remark~\ref{rem:strip}). Histories that depend on time do better still. A droplet of radius $\ell$ and mass proportional to $\ell$ carries the whole current at every instant, and its cost tends to zero with $\ell$. At constant diffusivity the time-dependent cost therefore vanishes for every current and every mobility $c_\sigma\rho^\alpha$ with $\alpha>3/2$, although the static KMP cost is positive for every $j_*\ne0$. If the mobility is bounded by $\sigma_{\max}$, this cannot happen: the cost is at least $Vj_*^2/(4\sigma_{\max})$ in a tube of volume $V$ (Theorem~\ref{thm:filamentation}(1)--(3)).
+
+\smallskip
+\noindent\textbf{Three or more reservoirs.} Let the diffusivity and the mobility be proportional to the same tensor, $\Dmat=D(\rho)\Amat(\xvec)$ and $\sigmat=\sigma(\rho)\Amat(\xvec)$. With $M$ reservoirs and no driving field, the currents $\Qvec=(Q_1,\dots,Q_M)$ through the ports sum to zero, so they span $M-1$ dimensions. We bound their joint cost from above, and for bounded mobility also from below, by quadratic forms in $\Qvec-\bar\Qvec$, where $\bar\Qvec$ is the stationary flux (Theorem~\ref{thm:multiterminal}). The lower bound holds for every time-dependent history. Where the covariance matrix $\Sigmat_Q$ of the currents is defined (Section~\ref{sec:setup}), it follows that $\Sigmat_Q\succeq2\Cmat_{\sigma(\bar\rho)}$, with the conductance matrix $\Cmat_{\sigma(\bar\rho)}$ of the stationary mobility. The thermodynamic uncertainty relation (TUR)~\cite{GingrichHorowitz2016,Dechant2019JPA,DechantSasa2021} in its scalar form gives, out of equilibrium ($\bar\Qvec\ne\mathbf{0}$), a matrix of rank one, which is zero in the $M-2$ directions orthogonal to $\bar\Qvec$. Our bound is positive there. The covariance $2\Gmat_{\sigma(\bar\rho)}$ of the linearized theory~\cite{AgranovMeerson2017} is at least as large as our bound; new is the nonlinear bound on the cost from which ours follows (Remark~\ref{rem:thm1_prior}).
+
+\smallskip
+\noindent\textbf{Eddies, anisotropy, and shape.} A curled driving field can sustain eddies that carry no current through the ports. They lower our upper bound on the cost of stopping all terminal currents below the cost of the stationary density without any current. They also give the current a dipole moment, whose covariance we bound from below (Theorem~\ref{thm:curled}). For two terminals we extend the static reduction to one dimension of Akkermans et al.~\cite{Akkermans2013} to rough anisotropic coefficients if $\sigma''D\le\sigma'D'$, as in the SSEP; otherwise we prove the upper bound. When diffusivity and mobility are not proportional, we prove two-sided bounds on the static cost (Theorem~\ref{thm:nonprop}). Finally, among planar cross-sections with insulating walls and equal area, the disk has the largest threshold $j_c^{\mathrm{3D}}$ (Theorem~\ref{thm:isoperimetric}).
+
+\smallskip
+All results are theorems about the MFT cost functional; we do not derive this functional from the microscopic models. Theorems~\ref{thm:multiterminal}, \ref{thm:curled}(1), and~\ref{thm:nonprop} hold with the same proofs in every dimension $d\ge2$, except for the curl criterion in Theorem~\ref{thm:nonprop}(2); we state them for $d=3$. Section~\ref{sec:setup} fixes the setting, Sections~\ref{sec:thm1}--\ref{sec:thm5} state the five theorems, Section~\ref{sec:numerics} tests their consequences numerically, and Section~\ref{sec:discussion} discusses their limits and open questions. The proofs stand in Appendix~\ref{app:proofs}, and the numerical methods in Appendix~\ref{sec:methods}.
+
+\subsection{Related work}
+
+Akkermans, Bodineau, Derrida, and Shpielberg~\cite{Akkermans2013} showed that for two terminals, without a bulk field ($\Evec\equiv\mathbf{0}$), and with proportional isotropic transport ($\Dmat=D(\rho)\Imat$, $\sigmat=\sigma(\rho)\Imat$), the cumulant generating function of the current in $d$ dimensions is the one-dimensional one multiplied by the electrostatic capacitance of the domain. Shpielberg and Akkermans~\cite{ShpielbergAkkermans2016} added a Le~Chatelier criterion for dynamical phase transitions, and Becker, Nelissen, and Cleuren~\cite{Becker2015} tested the prediction on finite lattices. For several absorbers, Agranov and Meerson~\cite{AgranovMeerson2017} derived the Gaussian covariance matrix $2\Gmat_{\sigma(\bar\rho)}$ of the linearized theory, with $(\Gmat_{\sigma(\bar\rho)})_{ab}=\int_\Omega\sigma(\bar\rho)\nabla h_a\cdot\Amat\nabla h_b\,d^3x$ in the notation of Section~\ref{sec:thm1} (their Eq.~(41)). Vroylandt, Lacoste, and Verley~\cite{Vroylandt2019} established an ordered hierarchy of covariance bounds for discrete networks (their Eq.~(19)). Bodineau and Derrida~\cite{BodineauDerrida2026} recently studied several reservoirs with weak contacts. For spherical contacts of mesoscopic radius $R_i$, $1/L\ll R_i\ll1$ on a lattice of linear size $L$, they propose an additivity principle in dimension $d\ge3$ in which the reservoirs are coupled only through one bulk density. We treat contacts of macroscopic size.
+
+A weak additivity principle was formulated in $d$ dimensions~\cite{PerezEspigares2016}. In two dimensions, simulations and theory have found symmetry-breaking transitions of the current vector, among them jammed density waves, condensates, and localized vortex states~\cite{TizonEscamilla2017,Gutierrez2021,HurtadoGarrido2009,Hurtado2014Review,Hurtado2026SciPost}.
+
+During the preparation and submission of this manuscript, we learned that Heydecker~\cite{Heydecker2026} also proved that concentrated moving spikes cost nothing in the periodic KMP model in three dimensions. Our result was found independently, and goes much farther: it covers a whole range of mobilities, gives the static cost of large currents, and computes exactly the cost that two reservoirs restore for time-periodic histories. Specifically, Heydecker considers the KMP process on the torus in dimension $d\ge3$ and shows that every relaxed trajectory of constant energy with a positive lower bound is a limit of smooth paths whose dynamic cost tends to zero (Theorem~2(iii) and Proposition~4.4 there). In Theorem~\ref{thm:filamentation}(3) we prescribe the mean current at every instant and give explicit time-periodic droplets. We cover, at constant diffusivity, every mobility $c_\sigma\rho^\alpha$ with $\alpha>3/2$, whereas Heydecker treats the KMP model, which is the case $\alpha=2$. Our logarithmic static law, our exact result between reservoirs, and Theorems~\ref{thm:multiterminal}, \ref{thm:curled}, \ref{thm:nonprop}, and~\ref{thm:isoperimetric} have no counterpart in that paper. It goes farther than ours in another direction: it proves a large-deviation lower bound for the microscopic process on regular paths, and it constructs singular trajectories of finite rate in dimensions one and two. It also remarks (Section~1.5.1) that the mechanism remains the same with Dirichlet boundary conditions. This does not contradict our exact result between reservoirs, which concerns time-periodic histories; Remark~\ref{rem:heydecker} explains why.
+
+\section{Setting and Standing Assumptions}
+\label{sec:setup}
+
+\subsection{Canonical Action Functional and Microscopic Einstein Convention}
+Let $\Omega \subset \R^3$ be a connected, bounded Lipschitz domain (or, in Theorem~\ref{thm:filamentation}, a periodic-in-$x$ cylinder $\T_{L_x}\times\Omega_\perp$ with $L_x > 0$). A macroscopic density field $\rho(\xvec,t) \in I_\rho$ (where $I_\rho \subset \R$ is an open interval, e.g.\ $I_\rho = (0,1)$ for exclusion models and $I_\rho = (0,\infty)$ for KMP-class heat conduction models) and a vector current field $\jvec(\xvec,t) \in \R^3$ satisfy exact local mass/energy conservation
+\begin{equation}
+  \partial_t \rho + \nabla\cdot\jvec = 0 \qquad \text{in } \Omega \times (0,T),
+\end{equation}
+with hydrodynamic constitutive current
+\begin{equation}
+  \Jvec_{\mathrm{hyd}}(\rho) := -\Dmat(\xvec,\rho)\nabla\rho + \sigmat(\xvec,\rho)\Evec(\xvec),
+\end{equation}
+where $\Dmat(\xvec,\rho),\sigmat(\xvec,\rho) \in \R^{3\times 3}_{\mathrm{sym}}$ are symmetric positive-definite diffusivity and mobility tensors and $\Evec \in L^2(\Omega;\R^3)$ is an external driving field.
+
+Throughout this work we adopt the canonical $\frac{1}{4}\sigmat^{-1}$ MFT action functional~\cite{Bertini2015,BodineauDerrida2004}:
+\begin{equation}
+  \Iact_{[0,T]}[\rho,\jvec] := \frac{1}{4}\int_0^T\int_\Omega \bigl(\jvec - \Jvec_{\mathrm{hyd}}(\rho)\bigr)^\top \sigmat(\xvec,\rho)^{-1} \bigl(\jvec - \Jvec_{\mathrm{hyd}}(\rho)\bigr)\,d^3x\,dt.
+  \label{eq:mft_action}
+\end{equation}
+\begin{remark}[Conventions and the microscopic Einstein relation]
+\label{rem:einstein}
+In Bertini et al.~\cite{Bertini2015} (Section~II.A, Eqs.~(2.2), (2.4), and~(2.8)), the hydrodynamic current is written $\Jvec = -\Dmat\nabla\rho + \chimat\Evec$ and the MFT action is $\Iact = \frac{1}{4}\int (\jvec-\Jvec)^\top\chimat^{-1}(\jvec-\Jvec)\,d^3x\,dt$, so our mobility tensor $\sigmat$ coincides identically with their mobility $\chimat$, while the corresponding fluctuating-hydrodynamics Langevin noise covariance is $2\sigmat = 2\chimat$. Under the local-equilibrium Einstein relation $\Dmat(\xvec,\rho) = \sigmat(\xvec,\rho)f''(\rho)$ (for equilibrium free-energy density $f(\rho)$ and lattice spacing $a=1$):
+\begin{itemize}
+  \item \textbf{3D SSEP} (jump rate $r=1$ per directed nearest-neighbor bond, $I_\rho=(0,1)$): $D(\rho)=1$, compressibility $\kappa(\rho)=\rho(1-\rho)$, hence $\sigma(\rho) = \rho(1-\rho)$ with $\sigma_{\max} = \frac{1}{4}$ (and Langevin noise amplitude $2\sigma = 2\rho(1-\rho)$).
+  \item \textbf{3D KMP} (energy-redistribution rate $r$ per undirected nearest-neighbor bond, $I_\rho=(0,\infty)$): $D(\rho) = D_0 = r/2$, compressibility $\kappa(\rho) = \rho^2$, hence $\sigma(\rho) = c_\sigma\rho^2$ with $c_\sigma = D_0 = r/2$ (so $r=1 \Rightarrow D_0=c_\sigma=\frac{1}{2}$ and $r=2 \Rightarrow D_0=c_\sigma=1$, while the Langevin noise amplitude is $2\sigma = r\rho^2$).
+  \item \textbf{Non-proportional media (Theorem~\ref{thm:nonprop}):} When $\Dmat(\xvec,\rho)=D(\rho)\Amat_D(\xvec)$ and $\sigmat(\xvec,\rho)=\sigma(\rho)\Amat_\sigma(\xvec)$ with $\Amat_D \neq c\Amat_\sigma$, the tensors represent a generalized/phenomenological fluctuating-hydrodynamics model in which diffusivity and mobility anisotropies are specified independently.
+\end{itemize}
+All theorems below are stated parametrically in general $(\Dmat,\sigmat)$ (and arbitrary positive $(D_0,c_\sigma)$ for the quadratic-mobility KMP class), ensuring exact invariance across conventions.
+\end{remark}
+
+\subsection{Boundary Partition, Separated Ports, and Admissible Function Spaces}
+In boundary-driven configurations (Theorems~\ref{thm:multiterminal}, \ref{thm:filamentation}(4), \ref{thm:curled}, \ref{thm:nonprop}, and~\ref{thm:isoperimetric}(2)--(3)), the boundary $\partial\Omega$ is partitioned into $M \ge 2$ pairwise disjoint reservoir ports and an insulating wall:
+\begin{equation}
+  \partial\Omega = \Bigl(\bigsqcup_{a=1}^M \Gamma_a\Bigr) \sqcup \Gamma_0, \qquad \Gamma_D := \bigcup_{a=1}^M \Gamma_a,
+\end{equation}
+satisfying the \emph{separated-port hypothesis}: each $\Gamma_a \subset \partial\Omega$ is relatively open with positive surface measure $\mathcal{H}^2(\Gamma_a) > 0$ and surface-measure-zero relative boundary $\mathcal{H}^2(\partial_{\partial\Omega}\Gamma_a) = 0$, and the port closures are strictly separated, $\dist(\overline{\Gamma}_a,\overline{\Gamma}_b) > 0$ for all $a \neq b$. Port separation guarantees the existence of smooth lifting functions equal to $1$ near $\overline{\Gamma}_a$ and $0$ near $\bigcup_{b\neq a}\overline{\Gamma}_b$, preventing the infinite Dirichlet energy caused by touching Dirichlet patches.
+
+We denote the mixed Sobolev spaces~\cite{Evans2010,GiraultRaviart1986,Temam2001}
+\begin{align}
+  H^1_{\Gamma_D}(\Omega) &:= \{v \in H^1(\Omega) : \operatorname{tr}(v)|_{\Gamma_D} = 0\}, \\
+  H_{\mathrm{div},\Gamma_0}(\Omega) &:= \Bigl\{\uvec \in H(\mathrm{div};\Omega) : \int_\Omega \bigl(\uvec\cdot\nabla\varphi + (\nabla\cdot\uvec)\varphi\bigr)\,d^3x = 0 \;\;\forall \varphi \in H^1_{\Gamma_D}(\Omega)\Bigr\},
+\end{align}
+and $H_{\mathrm{div},0}(\Omega) := \{\uvec \in H_{\mathrm{div},\Gamma_0}(\Omega) : \nabla\cdot\uvec = 0 \text{ a.e.\ in }\Omega\}$.
+
+For $\Dmat(\xvec,\rho) = D(\rho)\Amat(\xvec)$ with $D \in C^0(I_\rho)$ strictly positive and locally integrable, let $K(\rho) := \int_{\rho_{\mathrm{ref}}}^\rho D(s)\,ds$ be the strictly increasing Kirchhoff transform; in this factorized setting, the diffusive term $-\Dmat(\xvec,\rho)\nabla\rho$ in $\Jvec_{\mathrm{hyd}}(\rho)$ is understood in Kirchhoff form $-\Amat(\xvec)\nabla K(\rho) \in L^2(0,T; L^2(\Omega;\R^3))$. Given fixed reservoir densities $\bar\rho_a \in I_\rho$ ($a=1,\dots,M$) and the harmonic port lifting $K(\bar\rho) := \sum_{a=1}^M K(\bar\rho_a) h_a$ (defined formally in Theorem~\ref{thm:multiterminal}(1), so $K(\rho(\cdot,t)) - K(\bar\rho) \in H^1_{\Gamma_D}(\Omega)$ is equivalent to $\operatorname{tr}(K(\rho(\cdot,t)))|_{\Gamma_a} = K(\bar\rho_a)$), a trajectory $(\rho,\jvec)$ on $\Omega\times[0,T]$ is \emph{admissible} if $\rho(\xvec,t) \in I_\rho$ a.e.\ with $K(\rho(\cdot,t)) - K(\bar\rho) \in L^2(0,T; H^1_{\Gamma_D}(\Omega))$, $\rho \in C([0,T]; L^2(\Omega))$, $\jvec \in L^2(0,T; L^2(\Omega;\R^3))$ with $\Iact_{[0,T]}[\rho,\jvec] < \infty$, and weak continuity holds:
+\begin{equation}
+  \int_0^T\int_\Omega (\rho\,\partial_t\varphi + \jvec\cdot\nabla\varphi)\,d^3x\,dt = \int_\Omega \bigl[\rho(T)\varphi(T) - \rho(0)\varphi(0)\bigr]\,d^3x \qquad \forall \varphi \in C^1\bigl([0,T]; H^1_{\Gamma_D}(\Omega)\bigr).
+\end{equation}
+Static admissible pairs satisfy $\partial_t\rho \equiv 0$ and $\jvec \in H_{\mathrm{div},0}(\Omega)$, with static action rate $\Iact_{\mathrm{AP}}[\rho,\jvec] := \frac{1}{T}\Iact_{[0,T]}[\rho,\jvec] = \frac{1}{4}\int_\Omega (\jvec - \Jvec_{\mathrm{hyd}}(\rho))^\top\sigmat(\xvec,\rho)^{-1}(\jvec - \Jvec_{\mathrm{hyd}}(\rho))\,d^3x$. (On port-free domains such as closed boxes and periodic tubes $\Gamma_D = \emptyset$, admissibility replaces $H^1_{\Gamma_D}(\Omega)$ by $H^1(\Omega)$ with $K(\rho)\in L^2(0,T; H^1(\Omega))$ and fixed total mass $\fint_\Omega\rho = \rho_0$.) For any separated-port smooth lifting $\chi_a \in C^\infty(\overline{\Omega})$ equal to $1$ on a neighborhood of $\overline{\Gamma}_a$ and $0$ on a neighborhood of $\bigcup_{b\neq a}\overline{\Gamma}_b$, the weak terminal flux of $\uvec \in H_{\mathrm{div},\Gamma_0}(\Omega)$ is defined by the distributional normal-trace pairing
+\begin{equation}
+  Q_a^{\mathrm{weak}}(\uvec) := \langle \gamma_n\uvec,\, \operatorname{tr}\chi_a\rangle_{\partial\Omega} = \int_\Omega \bigl(\uvec\cdot\nabla\chi_a + (\nabla\cdot\uvec)\chi_a\bigr)\,d^3x,
+\end{equation}
+which is independent of the choice of lifting $\chi_a$, reduces to $\int_{\Gamma_a}\uvec\cdot\nvec\,dS$ whenever $\gamma_n\uvec \in L^1(\partial\Omega)$ with $\gamma_n\uvec = 0$ $\mathcal{H}^2$-a.e.\ on $\Gamma_0$ (since $\chi_a\equiv 1$ on $\Gamma_a$ and $\chi_a\equiv 0$ on $\Gamma_{b\neq a}$), and equals $\int_\Omega \nabla h_a\cdot\uvec\,d^3x$ identically for every $\uvec \in H_{\mathrm{div},0}(\Omega)$ (since $h_a - \chi_a \in H^1_{\Gamma_D}(\Omega)$). On any time-dependent admissible trajectory $(\rho,\jvec)$ over $[0,T]$, testing weak continuity against time-independent $\varphi \in H^1_{\Gamma_D}(\Omega)$ shows that the \emph{time-averaged current}
+\begin{equation}
+  \bar\jvec_T(\xvec) := \frac{1}{T}\int_0^T \jvec(\xvec,t)\,dt \in H_{\mathrm{div},\Gamma_0}(\Omega)
+\end{equation}
+always lies in $H_{\mathrm{div},\Gamma_0}(\Omega)$ with weak divergence $\nabla\cdot\bar\jvec_T = -[\rho(\cdot,T)-\rho(\cdot,0)]/T \in L^2(\Omega)$ (without assuming $\jvec(\cdot,t) \in H(\mathrm{div};\Omega)$ for a.e.\ $t$). Consequently, the weak terminal flux $Q_a^{\mathrm{weak}}(\bar\jvec_T)$ is well-defined at every $T > 0$ and satisfies $Q_a^{\mathrm{bulk}} := \int_\Omega \nabla h_a\cdot\bar\jvec_T\,d^3x = Q_a^{\mathrm{weak}}(\bar\jvec_T) + \frac{1}{T}\int_\Omega h_a[\rho(\cdot,T)-\rho(\cdot,0)]\,d^3x$.
+
+The static Additivity Principle (AP) rate function and the lower/upper long-time variational rate envelopes over \emph{$T$-periodic admissible trajectories} $\rho(\cdot,T)=\rho(\cdot,0)$ (with conserved total mass $\fint_\Omega\rho = \rho_0$ on closed boxes and periodic tubes, so that $\nabla\cdot\bar\jvec_T = 0$ and $Q_a^{\mathrm{bulk}} = Q_a^{\mathrm{weak}}(\bar\jvec_T)$ identically at every finite $T>0$, and every static admissible competitor is automatically $T$-periodic without requiring any connection lemma) are defined by
+\begin{align}
+  \PhiAP(\Qvec) &:= \inf_{\substack{\text{static }(\rho,\jvec)\\ \Qvec^{\mathrm{bulk}}(\jvec)=\Qvec}} \frac{1}{T}\Iact_{[0,T]}[\rho,\jvec], \notag\\
+  \underline{\Phi}(\Qvec) &:= \liminf_{T\to\infty}\frac{1}{T}\inf_{\substack{T\text{-per.}\\ \Qvec^{\mathrm{bulk}}=\Qvec}}\Iact_{[0,T]}[\rho,\jvec] \;\le\; \overline{\Phi}(\Qvec) := \limsup_{T\to\infty}\frac{1}{T}\inf_{\substack{T\text{-per.}\\ \Qvec^{\mathrm{bulk}}=\Qvec}}\Iact_{[0,T]}[\rho,\jvec] \;\le\; \PhiAP(\Qvec).
+\end{align}
+(All trajectory-wide lower bounds in Theorems~\ref{thm:multiterminal}(2), \ref{thm:filamentation}(3), and~\ref{thm:curled}(3) remain valid even for arbitrary non-periodic finite-$T$ admissible trajectories.) Whenever the limit $\Phi(\Qvec) := \underline{\Phi}(\Qvec) = \overline{\Phi}(\Qvec)$ exists, we write $\Phi(\Qvec)$ and define its Legendre--Fenchel dual (variational scaled cumulant generating function, SCGF) $\mu(\lamvec) := \sup_{\Qvec\in V_0}[\lamvec^\top\Qvec - \Phi(\Qvec)]$~\cite{Bertini2015,Rockafellar1970} (whose Hessian $\Sigmat_Q := \nabla^2\mu(\mathbf{0})$ when $\mu$ is $C^2$ at $\mathbf{0}$ defines the variational MFT covariance matrix; identifying it with the limiting microscopic current covariance requires separate justification for interchanging differentiation with the macroscopic scaling limit; all variational bounds below apply directly to $\underline{\Phi}, \overline{\Phi}$ and to $\underline{\mu}(\lamvec) := \sup_{\Qvec\in V_0}[\lamvec^\top\Qvec - \overline{\Phi}(\Qvec)]$, $\overline{\mu}(\lamvec) := \sup_{\Qvec\in V_0}[\lamvec^\top\Qvec - \underline{\Phi}(\Qvec)]$).
+
+\section{Theorem 1: Multi-Terminal 3D Nonlinear MFT Enclosures}
+\label{sec:thm1}
+
+In continuum MFT, measuring instantaneous particle flux across a sharp $(d-1)$-dimensional Dirichlet boundary patch $\Gamma_a$ produces a short-time ultraviolet variance divergence. Defining terminal fluxes via the $\Amat$-harmonic bulk weight $\nabla h_a$ removes this short-time UV singularity at every $T > 0$ while coinciding identically with the weak terminal flux $Q_a^{\mathrm{weak}}(\bar\jvec_T)$ for all static and $T$-periodic trajectories and asymptotically for all long-time trajectories whose weighted endpoint mass variation vanishes ($\frac{1}{T}\int_\Omega h_a[\rho(\cdot,T)-\rho(\cdot,0)]\,d^3x \to 0$ as $T\to\infty$).
+
+\begin{theorem}[Multi-Terminal 3D Nonlinear MFT Enclosures and Foliation Breakdown]
+\label{thm:multiterminal}
+Let $\Omega \subset \R^3$ be a connected, bounded Lipschitz domain satisfying the separated-port hypothesis with $M \ge 2$ reservoirs at densities $\bar\rho_a \in I_\rho$ ($a=1,\dots,M$) and $\Evec \equiv \mathbf{0}$. Let $\Dmat(\xvec,\rho) = D(\rho)\Amat(\xvec)$ and $\sigmat(\xvec,\rho) = \sigma(\rho)\Amat(\xvec)$, where $\Amat \in L^\infty(\Omega;\R^{3\times 3}_{\mathrm{sym}})$ satisfies $\lambda_-\Imat \preceq \Amat(\xvec) \preceq \lambda_+\Imat$ a.e.\ ($0<\lambda_-\le\lambda_+<\infty$), $D \in C^0(I_\rho)$ is positive and locally integrable, and $\sigma \in C^0(I_\rho)$ is strictly positive. Let $h_a \in H^1(\Omega)$ ($a=1,\dots,M$) be the unique weak $\Amat$-harmonic basis functions satisfying $\nabla\cdot(\Amat\nabla h_a)=0$ in $\Omega$, $\operatorname{tr}(h_a)|_{\Gamma_b}=\delta_{ab}$, and $(\Amat\nabla h_a)\cdot\nvec|_{\Gamma_0}=0$; let $(\Cmat_{\Amat})_{ab} := \int_\Omega \nabla h_a\cdot\Amat\nabla h_b\,d^3x$ be the $M\times M$ Maxwell conductance matrix; and let $V_0 := \{\qvec \in \R^M : \onevec^\top\qvec = 0\}$ with $\onevec := (1,\dots,1)^\top$. Define the bulk-harmonic-weighted terminal flux vector
+\begin{equation}
+  Q_a^{\mathrm{bulk}} := \frac{1}{T}\int_0^T\int_\Omega \nabla h_a \cdot \jvec\,d^3x\,dt \qquad (a=1,\dots,M).
+  \label{eq:qbulk}
+\end{equation}
+Then:
+\begin{enumerate}
+  \item \textbf{(Zero-sum conservation and exact stationary flux)} For every $T > 0$ and every admissible trajectory $(\rho,\jvec)$, $\Qvec^{\mathrm{bulk}} \in V_0$ identically (and $Q_a^{\mathrm{bulk}} = Q_a^{\mathrm{weak}}(\bar\jvec_T)$ for every static or $T$-periodic trajectory). The unique stationary density $\bar\rho \in H^1(\Omega)$ satisfies $K(\bar\rho(\xvec)) = \sum_{a=1}^M K(\bar\rho_a) h_a(\xvec) \in [\min_a K(\bar\rho_a), \max_a K(\bar\rho_a)]$, with stationary current $\bar\Jvec := -\Amat\nabla K(\bar\rho)$ and exact stationary mean flux $\bar\Qvec = -\Cmat_{\Amat}\Kvec(\bar\rhovec) \in V_0$, where $\Kvec(\bar\rhovec) := (K(\bar\rho_1),\dots,K(\bar\rho_M))^\top$. Moreover, $\ker(\Cmat_{\Amat}) = \spn\{\onevec\}$ and $\ran(\Cmat_{\Amat}) = V_0$.
+  \item \textbf{(Trajectory-wide Kirchhoff--Maxwell lower bound)} If $\sigma_{\max} := \sup_{\rho \in I_\rho}\sigma(\rho) < \infty$ (e.g.\ SSEP with $\sigma_{\max} = \frac{1}{4}$), then for every $T > 0$ and every admissible space-time trajectory $(\rho,\jvec)$ (including arbitrary time-dependent dynamical phase transitions),
+  \begin{equation}
+    \frac{1}{T}\Iact_{[0,T]}[\rho,\jvec] \;\ge\; \frac{1}{4\sigma_{\max}}\bigl(\Qvec^{\mathrm{bulk}} - \bar\Qvec\bigr)^\top \Cmat_{\Amat}^+ \bigl(\Qvec^{\mathrm{bulk}} - \bar\Qvec\bigr),
+    \label{eq:thm1_lower}
+  \end{equation}
+  where $\Cmat_{\Amat}^+$ is the Moore--Penrose pseudoinverse of $\Cmat_{\Amat}$.
+  \item \textbf{(Universal stationary-mobility upper bound and $(M-1)$-dimensional covariance floor)} Without requiring $\sigma$ to be bounded (valid for all positive $\sigma \in C^0(I_\rho)$, including KMP), let $\Bmat(\xvec) := \sigma(\bar\rho(\xvec))\Amat(\xvec)$ and let $\Cmat_{\sigma(\bar\rho)}$ be its $M\times M$ conductance matrix. Then for every $\Qvec \in V_0$ and every $\lamvec \in \R^M$,
+  \begin{equation}
+    \underline{\Phi}(\Qvec) \;\le\; \overline{\Phi}(\Qvec) \;\le\; \PhiAP(\Qvec) \;\le\; \frac{1}{4}(\Qvec - \bar\Qvec)^\top \Cmat_{\sigma(\bar\rho)}^+ (\Qvec - \bar\Qvec), \qquad \underline{\mu}(\lamvec) \;\ge\; \lamvec^\top\bar\Qvec + \lamvec^\top\Cmat_{\sigma(\bar\rho)}\lamvec.
+    \label{eq:thm1_upper}
+  \end{equation}
+  Whenever the limit $\Phi$ exists and its SCGF $\mu$ is finite near $\mathbf{0}$ and $C^2$ at $\lamvec=\mathbf{0}$, the long-time current covariance matrix $\Sigmat_Q := \nabla^2\mu(\mathbf{0})$ satisfies
+  \begin{equation}
+    \Sigmat_Q \;\succeq\; 2\,\Cmat_{\sigma(\bar\rho)} \;\succeq\; \frac{2}{\dot\Sigma_{\mathrm{ss}}}\,\bar\Qvec\bar\Qvec^\top \qquad (\text{whenever } \bar\Qvec \neq \mathbf{0},\text{ equivalently } \dot\Sigma_{\mathrm{ss}} := \int_\Omega \bar\Jvec\cdot\Bmat^{-1}\bar\Jvec\,d^3x > 0),
+    \label{eq:thm1_cov}
+  \end{equation}
+  strictly dominating the rank-$1$ thermodynamic uncertainty bound~\cite{GingrichHorowitz2016} on the $(M-2)$-dimensional transverse subspace $\{\vvec\in V_0 : \vvec^\top\bar\Qvec = 0\}$ whenever $M \ge 3$ and $\bar\Qvec \neq \mathbf{0}$ (note that the vector of port affinities $\int_{\rho_{\mathrm{ref}}}^{\bar\rho_a}D(s)/\sigma(s)\,ds$, $a=1,\dots,M$, centered to have sum zero, is a null direction of $\Cmat_{\sigma(\bar\rho)} - \dot\Sigma_{\mathrm{ss}}^{-1}\bar\Qvec\bar\Qvec^\top$, whereas at equilibrium $\bar\Qvec = \mathbf{0}$ the rank-$1$ expression is inapplicable and the entire $(M-1)$-dimensional space $V_0$ carries positive floor $2\Cmat_{\sigma(\bar\rho)}$). When $\sigma \le \sigma_{\max}$, the full two-sided matrix enclosure $2\Cmat_{\sigma(\bar\rho)} \preceq \Sigmat_Q \preceq 2\sigma_{\max}\Cmat_{\Amat}$ holds.
+  \item \textbf{(Exact $M \ge 3$ breakdown of single-potential harmonic foliation)} Suppose $M \ge 3$ and $\Kvec(\bar\rhovec) \notin \spn\{\onevec\}$.
+  \begin{itemize}
+    \item[(a)] Any stationary-potential foliation $\rho(\xvec)=F(K(\bar\rho(\xvec)))$, $\jvec(\xvec)=c\,\Amat(\xvec)\nabla K(\bar\rho(\xvec))$ realizes terminal fluxes exclusively on the one-dimensional subspace $\spn\{\bar\Qvec\}$, failing on the entire open-dense complement $V_0\setminus\spn\{\bar\Qvec\}$.
+    \item[(b)] More generally, for any $\Amat$-harmonic potential $\phi \in H^1(\Omega)$ with constant port traces $\operatorname{tr}(\phi)|_{\Gamma_a}=\alpha_a$ and any \emph{admissible static} ansatz $\rho(\xvec) = F(\phi(\xvec))$, $\jvec(\xvec) = c\,\Amat(\xvec)\nabla\phi(\xvec)$ ($c\neq 0$) whose profile $F:\mathrm{ess\,ran}(\phi)\cup\{\alpha_a\}\to I_\rho$ is continuous at the port potential values $\{\alpha_a\}_{a=1}^M$ (in particular any $F\in C^0(\R; I_\rho)$), the trace vector is fixed up to affine scaling by $\alphavec_Q := \Cmat_{\Amat}^+\Qvec$. Hence: (i) if $(\alphavec_Q)_a = (\alphavec_Q)_b$ for two ports with $\bar\rho_a \neq \bar\rho_b$, no such profile $F$ (monotone or non-monotone) can match $\operatorname{tr}(K(\rho))|_{\Gamma_a}=K(\bar\rho_a)$; and (ii) whenever $\bar\rho_1 < \bar\rho_2 < \bar\rho_3$, no monotone profile $F$ exists on the nonempty open cone of target currents $\Qvec\in V_0$ for which $(\alphavec_Q)_2$ lies strictly outside the closed interval $[\min((\alphavec_Q)_1,(\alphavec_Q)_3),\,\max((\alphavec_Q)_1,(\alphavec_Q)_3)]$ (and likewise when $(\alphavec_Q)_2$ equals either endpoint).
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+The proof of Theorem~\ref{thm:multiterminal} stands in Appendix~\ref{app:thm1}.
+
+\begin{remark}[Relation to Linearized Multi-Absorber Covariance and Discrete Conductance Bounds]
+\label{rem:thm1_prior}
+At the linearized Gaussian fluctuating-hydrodynamics level around $\bar\rho$, the multi-terminal current covariance is $\Sigmat_Q^{\mathrm{lin}} = 2\Gmat_{\sigma(\bar\rho)}$, where $(\Gmat_{\sigma(\bar\rho)})_{ab} := \int_\Omega \sigma(\bar\rho(\xvec))\nabla h_a\cdot\Amat(\xvec)\nabla h_b\,d^3x$~\cite{AgranovMeerson2017} (Eq.~(41)). Because each $h_a$ has the same port traces as the $\Bmat$-harmonic basis function $\psi_a$ (defined like $h_a$, with $\Bmat$ in place of $\Amat$), Dirichlet's principle yields $\Gmat_{\sigma(\bar\rho)} \succeq \Cmat_{\sigma(\bar\rho)}$ on $V_0$; thus, at the covariance level alone, the floor $2\Cmat_{\sigma(\bar\rho)}$ is weaker than the linearized Gaussian covariance $2\Gmat_{\sigma(\bar\rho)}$. The new content of Theorem~\ref{thm:multiterminal}(3) is the non-perturbative global nonlinear rate-function upper bound $\PhiAP(\Qvec) \le \frac{1}{4}\Delta\Qvec^\top\Cmat_{\sigma(\bar\rho)}^+\Delta\Qvec$ with $\Delta\Qvec := \Qvec-\bar\Qvec$, and the SCGF lower bound, across arbitrary 3D Lipschitz domains, complementing the discrete-network conductance hierarchy and global quadratic construction of~\cite{Vroylandt2019} (Eq.~(19) and Appendix~A).
+\end{remark}
+
+\section{Theorem 2: Transverse Filamentation, Onofri--Cianchi Collapse, UV Droplets, and Open-Reservoir Restoration}
+\label{sec:thm2}
+
+We now establish the central three-dimensional static linear-stability and nonlinear variational rate-function dichotomies of this work.
+
+\begin{theorem}[3D Transverse Filamentation Dichotomy and Three-Way KMP Rate-Function Dichotomies]
+\label{thm:filamentation}
+Let $\Omega = \T_{L_x}\times\Omega_\perp$ be a 3D tube periodic in $x\in[0,L_x)$ ($L_x>0$), where $\Omega_\perp$ is either the flat 2-torus $\T^2$ or a connected bounded Lipschitz domain $\Omega_\perp\subset\R^2$ with insulating Neumann boundary $\partial\Omega_\perp$, area $A_\perp = |\Omega_\perp| > 0$, and first positive Neumann/periodic Laplacian eigenvalue $\lambda_2(\Omega_\perp) > 0$. Consider isotropic transport $\Dmat(\rho) = D(\rho)\Imat$, $\sigmat(\rho) = \sigma(\rho)\Imat$ ($D\in C^1(I_\rho)$, $\sigma\in C^2(I_\rho)$, $D,\sigma > 0$), $\Evec\equiv\mathbf{0}$, fixed mean density $\fint_\Omega\rho = \rho_0 \in I_\rho$, and imposed mean axial current $\fint_\Omega j_x = j_* \in \R$. Set $D_0 := D(\rho_0)$, $\sigma_0 := \sigma(\rho_0)$, $\sigma_0' := \sigma'(\rho_0)$, $\sigma_0'' := \sigma''(\rho_0)$.
+\begin{enumerate}
+  \item \textbf{(Helmholtz--Leray second variation and 1D vs.\ 3D static-stability dichotomy)} Let $\delta^2\Iact_{\mathrm{AP}}[\eta,\qvec]$ denote the $\epsilon^2$ Taylor coefficient (half the second Fr\'echet derivative) of $\Iact_{\mathrm{AP}}[\rho_0+\epsilon\eta,\, j_*\evec_x+\epsilon\qvec]$ around the uniform state $(\rho_0, j_*\evec_x)$, derived for smooth bounded perturbations $(\eta,\qvec)\in C^\infty(\overline{\Omega})\times (C^\infty(\overline{\Omega};\R^3)\cap H_{\mathrm{div},0}(\Omega))$ with $\int_\Omega\eta=0$, $\int_\Omega q_x=0$ and extended continuously as a quadratic form to $H^1(\Omega)\times H_{\mathrm{div},0}(\Omega)$. Minimizing over $\qvec$ gives
+  \begin{equation}
+    \inf_{\qvec} \delta^2\Iact_{\mathrm{AP}}[\eta,\qvec] = \frac{1}{4\sigma_0}\int_\Omega \left[ D_0^2|\nabla\eta|^2 + j_*^2\frac{(\sigma_0')^2}{\sigma_0^2}\bigl|(\Imat-\Pproj)(\eta\evec_x)\bigr|^2 - \frac{j_*^2\sigma_0''}{2\sigma_0}\eta^2 \right] d^3x,
+    \label{eq:thm2_secvar}
+  \end{equation}
+  where $\Pproj: L^2(\Omega;\R^3)\to H_{\mathrm{div},0}(\Omega)$ is the orthogonal Helmholtz--Leray projector. Expanding $\eta(x,\yvec_\perp) = \sum_{(n,m)\neq(0,1)} c_{nm} e^{ik_n x}\psi_m(\yvec_\perp)$ ($k_n = 2\pi n/L_x$, $\{(\lambda_m,\psi_m)\}_{m\ge 1}$ the orthonormal Neumann/periodic eigenbasis of $-\Delta_\perp$), the exact projected Hessian eigenvalue of mode $(n,m)$ is
+  \begin{equation}
+    \Lambda_{nm}(j_*) = \frac{1}{4\sigma_0}\left[D_0^2(k_n^2+\lambda_m) + j_*^2\frac{(\sigma_0')^2}{\sigma_0^2}\frac{k_n^2}{k_n^2+\lambda_m} - \frac{j_*^2\sigma_0''}{2\sigma_0}\right].
+    \label{eq:thm2_eigs}
+  \end{equation}
+  \begin{itemize}
+    \item In $d=1$, $\lambda_m$ is absent ($k_n \neq 0$), so loss of static linear stability requires $\sigma_0\sigma_0'' > 2(\sigma_0')^2$, which is impossible for every power-law mobility $\sigma(\rho) = c_\sigma\rho^\alpha$ ($\alpha > 0$, where $\sigma_0\sigma_0'' - 2(\sigma_0')^2 = -\alpha(\alpha+1)c_\sigma^2\rho_0^{2\alpha-2} < 0$) and every exponential mobility $\sigma(\rho) = c_\sigma e^{\beta\rho}$.
+    \item In $d=2,3$, if $\sigma_0'' \le 0$ (e.g.\ 3D SSEP), the static Hessian is strictly positive definite for all $j_*\in\R$. If $\sigma_0'' > 0$, purely transverse filament modes ($n=0, m\ge 2$) satisfy $(\Imat-\Pproj)(\eta\evec_x)\equiv\mathbf{0}$ identically, so the static Hessian loses positivity along transverse filament directions at the exact threshold
+    \begin{equation}
+      j_c^{\mathrm{3D}} := D(\rho_0)\sqrt{\frac{2\sigma(\rho_0)\lambda_2(\Omega_\perp)}{\sigma''(\rho_0)}}.
+      \label{eq:jc_3d}
+    \end{equation}
+    (On the unit-period torus $\T^2$, $\lambda_2=4\pi^2$ recovers the zero-frequency periodic threshold of~\cite{TizonEscamilla2017}, Eq.~(A21);~\eqref{eq:thm2_eigs}--\eqref{eq:jc_3d} establish the general Neumann spectral law on arbitrary cross-sections $\Omega_\perp$ and its competition with longitudinal modes.) The exact global static linear stability threshold across all static modes $(n,m)$ is $j_c^{\mathrm{glob}} = j_c^{\mathrm{3D}}$ whenever $0 < \sigma_0\sigma_0'' \le 2(\sigma_0')^2$ (including all power laws $\sigma = c_\sigma\rho^\alpha$ with $\alpha > 1$, where $j_c^{\mathrm{3D}} = D_0\rho_0\sqrt{2\lambda_2(\Omega_\perp)/[\alpha(\alpha-1)]}$, specializing to $D_0\rho_0\sqrt{\lambda_2(\Omega_\perp)}$ for KMP $\alpha = 2$), and $j_c^{\mathrm{glob}} = \min\bigl(j_c^{\mathrm{3D}},\, D_0(2\pi/L_x)\sqrt{2\sigma_0^2/(\sigma_0\sigma_0'' - 2(\sigma_0')^2)}\bigr)$ when $\sigma_0\sigma_0'' > 2(\sigma_0')^2$. (As Step~2.1 in Appendix~\ref{app:thm2} shows, $j_c^{\mathrm{3D}}$ governs static linear stability only: static nonlinear filamentation can set in subcritically strictly below $j_c^{\mathrm{3D}}$---for instance in KMP on the cross-sections $\T_L^2$ and $[0,L]^2$ of side $L$---and over unrestricted continuous frequencies $\omega\in\R$ (or at fixed period $T$ when $k_1 j_*(\sigma_0'/\sigma_0)T\in 2\pi\mathbb{Z}$, hence in the $T\to\infty$ limit), longitudinal modes $\eta = \cos(k_1 x - \omega t)$ cancel the $(\sigma_0')^2$ barrier at $\omega = k_1 j_*\sigma_0'/\sigma_0$ to lose dynamic linear stability at $|j_*| = D_0(2\pi/L_x)\sqrt{2\sigma_0/\sigma_0''}$, which lies below $j_c^{\mathrm{3D}}$ when $L_x > 2\pi/\sqrt{\lambda_2(\Omega_\perp)}$.)
+  \end{itemize}
+  \item \textbf{(Exact $+O(1)$ Onofri--Cianchi logarithmic law and universal positivity for static 3D KMP)} Let $I_\rho = (0,\infty)$, $D(\rho)\equiv D_0 > 0$, and $\sigma(\rho) = c_\sigma\rho^2$ ($c_\sigma > 0$; microscopic KMP at bond rate $r$ has $D_0 = c_\sigma = r/2$). Assume $\Omega_\perp$ is $\T^2$ ($\theta_{\min} = 2\pi$), a smooth $C^2$ bounded domain ($\theta_{\min} = \pi$), a rectangle $[0,a]\times[0,b]$ ($\theta_{\min} = \pi/2$), or a piecewise $C^{1,\gamma}$ ($\gamma > 0$) curvilinear polygon with minimum interior corner angle $\theta_{\min}\in(0,\pi)$ and no outward cusps. Let $\Phi_{\mathrm{AP}}^{\mathrm{per,3D,KMP}}(j_*)$ denote the infimum of $\Iact_{\mathrm{AP}}$ over all 3D static admissible fields $(\rho,\jvec)$ with $\rho \in H^1(\Omega)$, $\rho > 0$ a.e.\ (no $\essinf_\Omega\rho > 0$ restriction), $\jvec\in H_{\mathrm{div},0}(\Omega)$, $\fint_\Omega\rho = \rho_0$, and $\fint_\Omega j_x = j_*$, and let $C_{\mathrm{Onofri}}(\Omega_\perp)$ be a constant with $\ln\fint_{\Omega_\perp}e^{2u}\,d^2y \le 2\fint_{\Omega_\perp}u\,d^2y + \frac{1}{2\theta_{\min}}\int_{\Omega_\perp}|\nabla_\perp u|^2\,d^2y + C_{\mathrm{Onofri}}(\Omega_\perp)$ for all $u\in H^1(\Omega_\perp)$ (the Moser--Trudinger--Onofri inequality). Then:
+  \begin{itemize}
+    \item[(a)] \emph{Strict positivity for all $j_*\neq 0$:}
+    \begin{equation}
+      \Phi_{\mathrm{AP}}^{\mathrm{per,3D,KMP}}(j_*) \;\ge\; \frac{L_x}{8 c_\sigma}\min\!\left(2\theta_{\min} D_0^2,\; \frac{A_\perp j_*^2}{4\rho_0^2\,e^{C_{\mathrm{Onofri}}(\Omega_\perp)+1}}\right) \;>\; 0 \qquad \forall j_* \neq 0.
+      \label{eq:thm2_pos}
+    \end{equation}
+    \item[(b)] \emph{Exact two-sided $+O(1)$ logarithmic law (zero $\ln\ln|j_*|$ gap):} There exist constants $C_{\mathrm{low}}, C_{\mathrm{up}}$ depending only on $(\Omega_\perp, L_x, D_0, c_\sigma, \rho_0)$ such that for all $|j_*| \ge e^2 D_0\rho_0/R$ (where $R > 0$ is a local sector radius at a $\theta_{\min}$-point of $\overline{\Omega_\perp}$),
+    \begin{equation}
+      \frac{\theta_{\min}(\Omega_\perp) L_x D_0^2}{c_\sigma}\ln|j_*| + C_{\mathrm{low}} \;\le\; \Phi_{\mathrm{AP}}^{\mathrm{per,3D,KMP}}(j_*) \;\le\; \frac{\theta_{\min}(\Omega_\perp) L_x D_0^2}{c_\sigma}\ln|j_*| + C_{\mathrm{up}},
+      \label{eq:thm2_onofri}
+    \end{equation}
+    proving $\Phi_{\mathrm{AP}}^{\mathrm{per,3D,KMP}}(j_*) = \frac{\theta_{\min}(\Omega_\perp)\,L_x\,D_0^2}{c_\sigma}\ln|j_*| + O(1)$ and the exact angle-dependent wall/corner energetic advantage.
+  \end{itemize}
+  \item \textbf{(Sufficient 3D time-dependent UV droplet collapse for $\alpha > 3/2$ vs.\ bounded-mobility protection)} Let $I_\rho = (0,\infty)$, $D(\rho)\equiv D_0 > 0$, and $\sigma(\rho) = c_\sigma\rho^\alpha$ on $\Omega = \T_{L_x}\times\Omega_\perp$ (volume $V = L_x A_\perp$, containing an interior ball) under the instantaneous spatial-mean current constraint $\fint_\Omega j_x(\cdot,t)\,d^3x \equiv j_*$ for all $t\in[0,T]$ (hence also under the weaker space-time-averaged constraint). For every $\alpha > \frac{3}{2}$ (which includes 3D KMP, $\alpha=2$; a sufficient collapse condition), the unconstrained continuum time-dependent periodic rate function (the infimum of $\frac{1}{T}\Iact_{[0,T]}$ over all $T$-periodic admissible trajectories with this current) vanishes identically at every period $T>0$:
+  \begin{equation}
+    \Phi_{\mathrm{3D}}^{\mathrm{per}}(j_*) \equiv 0 \qquad \forall j_* \in \R,
+    \label{eq:thm2_uv}
+  \end{equation}
+  realized by an explicit infimizing sequence of compactly supported $C^2$ shrinking-mass 3D traveling droplets of radius $\ell \to 0^+$ and mass $M_\ell = k\ell$ with a fixed constant $k>0$ (not attained at zero action for $j_*\neq 0$). In particular, for unconstrained continuum 3D KMP ($\alpha = 2$) on $\T_{L_x}\times\Omega_\perp$ (under the cross-section regularity of Part~2) and every $j_* \neq 0$, combining~\eqref{eq:thm2_pos} and~\eqref{eq:thm2_uv} on the same admissible class gives the strict separation $0 = \Phi_{\mathrm{3D}}^{\mathrm{per,KMP}}(j_*) < \Phi_{\mathrm{AP}}^{\mathrm{per,3D,KMP}}(j_*)$, proving breakdown of the static Additivity Principle in the unconstrained continuum model. Conversely, for any periodic-tube model with bounded mobility $\sigma(\rho)\le\sigma_{\max}$ and $K(\rho)\in L^2(0,T; H^1(\Omega))$, testing $\jvec - \Jvec_{\mathrm{hyd}}(\rho)$ against $\evec_x$ gives the exact trajectory-wide floor $\frac{1}{T}\Iact_{[0,T]}[\rho,\jvec] \ge \frac{V j_*^2}{4\sigma_{\max}}$, forbidding UV collapse.
+  \item \textbf{(Full time-dependent open-reservoir restoration, exact all-$j_*$ 3D$=$1D Additivity equality, and free-endpoint collapse)} On the open 3D tube $\Omega_{\mathrm{open}} = [0,L_x]\times\Omega_\perp$ (replacing the periodic tube's fixed total mass constraint with Dirichlet end-caps $\rho|_{x=0}=\rho_a > 0$, $\rho|_{x=L_x}=\rho_b > 0$), insulating walls $\partial\Omega_\perp$, $I_\rho=(0,\infty)$, $D(\rho)=D_0$, and $\sigma(\rho)=c_\sigma\rho^2$, let $\Phi_{\mathrm{1D}}^{\mathrm{open,KMP}}(j_*) := \inf\bigl\{\frac{1}{4c_\sigma}\int_0^{L_x}(j_* + D_0 r'(x))^2/r(x)^2\,dx : r\in H^1(0,L_x),\, r>0\text{ a.e.},\, r(0)=\rho_a,\, r(L_x)=\rho_b\bigr\}$ denote the exact 1D static Additivity rate function \emph{per unit cross-sectional area}. Over \emph{all $T$-periodic time-dependent admissible trajectories} $(\rho,\jvec)$ ($\rho(\cdot,T)=\rho(\cdot,0)$, $\rho > 0$ a.e., no $\essinf\rho > 0$ assumption, space-time mean axial current $\frac{1}{T}\int_0^T\int_{\Omega_{\mathrm{open}}} j_x\,d^3x\,dt = L_x A_\perp j_*$), Dirichlet end-caps suppress both static logarithmic filamentation and time-dependent UV droplets across every current $j_*\in\R$:
+  \begin{itemize}
+    \item[(a)] \emph{Non-asymptotic $-O(1)$ floor for all $j_*\in\R$:} Setting $\rho_{\mathrm{in}} := \rho_a$ for $j_* \ge 0$ and $\rho_{\mathrm{in}} := \rho_b$ for $j_* < 0$, every $T$-periodic admissible trajectory satisfies
+    \begin{equation}
+      \frac{D_0 A_\perp |j_*|}{c_\sigma \rho_{\mathrm{in}}} - \frac{A_\perp D_0^2 \pi^2}{4 c_\sigma L_x} \;\le\; \frac{1}{T}\Iact_{[0,T]}[\rho,\jvec].
+      \label{eq:thm2_open_o1}
+    \end{equation}
+    \item[(b)] \emph{Exact 3D$=$1D Additivity Principle equality for every $j_*\in\R$ and every $T > 0$:} For \emph{every} $j_*\in\R$ and \emph{every} $T > 0$, the finite-period infimum over all $T$-periodic 3D trajectories equals $A_\perp\Phi_{\mathrm{1D}}^{\mathrm{open,KMP}}(j_*)$ identically (attained by a unique positive 1D static profile: exponential at $j_*=0$, hyperbolic for $0<|j_*|<D_0|\rho_a-\rho_b|/L_x$, linear at $|j_*|=D_0|\rho_a-\rho_b|/L_x$, and trigonometric sine for $|j_*|>D_0|\rho_a-\rho_b|/L_x$), so the long-time limit $\Phi_{\mathrm{3D}}^{\mathrm{open,KMP}}(j_*)$ of this infimum exists everywhere and, with $\Phi_{\mathrm{AP}}^{\mathrm{open,3D,KMP}}(j_*)$ denoting the infimum over static 3D fields, obeys
+    \begin{multline}
+      \frac{1}{T}\inf_{T\text{-per.}}\Iact_{[0,T]}[\rho,\jvec] = \Phi_{\mathrm{3D}}^{\mathrm{open,KMP}}(j_*) = \Phi_{\mathrm{AP}}^{\mathrm{open,3D,KMP}}(j_*) = A_\perp\,\Phi_{\mathrm{1D}}^{\mathrm{open,KMP}}(j_*) \\
+      \forall j_*\in\R,\;\forall T > 0,
+      \label{eq:thm2_open}
+    \end{multline}
+    with $\frac{D_0 A_\perp |j_*|}{c_\sigma \rho_{\mathrm{in}}} - \frac{A_\perp D_0^2 \pi^2}{4 c_\sigma L_x} \le \Phi_{\mathrm{3D}}^{\mathrm{open,KMP}}(j_*) \le \frac{D_0 A_\perp |j_*|}{c_\sigma \rho_{\mathrm{in}}}$ for all $|j_*| > D_0|\rho_a-\rho_b|/L_x$, hence $\lim_{j_*\to +\infty}\Phi_{\mathrm{3D}}^{\mathrm{open,KMP}}(j_*)/j_* = \frac{D_0 A_\perp}{c_\sigma\rho_a}$ and $\lim_{j_*\to -\infty}\Phi_{\mathrm{3D}}^{\mathrm{open,KMP}}(j_*)/|j_*| = \frac{D_0 A_\perp}{c_\sigma\rho_b}$.
+    \item[(c)] \emph{Necessity of temporal periodicity (free-endpoint finite-$T$ collapse):} If temporal periodicity $\rho(\cdot,T)=\rho(\cdot,0)$ is dropped with zero initial-state cost, then for every fixed $T > 0$ and every $j_*\in\R$ there exists an explicit smooth 1D free-endpoint family $(\rho_M,\jvec_M)$, where $M>0$ is the amplitude of a density bump added at time $0$, obeying the Dirichlet boundary conditions, exact continuity, and instantaneous mean current $j_*$ with $\frac{1}{T}\Iact_{[0,T]}[\rho_M,\jvec_M] \to 0$ as $M\to+\infty$.
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+The proof of Theorem~\ref{thm:filamentation} stands in Appendix~\ref{app:thm2}.
+
+\begin{remark}[Static KMP cost on rings and strips]\label{rem:strip}
+In contrast to Theorem~\ref{thm:filamentation}(2), on a periodic 1D ring static conservation forces $j\equiv j_*$ and Jensen gives quadratic scaling $\Phi_{\mathrm{AP}}^{\mathrm{per,1D}}(j_*) = L_x j_*^2/(4c_\sigma\rho_0^2)$, while on a periodic 2D strip $\T_{L_x}\times[0,L_y]$, Cauchy--Schwarz on $\partial_y\sqrt{\rho}$ yields $\int_0^{L_y}\rho^2\,dy \le L_y m^2\bigl(2 + \frac{1}{2}L_y\int_0^{L_y}|\partial_y\ln\rho|^2\,dy\bigr)$ and hence two-sided linear static bounds $\frac{L_x D_0}{\sqrt{2}c_\sigma\rho_0}|j_*| - \frac{L_x D_0^2}{c_\sigma L_y} \le \Phi_{\mathrm{AP}}^{\mathrm{per,2D}}(j_*) \le \sqrt{\frac{24}{7}}\frac{L_x D_0}{c_\sigma\rho_0}|j_*|$ for $|j_*| \ge \sqrt{7/6}\,D_0\rho_0/L_y$, where the upper bound is established by the explicit boundary-pinned profile $\rho_w(y) = C_w(1+y/w)^{-2}$ with $w = \sqrt{7/6}\,D_0\rho_0/|j_*| \le L_y$ and normalization $C_w = \rho_0(1+L_y/w)$, giving $\int_0^{L_y}|\partial_y\ln\rho_w|^2\,dy = \frac{4L_y}{w(w+L_y)} < \frac{4}{w}$ and $\int_0^{L_y}\rho_w^2\,dy = \frac{\rho_0^2 L_y^2}{3w}\frac{1+3(w/L_y)+3(w/L_y)^2}{1+w/L_y} > \frac{\rho_0^2 L_y^2}{3w} > \frac{7\rho_0^2 L_y^2}{24 w}$ for all $w\in(0,L_y]$.
+\end{remark}
+
+\begin{remark}[Relation to Moving-Spike Collapse, Heydecker's Dirichlet Remark, and Intermittent-Burst Heuristic]
+\label{rem:heydecker}
+For 3D KMP ($\alpha = 2$), vanishing dynamic large-deviation cost via concentrated moving spikes was proved independently in~\cite{Heydecker2026} (Theorem~2(iii) and Proposition~4.4); Theorem~\ref{thm:filamentation}(3) supplies an explicit infimizing sequence of periodic instantaneous-current droplets extending collapse across all $\alpha > 3/2$. Strict separation $0 = \Phi_{\mathrm{3D}}^{\mathrm{per}}(j_*) < \Phi_{\mathrm{AP}}^{\mathrm{per,3D}}(j_*)$ ($j_*\neq 0$) holds across $\frac{3}{2} < \alpha \le 2$ (for $\alpha\in(\frac{3}{2},2)$, static positivity follows from the 2D Sobolev--Poincar\'e inequality applied to $w = (\rho+\delta)^{(2-\alpha)/2}$ on slices with mean density $\le 2(\rho_0+\delta)$), with KMP ($\alpha=2$) sitting at the critical logarithmic endpoint. Moreover, although~\cite{Heydecker2026} (§1.5.1) remarks that the same driving mechanism can still operate under Dirichlet boundary conditions, there is no conflict with Theorem~\ref{thm:filamentation}(4): on $T$-periodic open-duct trajectories, the fixed positive reservoir densities $\rho_a,\rho_b > 0$ pin the boundary cost of carrying any net axial current $j_*\neq\bar j$ and enforce exact 3D$=$1D Additivity across all $j_*\in\R$, whereas dropping temporal periodicity with zero initial-state cost allows the free-endpoint transient of Part~4(c) to collapse the finite-$T$ action to zero. Finally, if the instantaneous spatial-mean constraint $\fint_\Omega j_x(\cdot,t)\equiv j_*$ is relaxed to a time-averaged constraint $\frac{1}{T}\int_0^T\fint_\Omega j_x = j_*$, applying the clipped-exponent estimate $\rho^\alpha \ge (\rho_0/2)^{\alpha-\beta}\tilde\rho^\beta$ of Step~2.4 in Appendix~\ref{app:thm2}, with droplet density $\tilde\rho$ and profile exponent $p$ ($\beta = \min(\alpha, 7/4) \in (4/3, 2)$, $p = \max(3, \lceil 2/(2-\beta)\rceil)$) to a fixed-mass ($M = \Theta(1) \le \rho_0 V/2$) compact $C^2$ burst droplet of radius $\ell \ll 1$ active for duty cycle $\tau = \ell \ll 1$ (carrying burst current $J = j_*/\tau$, speed $v \sim \ell^{-1}$) rigorously controls the bump edge layer and yields active-phase cost $O(\tau^{-1}\ell^{3\beta-3} + \tau\ell^{3\beta-5})\big|_{\tau=\ell} = O(\ell^{3\beta-4}) \to 0$ for every $\alpha > 4/3$ (giving $O(\ell^{5/4})$ for KMP at $\beta=7/4$ and exact edge-layer rate $\Theta(\ell^{2-3/p}) = \Theta(\ell^{13/8})$ for $p=8$, motivating Open Question~\ref{oq:cutoff}, where rigorous periodic formation/dissolution bounds remain open).
+\end{remark}
+
+\section{Theorem 3: Curled-Drive Hodge Splitting and Current Dipole Moment Law}
+\label{sec:thm3}
+
+\begin{theorem}[Curled-Drive Hodge Splitting, Solenoidal Escape, and Current Dipole Moment]
+\label{thm:curled}
+Let $\Omega \subset \R^3$ be a connected, bounded Lipschitz domain (either with separated ports $\Gamma_1,\dots,\Gamma_M$ or a closed insulating box $\Gamma_D = \emptyset$, $\partial\Omega = \Gamma_0$), and let $\Dmat(\xvec,\rho),\sigmat(\xvec,\rho)\in\R^{3\times 3}_{\mathrm{sym}}$ be symmetric positive-definite Carath\'eodory transport tensors with external driving field $\Evec \in L^2(\Omega;\R^3)$ (possibly non-conservative, $\nabla\times\Evec \neq \mathbf{0}$). In this general-tensor setting, a trajectory $(\rho,\jvec)$ on $\Omega\times[0,T]$ is \emph{admissible} if $\rho \in C([0,T]; L^2(\Omega))\cap L^2(0,T; H^1(\Omega))$ with $\rho(\xvec,t)\in I_\rho$ a.e.\ ($\operatorname{tr}(\rho(\cdot,t))|_{\Gamma_a}=\bar\rho_a$ when $\Gamma_D\neq\emptyset$, or fixed mass $\fint_\Omega\rho = \rho_0$ when $\Gamma_D=\emptyset$), $\jvec, \Dmat(\cdot,\rho)\nabla\rho, \sigmat(\cdot,\rho)\Evec \in L^2(\Omega\times(0,T);\R^3)$ with $\Iact_{[0,T]}[\rho,\jvec] < \infty$, and weak continuity holds against $C^1([0,T]; H^1_{\Gamma_D}(\Omega))$ (static admissible pairs satisfy $\partial_t\rho\equiv 0$ and $\jvec\in H_{\mathrm{div},0}(\Omega)$). Suppose the system admits an admissible static stationary state $(\bar\rho,\bar\Jvec)$ with $\bar\Jvec = \Jvec_{\mathrm{hyd}}(\bar\rho) \in H_{\mathrm{div},0}(\Omega)$, uniformly elliptic stationary mobility $\Bmat(\xvec) := \sigmat(\xvec,\bar\rho(\xvec)) \in L^\infty(\Omega;\R^{3\times 3}_{\mathrm{sym}})$ ($\lambda_-\Imat \preceq \Bmat(\xvec) \preceq \lambda_+\Imat$ a.e., $0<\lambda_-\le\lambda_+<\infty$), and stationary entropy production rate $\dot\Sigma_{\mathrm{ss}} := \int_\Omega \bar\Jvec\cdot\Bmat^{-1}\bar\Jvec\,d^3x$. Let $\bar\Qvec$ be the vector of terminal fluxes $Q_a^{\mathrm{weak}}(\bar\Jvec)$, let $\psi_a$ be the $\Bmat$-harmonic basis functions (defined like $h_a$ in Theorem~\ref{thm:multiterminal}, with $\Bmat$ in place of $\Amat$), and let $\Cmat_{\Bmat}$ be their conductance matrix. Fix an origin $\xvec_0 \in \R^3$ and define the 3D macroscopic current dipole moment
+\begin{equation}
+  \mvec[\jvec] := \frac{1}{2}\int_\Omega (\xvec-\xvec_0)\times\bar\jvec_T\,d^3x \in \R^3, \qquad m_k[\jvec] = \int_\Omega \wvec_k\cdot\bar\jvec_T\,d^3x,
+\end{equation}
+where $\wvec_k(\xvec) := \frac{1}{2}\evec_k\times(\xvec-\xvec_0)$ ($k=1,2,3$). (On a closed box $\Gamma_D=\emptyset$, $\mvec[\jvec]$ is strictly independent of $\xvec_0$ for all static and $T$-periodic trajectories, since $\int_\Omega \bar\jvec_T\,d^3x = \mathbf{0}$; in that case the harmonic sector $\mathcal{H}_{\mathrm{harm}}$ is trivial and $\mathcal{G}_0 = \{\Bmat\nabla\psi : \psi\in H^1(\Omega)/\R\}$.)
+\begin{enumerate}
+  \item \textbf{(Three-way weighted Hodge splitting and solenoidal dissipation savings at $\Qvec=\mathbf{0}$)} In the $\Bmat^{-1}$-weighted Hilbert space $\mathcal{H}_{\Bmat^{-1}} = L^2(\Omega;\R^3)$, the orthogonal decomposition $\mathcal{H}_{\Bmat^{-1}} = \mathcal{G}_0 \oplus_{\Bmat^{-1}} \mathcal{H}_{\mathrm{harm}} \oplus_{\Bmat^{-1}} \mathcal{S}_0$~\cite{GiraultRaviart1986,Temam2001} (where $\mathcal{G}_0 = \{\Bmat\nabla\psi:\psi\in H^1_{\Gamma_D}(\Omega)\}$, $\mathcal{H}_{\mathrm{harm}} = \spn\{\Bmat\nabla\psi_a\}_{a=1}^M$, and $\mathcal{S}_0 := \{\uvec\in H_{\mathrm{div},0}(\Omega) : Q_a^{\mathrm{weak}}(\uvec) = 0 \;\forall a\}$) splits $\bar\Jvec = \bar\Jvec_{\mathrm{harm}} + \bar\Jvec_{\mathrm{sol}}$ and
+  \begin{equation}
+    \dot\Sigma_{\mathrm{ss}} = \underbrace{\bar\Qvec^\top\Cmat_{\Bmat}^+\bar\Qvec}_{\dot\Sigma_{\mathrm{harm}}} \;+\; \underbrace{\|\bar\Jvec_{\mathrm{sol}}\|_{\Bmat^{-1}}^2}_{\dot\Sigma_{\mathrm{sol}}}.
+  \end{equation}
+  Clamping all terminal currents to zero ($\Qvec = \mathbf{0}$) satisfies the solenoidal escape bound
+  \begin{equation}
+    \underline{\Phi}(\mathbf{0}) \;\le\; \overline{\Phi}(\mathbf{0}) \;\le\; \PhiAP(\mathbf{0}) \;\le\; \frac{1}{4}\bar\Qvec^\top\Cmat_{\Bmat}^+\bar\Qvec = \frac{1}{4}\bigl(\dot\Sigma_{\mathrm{ss}} - \dot\Sigma_{\mathrm{sol}}\bigr).
+    \label{eq:thm3_escape}
+  \end{equation}
+  Whenever $\bar\Jvec_{\mathrm{sol}} \neq \mathbf{0}$, the solenoidal clamped trial $(\bar\rho, \bar\Jvec_{\mathrm{sol}})$ preserves the internal eddy dissipation $\dot\Sigma_{\mathrm{sol}} > 0$ at zero additional action cost and achieves a strict reduction $\frac{1}{4}(\dot\Sigma_{\mathrm{ss}} - \dot\Sigma_{\mathrm{sol}}) < \frac{1}{4}\dot\Sigma_{\mathrm{ss}}$ relative to the naive zero-current trial $(\bar\rho,\mathbf{0})$ (strictly impossible in 1D, where $\mathcal{S}_0 = \{\mathbf{0}\}$; note that curled driving $\nabla\times\Evec\neq\mathbf{0}$ typically excites $\bar\Jvec_{\mathrm{sol}}\neq\mathbf{0}$, though non-proportional tensors can cancel the curl in $\bar\Jvec$, so the exact condition is $\bar\Jvec_{\mathrm{sol}}\neq\mathbf{0}$). When $\bar\Qvec=\mathbf{0}$ and $\bar\Jvec_{\mathrm{sol}}\neq\mathbf{0}$, $\Phi(\mathbf{0}) = 0$; conversely, under general spatially varying nonlinear mobilities, a separate zero-flux stationary branch can coexist with $(\bar\rho,\bar\Jvec)$, in which case $\PhiAP(\mathbf{0}) = 0$, whereas establishing strict positivity $\PhiAP(\mathbf{0}) > 0$ when $\bar\Qvec\neq\mathbf{0}$ requires excluding such zero-flux branches and proving coercivity separately.
+  \item \textbf{(Solenoidal magnetic-dipole rate-function and marginal covariance law)} Let $\bar\mvec := \mvec[\bar\Jvec]$, let $\Pi_{\mathcal{S}_0}$ be the $\Bmat^{-1}$-orthogonal projection onto $\mathcal{S}_0$, let $\uvec_k^{\mathrm{sol}} := \Pi_{\mathcal{S}_0}(\Bmat\wvec_k) \in \mathcal{S}_0$ ($k=1,2,3$), and define the $3\times 3$ solenoidal dipole susceptibility matrix $(\Mmat_{\mathrm{sol}})_{kl} := \langle\uvec_k^{\mathrm{sol}}, \uvec_l^{\mathrm{sol}}\rangle_{\Bmat^{-1}}$. Write $\PhiAP(\Qvec,\mvec)$ and $\overline{\Phi}(\Qvec,\mvec)$ for the static rate function and the upper rate envelope with both $\Qvec$ and $\mvec$ prescribed. Then $\Mmat_{\mathrm{sol}} \succ 0$ is strictly positive definite, and holding terminal currents clamped at $\Qvec = \bar\Qvec$, the marginal dipole rate envelope $\overline{\Phi}_{\mathrm{marg}}(\mvec) := \inf_{\Qvec\in V_0}\overline{\Phi}(\Qvec,\mvec)$ obeys
+  \begin{equation}
+    \overline{\Phi}_{\mathrm{marg}}(\mvec) \;\le\; \overline{\Phi}(\bar\Qvec,\mvec) \;\le\; \PhiAP(\bar\Qvec,\mvec) \;\le\; \frac{1}{4}(\mvec-\bar\mvec)^\top\Mmat_{\mathrm{sol}}^{-1}(\mvec-\bar\mvec).
+    \label{eq:thm3_dipole}
+  \end{equation}
+  Consequently, whenever the marginal dipole rate function $\Phi_{\mathrm{marg}}(\mvec)$ (the long-time limit of $\frac{1}{T}\inf\Iact_{[0,T]}$ over $T$-periodic trajectories with dipole moment $\mvec$ and free $\Qvec$) exists (satisfying $\Phi_{\mathrm{marg}} \le \overline{\Phi}_{\mathrm{marg}}$) and its SCGF $\mu_{\mvec}(\mathbf{h}) := \sup_{\mvec}[\mathbf{h}^\top\mvec - \Phi_{\mathrm{marg}}(\mvec)]$ is finite near $\mathbf{0}$ and $C^2$ at $\mathbf{h}=\mathbf{0}$, the marginal long-time dipole covariance matrix $\Sigmat_{\mvec} := \nabla^2\mu_{\mvec}(\mathbf{0})$ satisfies $\Sigmat_{\mvec} \succeq 2\,\Mmat_{\mathrm{sol}} \succ 0$.
+  \item \textbf{(Closed-box trajectory-wide lower bound, linearized benchmark, and exact sphere pinch)} On a closed insulating 3D domain ($\Gamma_D=\emptyset$, $\Evec\equiv\mathbf{0}$, isotropic $\Dmat = D(\rho)\Imat$, $\sigmat = \sigma(\rho)\Imat$ with $D,\sigma \in C^0(I_\rho)$ strictly positive and closed-box admissibility $K(\rho)\in L^2(0,T; H^1(\Omega))$), let $\vvec_k := \Pi_{\mathrm{div},0}(\wvec_k)$ be the unweighted Leray projection onto $H_{\mathrm{div},0}(\Omega)$, $(\Gmat_{\vvec})_{kl} := \int_\Omega \vvec_k\cdot\vvec_l\,d^3x \succ 0$, and $m_k^{\mathrm{sol}} := \frac{1}{T}\int_0^T\int_\Omega \vvec_k\cdot\jvec\,d^3x\,dt$ (which equals $m_k[\jvec]$ identically on any ball $B_R(\xvec_0)$ and for all static/time-periodic trajectories on arbitrary $\Omega$). Whenever $\sigma(\rho)\le\sigma_{\max}$, for every $T > 0$ and every admissible trajectory $(\rho,\jvec)$,
+  \begin{equation}
+    \frac{1}{T}\Iact_{[0,T]}[\rho,\jvec] \;\ge\; \frac{1}{4\sigma_{\max}}(\mvec^{\mathrm{sol}})^\top\Gmat_{\vvec}^{-1}\mvec^{\mathrm{sol}}.
+    \label{eq:thm3_box_lower}
+  \end{equation}
+  On the closed zero-field isotropic ball $\Omega = B_R(\xvec_0)$ at uniform equilibrium $\rho\equiv\rho_0\in I_\rho$, $\vvec_k = \wvec_k$ and $\Gmat_{\vvec} = \frac{2\pi R^5}{15}\Imat_3$: (a) at the linearized Gaussian fluctuating-hydrodynamics level around $\rho_0$, the dipole covariance is $\Sigmat_{\mvec}^{\mathrm{lin}} = 2\sigma(\rho_0)\Gmat_{\vvec} = \frac{4\pi\sigma(\rho_0) R^5}{15}\Imat_3$; and (b) whenever $\sigma(\rho_0) = \sigma_{\max}$ (e.g.\ half-filled 3D SSEP, $\rho_0 = \frac{1}{2}$), Parts~2 and~3 pinch identically to give the exact global nonlinear rate function of the dipole moment on the closed ball, $\Phi_{\mathrm{box}}(\mvec) = \frac{15}{8\pi\sigma_{\max} R^5}|\mvec|^2$ and exact nonlinear covariance $\Sigmat_{\mvec} = \frac{4\pi\sigma_{\max} R^5}{15}\Imat_3$.
+\end{enumerate}
+\end{theorem}
+
+The proof of Theorem~\ref{thm:curled} stands in Appendix~\ref{app:thm3}.
+
+\section{Theorem 4: Anisotropic Non-Proportional Breakdown and Primal--Dual Enclosures}
+\label{sec:thm4}
+
+\begin{theorem}[Anisotropic Non-Proportional Breakdown of Capacitance Collapse]
+\label{thm:nonprop}
+Let $\Omega \subset \R^3$ be a connected, bounded Lipschitz domain with $M=2$ separated ports $\Gamma_1,\Gamma_2$ ($\bar\rho_1,\bar\rho_2\in I_\rho$), insulating wall $\Gamma_0$, $\Evec\equiv\mathbf{0}$, positive $D,\sigma \in C^0(I_\rho)$ (with $D$ locally integrable), and spatially inhomogeneous anisotropic uniformly elliptic tensors $\Dmat(\xvec,\rho) = D(\rho)\Amat_D(\xvec)$ and $\sigmat(\xvec,\rho) = \sigma(\rho)\Amat_\sigma(\xvec)$ ($\Amat_D,\Amat_\sigma \in L^\infty(\Omega;\R^{3\times 3}_{\mathrm{sym}})$). Let $\tilde\sigma := \sigma\circ K^{-1}$ with the Kirchhoff transform $K$ of Section~\ref{sec:setup}, and let $\Phi_{\mathrm{1D}}(q) := \inf\bigl\{\frac{1}{4}\int_0^1 (q + \hat k'(s))^2/\tilde\sigma(\hat k(s))\,ds : \hat k\in H^1(0,1),\, \hat k(0)=K(\bar\rho_1),\, \hat k(1)=K(\bar\rho_2),\, \hat k([0,1])\Subset K(I_\rho)\bigr\}$ denote the 1D static AP rate function (which equals the infimum over smooth interior profiles $\hat k\in C^1([0,1]; K(I_\rho))$ by boundary-preserving mollification, and coincides with the unrestricted $H^1(0,1)$ infimum whenever $\tilde\sigma$ is concave via interior convex blending; note that smooth interior minimizers need not exist when minimizing sequences approach $\partial I_\rho$). Define the essential non-proportionality bounds
+\begin{align}
+  0 &< \gamma_- := \essinf_{\xvec\in\Omega}\lambda_{\min}\bigl(\Amat_D(\xvec)^{-1/2}\Amat_\sigma(\xvec)\Amat_D(\xvec)^{-1/2}\bigr) \notag\\
+    &\le \gamma_+ := \esssup_{\xvec\in\Omega}\lambda_{\max}\bigl(\Amat_D(\xvec)^{-1/2}\Amat_\sigma(\xvec)\Amat_D(\xvec)^{-1/2}\bigr) < \infty,
+\end{align}
+let $h\in H^1(\Omega)$ be the $\Amat_D$-harmonic potential ($h|_{\Gamma_1}=0, h|_{\Gamma_2}=1$), let $C_D := \int_\Omega \nabla h\cdot\Amat_D\nabla h\,d^3x > 0$, and denote the scalar two-terminal flux from $\Gamma_1$ to $\Gamma_2$ by $Q := Q_2^{\mathrm{bulk}} = \int_\Omega \nabla h\cdot\jvec\,d^3x = -Q_1^{\mathrm{bulk}}$. The stationary density $\bar\rho$ satisfies $K(\bar\rho) = (1-h)K(\bar\rho_1) + hK(\bar\rho_2)$, with current $\bar\Jvec := -\Amat_D\nabla K(\bar\rho)$ and flux $\bar Q = -C_D(K(\bar\rho_2)-K(\bar\rho_1))$.
+\begin{enumerate}
+  \item \textbf{(Unconditional primal--dual enclosures and weak anisotropic coarea collapse)} Let $\PhiAP^{(\Amat_D,\Amat_\sigma)}(Q)$ denote the static AP rate function of the given medium and $\mu_{\mathrm{AP}}^{(\Amat_D,\Amat_\sigma)}(\lambda) := \sup_{Q\in\R}[\lambda Q - \PhiAP^{(\Amat_D,\Amat_\sigma)}(Q)]$ its static SCGF, and let $\PhiAP^{(\Amat_D,\Amat_D)}(Q)$ and $\mu_{\mathrm{AP}}^{(\Amat_D,\Amat_D)}(\lambda)$ denote the same functions for the proportional reference medium ($\Amat_\sigma$ replaced by $\Amat_D$). Then for every $Q\in\R$ and every $\lambda\in\R$,
+  \begin{align}
+    \frac{1}{\gamma_+}\PhiAP^{(\Amat_D,\Amat_D)}(Q) &\le \PhiAP^{(\Amat_D,\Amat_\sigma)}(Q) \le \frac{1}{\gamma_-}\PhiAP^{(\Amat_D,\Amat_D)}(Q), \notag\\
+    \frac{1}{\gamma_-}\mu_{\mathrm{AP}}^{(\Amat_D,\Amat_D)}(\gamma_-\lambda) &\le \mu_{\mathrm{AP}}^{(\Amat_D,\Amat_\sigma)}(\lambda) \le \frac{1}{\gamma_+}\mu_{\mathrm{AP}}^{(\Amat_D,\Amat_D)}(\gamma_+\lambda).
+    \label{eq:thm4_enclosure}
+  \end{align}
+  Moreover, for arbitrary rough $L^\infty$ uniformly elliptic $\Amat_D(\xvec)$, the proportional reference obeys $\PhiAP^{(\Amat_D,\Amat_D)}(Q) \le C_D\,\Phi_{\mathrm{1D}}(Q/C_D)$ unconditionally, with exact equality $\PhiAP^{(\Amat_D,\Amat_D)}(Q) = C_D\,\Phi_{\mathrm{1D}}(Q/C_D)$ for every $Q\in\R$ whenever $\tilde\sigma$ is concave on $K(I_\rho)$ (the classical concavity condition $\sigma''(\rho)D(\rho) \le \sigma'(\rho)D'(\rho)$ of~\cite{Bertini2015}, Eq.~(6.1), e.g.\ SSEP), requiring no interior $C^2$ Euler--Lagrange minimizer assumption and extending~\cite{Akkermans2013} to arbitrary rough inhomogeneous anisotropic $\Amat_D(\xvec)$.
+  \item \textbf{(Exact iff criterion for strict stationary-density Thomson improvement over diffusion-harmonic transport)} Set $\Bmat(\xvec) := \sigma(\bar\rho(\xvec))\Amat_\sigma(\xvec)$ with 2-terminal conductance $C_{\Bmat} := \inf_{\psi|_{\Gamma_1}=0,\psi|_{\Gamma_2}=1}\int_\Omega \nabla\psi\cdot\Bmat\nabla\psi\,d^3x$ (uniquely attained by $\psi_{\Bmat}$), and let $R_{\mathrm{fol}} := C_D^{-2}\int_\Omega \sigma(\bar\rho)^{-1}(\Amat_D\nabla h)\cdot\Amat_\sigma^{-1}(\Amat_D\nabla h)\,d^3x$ be the resistance of the stationary-density diffusion-harmonic current trial $\jvec_{\mathrm{fol}} := \bar\Jvec + \frac{Q-\bar Q}{C_D}\Amat_D\nabla h$ at fixed $\rho\equiv\bar\rho$. Define the dimensionless \emph{Thomson foliation gap} $\Delta_{\mathrm{Th}} := C_{\Bmat} R_{\mathrm{fol}} - 1$. Then
+  \begin{equation}
+    C_{\Bmat}^{-1} \;\le\; R_{\mathrm{fol}} \qquad (\text{equivalently } \Delta_{\mathrm{Th}} \ge 0),
+    \label{eq:thm4_gap}
+  \end{equation}
+  with strict inequality $\Delta_{\mathrm{Th}} > 0$ (so the stationary-density Thomson minimizer achieves strictly lower quadratic trial action than $\jvec_{\mathrm{fol}}$ for every $Q \neq \bar Q$---both trial actions vanish at $Q=\bar Q$---and, whenever $\mu$ is $C^2$ at $0$, strictly raises the variance floor from $2 R_{\mathrm{fol}}^{-1}$ to $2 C_{\Bmat}$) \emph{if and only if} $\Bmat^{-1}\Amat_D\nabla h$ is not a constant scalar multiple of $\nabla\psi_{\Bmat}$ a.e.\ in $\Omega$. For smooth $\Bmat$ and $\Amat_D$ on a simply connected domain $\Omega$ with connected piecewise-smooth ports $\Gamma_1,\Gamma_2$, equality $\Delta_{\mathrm{Th}} = 0$ holds if and only if both $\nabla\times(\Bmat^{-1}\Amat_D\nabla h) \equiv \mathbf{0}$ in $\Omega$ and the tangential port traces vanish on smooth port interiors ($\nvec\times(\Bmat^{-1}\Amat_D\nabla h)|_{\Gamma_1\cup\Gamma_2} = \mathbf{0}$ $\mathcal{H}^2$-a.e.). On a 2-layer parallel 3D composite slab of length $L$, cross-sectional area $A$, positive volume fractions $f_1, f_2 > 0$ ($f_1+f_2=1$), and constant $(D_i,\sigma_i)$, the exact gap is
+  \begin{equation}
+    R_{\mathrm{fol}} - C_{\Bmat}^{-1} = \frac{L}{A}\,\frac{f_1 f_2\,(D_1\sigma_2 - D_2\sigma_1)^2}{\sigma_1\sigma_2\,(f_1 D_1 + f_2 D_2)^2\,(f_1\sigma_1 + f_2\sigma_2)} > 0 \iff \frac{D_1}{\sigma_1} \neq \frac{D_2}{\sigma_2}.
+    \label{eq:thm4_2layer}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+The proof of Theorem~\ref{thm:nonprop} stands in Appendix~\ref{app:thm4}.
+
+\begin{remark}[Sharpness of the Tangential Port-Trace Condition and Inequivalence of $\Delta_{\mathrm{Th}}$ vs.\ $\Delta_{\mathrm{Dir}}$]
+Zero bulk curl alone is insufficient for equality in~\eqref{eq:thm4_gap}: on the simply connected insulated slab $\Omega = [0,L]\times[0,1]^2$ (satisfying all hypotheses of Theorem~\ref{thm:nonprop}(2)) with end ports at $x=0,L$, $\Amat_D = \Imat$ ($h = x/L$ is exact), constant scalar $\sigma(\bar\rho)=1$, and a constant block-diagonal symmetric positive-definite tensor $\Amat_\sigma = \mathrm{diag}\bigl(\begin{psmallmatrix}a_{xx}&a_{xy}\\a_{xy}&a_{yy}\end{psmallmatrix}, a_{zz}\bigr)$ with $a_{xy}\neq 0$, we have $\nabla\times(\Amat_\sigma^{-1}\nabla h)\equiv\mathbf{0}$ identically while $\nvec\times(\Amat_\sigma^{-1}\nabla h)|_{x=0,L}\neq\mathbf{0}$, so Theorem~\ref{thm:nonprop}(2) forces $\Delta_{\mathrm{Th}} > 0$ strictly. (On the laterally periodic slab $[0,L]\times\T^2$ of cross-sectional area $A$, eliminating lateral Neumann walls makes $\psi_{\Bmat} = x/L$ exact with $C_{\Bmat} = \frac{A}{L}a_{xx}$ and $R_{\mathrm{fol}} = \frac{L}{A}\frac{a_{yy}}{a_{xx}a_{yy}-a_{xy}^2}$, giving the closed-form positive gap $R_{\mathrm{fol}} - C_{\Bmat}^{-1} = \frac{L}{A}\frac{a_{xy}^2}{a_{xx}(a_{xx}a_{yy}-a_{xy}^2)} > 0$.)
+
+Furthermore, the Thomson foliation gap $\Delta_{\mathrm{Th}} := C_{\Bmat} R_{\mathrm{fol}} - 1$ must be distinguished from the harmonic Dirichlet-energy mismatch $\Delta_{\mathrm{Dir}} := G_{\Bmat}/C_{\Bmat} - 1 \ge 0$ (where $G_{\Bmat} := \int_\Omega \nabla h\cdot\Bmat\nabla h\,d^3x$, so $\Delta_{\mathrm{Dir}} = 0 \iff h = \psi_{\Bmat}$). The two criteria are inequivalent: on the unit cube $[0,1]^3$ with end ports at $x=0,1$, $\Amat_D=\Imat$, constant scalar mobility, and $\Bmat = \mathrm{diag}(b(y),1,1)$ with $b(y) = \frac{1}{2}$ for $y<\frac{1}{2}$ and $\frac{3}{2}$ for $y>\frac{1}{2}$, both harmonic potentials equal $h=\psi_{\Bmat}=x$ so $C_{\Bmat}=G_{\Bmat}=1$ and $\Delta_{\mathrm{Dir}} = 0$, whereas $R_{\mathrm{fol}} = \frac{4}{3}$ gives $\Delta_{\mathrm{Th}} = \frac{1}{3} > 0$. Conversely, for longitudinally varying scalar mobility $\Bmat = b(x)\Imat$ ($b$ non-constant) on $[0,1]^3$ with $\Amat_D=\Imat$, $\Bmat^{-1}\nabla h = b(x)^{-1}\evec_x$ is proportional to $\nabla\psi_{\Bmat}$ so $\Delta_{\mathrm{Th}} = 0$, whereas $h \neq \psi_{\Bmat}$ yields $\Delta_{\mathrm{Dir}} > 0$.
+\end{remark}
+
+\section{Theorem 5: Geometric--Isoperimetric Filamentation and Bottleneck Transport Law}
+\label{sec:thm5}
+
+\begin{theorem}[Geometric--Isoperimetric Filamentation and Condenser Corollaries]
+\label{thm:isoperimetric}
+Combining Theorems~\ref{thm:multiterminal} and~\ref{thm:filamentation} with the classical Szeg\H{o}--Weinberger, Federer coarea, and P\'olya--Szeg\H{o} inequalities yields three sharp geometric transport laws:
+\begin{enumerate}
+  \item \textbf{(Circular-cylinder maximality of the transverse threshold $j_c^{\mathrm{3D}}$)} Among all 3D product tubes $\Omega = \T_{L_x}\times\Omega_\perp$ whose cross-section $\Omega_\perp\subset\R^2$ is a connected bounded Lipschitz planar domain of fixed area $A_\perp > 0$ with Neumann walls, for any mobility with positive local curvature $\sigma''(\rho_0) > 0$, the exact transverse threshold $j_c^{\mathrm{3D}}(\Omega_\perp)$ of Theorem~\ref{thm:filamentation}(1) satisfies
+  \begin{equation}
+    j_c^{\mathrm{3D}}(\Omega_\perp) \;\le\; j_c^{\mathrm{3D}}(\Omega_\perp^\star) = D(\rho_0)\,j'_{1,1}\sqrt{\frac{2\pi\sigma(\rho_0)}{A_\perp\sigma''(\rho_0)}},
+    \label{eq:thm5_sw}
+  \end{equation}
+  where $\Omega_\perp^\star$ is the circular disk of area $A_\perp$ and $j'_{1,1} \approx 1.8411837813406593$ is the first positive zero of $J_1'$, with equality if and only if $\Omega_\perp$ is a circular disk. In particular, for a rectangle of aspect ratio $r \ge 1$ and equal area, $j_c^{\mathrm{rect}}/j_c^{\mathrm{disk}} = \sqrt{\pi/r}/j'_{1,1}$ (giving $\sqrt{\pi}/j'_{1,1} \approx 0.962671$ for a square and $0.481335$ for a $4{:}1$ rectangle).
+  \item \textbf{(Coarea bottleneck action floor)} Let $\Omega\subset\R^3$ be a connected bounded Lipschitz 2-terminal conductor ($\Amat = \Imat, \Evec\equiv\mathbf{0}$) with separated ports $\Gamma_1,\Gamma_2$, scalar bulk flux $Q^{\mathrm{bulk}} := Q_2^{\mathrm{bulk}} = \frac{1}{T}\int_0^T\int_\Omega \nabla h\cdot\jvec\,d^3x\,dt$, and let $f:\Omega\to[0,L]$ ($L > 0$) be any Lipschitz foliation coordinate with $f|_{\Gamma_1}=0$, $f|_{\Gamma_2}=L$, $|\nabla f| \le 1$ a.e., and slice area $A(s) := \mathcal{H}^2(\{f=s\}\cap\Omega)$ satisfying $R_{\mathrm{bot}} := \int_0^L A(s)^{-1}\,ds \in (0,\infty)$. Then the capacitance $C(\Omega) := \int_\Omega |\nabla h|^2\,d^3x$ (with $h$ harmonic, insulated on $\Gamma_0$, $h|_{\Gamma_1}=0$, $h|_{\Gamma_2}=1$) satisfies $C(\Omega) \le R_{\mathrm{bot}}^{-1}$, the stationary flux is $\bar Q = -C(\Omega)(K(\bar\rho_2)-K(\bar\rho_1))$, and for any bounded mobility $\sigma(\rho)\le\sigma_{\max}$ and every admissible space-time trajectory $(\rho,\jvec)$ on $[0,T]$,
+  \begin{equation}
+    \frac{1}{T}\Iact_{[0,T]}[\rho,\jvec] \;\ge\; \frac{(Q^{\mathrm{bulk}} - \bar Q)^2}{4\sigma_{\max}}\int_0^L \frac{ds}{A(s)}.
+    \label{eq:thm5_bot}
+  \end{equation}
+  \item \textbf{(P\'olya--Szeg\H{o} nested-shell minimality)} Let $\Omega = \Omega_{\mathrm{out}}\setminus\overline{\Omega_{\mathrm{in}}}\subset\R^3$ be a connected nested 3D condenser shell ($\Omega_{\mathrm{in}}\Subset\Omega_{\mathrm{out}}$ bounded Lipschitz open sets with positive volumes $V_{\mathrm{in}}=\frac{4\pi}{3}r_{\mathrm{in}}^3 > 0$ and $V_{\mathrm{out}}=\frac{4\pi}{3}r_{\mathrm{out}}^3 > V_{\mathrm{in}}$, boundary ports $\Gamma_1 = \partial\Omega_{\mathrm{in}}$, $\Gamma_2 = \partial\Omega_{\mathrm{out}}$, $\Gamma_0 = \emptyset$, $\Amat=\Imat, \Evec\equiv\mathbf{0}$). Then
+  \begin{equation}
+    C(\Omega) \;\ge\; C_{\mathrm{ball}}(r_{\mathrm{in}},r_{\mathrm{out}}) = \frac{4\pi}{r_{\mathrm{in}}^{-1} - r_{\mathrm{out}}^{-1}},
+    \label{eq:thm5_ps}
+  \end{equation}
+  with equality if and only if $\Omega_{\mathrm{in}}$ and $\Omega_{\mathrm{out}}$ are concentric balls~\cite{BrothersZiemer1988}. Consequently, concentric spheres uniquely minimize the capacitance $C(\Omega)$ and linearized equilibrium current variance $\Sigma_Q^{\mathrm{lin}} = 2\sigma(\rho_0) C(\Omega)$ at equal port densities $\bar\rho_1=\bar\rho_2=\rho_0$ (and the exact nonlinear variance when $\sigma(\rho_0)=\sigma_{\max}$, as well as the stationary mean flux $|\bar Q| = C(\Omega)|K(\bar\rho_1)-K(\bar\rho_2)|$ whenever $\bar\rho_1 \neq \bar\rho_2$) among all connected nested 3D shells of fixed inner and outer volumes.
+\end{enumerate}
+\end{theorem}
+
+The proof of Theorem~\ref{thm:isoperimetric} stands in Appendix~\ref{app:thm5}.
+
+\FloatBarrier
+\section{Numerical Tests}
+\label{sec:numerics}
+
+The proofs do not depend on this section. To test key consequences of all five theorems at the microscopic, mesoscopic, and continuum levels, we carried out five sets of computations (Suites~1--5) that combine (i) direct 3D microscopic SSEP, KMP, and closed-box weakly asymmetric exclusion (WASEP) kinetic Monte Carlo (KMC) simulations, (ii) 2D auxiliary overdamped Langevin relaxation of the static filamentation functional, (iii) 3D elliptic Dirichlet-to-Neumann and open-port $\Bmat^{-1}$-weighted Helmholtz--Hodge solvers, and (iv) 2D/3D static variational MFT and radial/edge-resolved quadrature solvers (while the coarea bottleneck and nested-shell inequalities of Theorem~\ref{thm:isoperimetric}(2)--(3) and the exact sphere integral of Theorem~\ref{thm:curled}(3) are verified analytically and symbolically). In Tables~\ref{tab:thm1_num}--\ref{tab:thm34_num} and Figures~\ref{fig:thm1}--\ref{fig:thm4}, microscopic SSEP has $D=1, \sigma(\rho)=\rho(1-\rho)$, and microscopic KMP at bond rate $r=2$ has $D_0=c_\sigma=1, \sigma(\rho)=\rho^2$ (Remark~\ref{rem:einstein}). In the names of the runs, \texttt{EQ} and \texttt{NEQ} stand for equal and unequal port densities. Appendix~\ref{sec:methods} describes the methods.
+
+\subsection{Suite 1: Multi-Terminal 3D Conductors and Direct 3D Microscopic KMC (Theorem~\ref{thm:multiterminal})}
+
+On three-dimensional $M=3$ T-junction (\texttt{T3}) and $M=4$ cross-duct (\texttt{X4}) geometries with separated planar ports, finite-volume 3D elliptic solves across grid resolutions $n \in \{16,24,32,40\}$ (testing discrete robustness across four resolutions, where fixed $[0.30,0.70]$ cell-center clipping produces slightly varying discrete channel widths rather than a monotonic continuum-convergence sequence) verify exact Kirchhoff--Maxwell stationary collapse $\|\bar\Qvec + \Cmat_{\Amat}\Kvec(\bar\rhovec)\|_2 \le 1.94\times 10^{-13}$ for both linear ($D=1$) and nonlinear ($D(\rho)=1+0.5\rho$, \texttt{NL\_KMP}) diffusivities (Table~\ref{tab:thm1_num}, Part~A). Because $\onevec$ lies in the null space of both $\Sigmat_Q^{\mathrm{lin}} = 2\Gmat_{\sigma(\bar\rho)}$ (Remark~\ref{rem:thm1_prior}) and $2\Cmat_{\sigma(\bar\rho)}$, all spectra and Frobenius norms are computed via an exact orthonormal Helmert basis $\mathbf{U}_{V_0}\in\R^{M\times(M-1)}$ ($\mathbf{U}_{V_0}^\top\mathbf{U}_{V_0}=\Imat_{M-1}$, $\onevec^\top\mathbf{U}_{V_0}=\mathbf{0}$). Projecting onto unit directions $\uvec_\perp \in V_0$ orthogonal to $\bar\Qvec$---where the classical rank-$1$ thermodynamic uncertainty bound~\cite{GingrichHorowitz2016} gives $\uvec_\perp^\top(\frac{2}{\dot\Sigma_{\mathrm{ss}}}\bar\Qvec\bar\Qvec^\top)\uvec_\perp = 0$ identically out of equilibrium (and is undefined at equilibrium)---at the finest grid $n=40$ (Table~\ref{tab:thm1_num} and Figure~\ref{fig:thm1}(a)), the Theorem~\ref{thm:multiterminal}(3) matrix floor $2\uvec_\perp^\top\Cmat_{\sigma(\bar\rho)}\uvec_\perp$ captures $89.7\%$--$99.6\%$ of the linearized 3D MFT transverse variance along the selected principal transverse directions across all five models ($88.34\%$--$99.62\%$ over \emph{all} unit directions in $V_0\cap\bar\Qvec^\perp$ at $n=40$, with finest-grid minimum $88.34\%$ on \texttt{X4 KMP}; across all four grids $n\in\{16,24,32,40\}$, the principal-direction range is $89.55\%$--$99.61\%$ and the all-direction generalized-eigenvalue range is $88.25\%$--$99.63\%$, with all-grid minimum $88.25\%$ on \texttt{X4 KMP} at $n=24$; along the two principal transverse directions of \texttt{X4} at $n=40$: \texttt{X4 SSEP} gives $0.1645 \ge 0.1607$ and $0.1791 \ge 0.1784$, and \texttt{X4 KMP} gives $0.8390 \ge 0.7522$ and $1.2337 \ge 1.1536$), with strictly positive $V_0$-projected matrix gap $\lambda_{\min}\bigl(\mathbf{U}_{V_0}^\top(\Sigmat_Q^{\mathrm{lin}} - 2\Cmat_{\sigma(\bar\rho)})\mathbf{U}_{V_0}\bigr) > 0$ on every run (Figure~\ref{fig:thm1}(a)).
+
+Direct 3D microscopic SSEP and KMP GPU Monte Carlo simulations on $n=12$ lattice T-junctions and cross-ducts ($B=1536$ replicas, conditionally independent given the common randomized 6-color step schedule, measurement horizon $T_{\mathrm{meas}}=1500$ at $\Delta t=0.02$ plus an explicit $\Delta t=0.01, T_{\mathrm{meas}}=1000$ timestep-refinement check, using the exact bulk-harmonic flux~\eqref{eq:qbulk} and exact 2-site continuous-time SSEP swap probability $p_{\mathrm{bond}}=\frac{1}{2}(1-e^{-2\Delta t})$) confirm zero-sum Kirchhoff conservation to $< 1.8\times 10^{-13}$. Across all ports of all four SSEP ensembles, empirical mean fluxes agree with the continuous-time Kirchhoff--Maxwell prediction within $0.03$--$2.44$ standard errors ($0.03$--$1.55\,$SE on Port~1; in \texttt{T3 SSEP\_NEQ} at $\Delta t=0.02$, the three port z-scores are $-1.55, -1.00, +2.44$ with joint $\chi^2=6.07$ on $2$ degrees of freedom, dropping to $-1.50, +1.26, +0.16\,$SE at $\Delta t=0.01$). In nonlinear \texttt{T3 KMP\_NEQ} ($\Delta t=0.02$), the relative Port-1 difference is $0.26\%$ ($1.8459$ vs.\ $1.8507$), corresponding to port-level deviations of $-3.41, -0.83, +3.16\,$SE (joint $\chi^2=13.3$), which reflects a small $O(\Delta t)$ 6-color split-step discretization shift (including the discrete KMP reservoir relaxation factor $\frac{1}{2}(1-e^{-2\Delta t})$ versus continuous-time $1-e^{-\Delta t}$; the exact $720$-permutation-averaged split-step linear update predicts Port-1 flux $1.8467$, within $0.57\,$SE of the empirical $1.8459$, with all-port residuals $-0.57, +0.10, +0.34\,$SE and joint $\chi^2 = 0.33$ on $2$ degrees of freedom; no $\Delta t=0.01$ KMP refinement run was performed). Across all six ensembles, empirical covariances match the full $V_0$-projected 3D MFT covariance $2\Gmat_{\sigma(\bar\rho)}$ within $1.16\%$--$5.62\%$ relative Frobenius error ($2.41\%$--$5.62\%$ across the five $\Delta t=0.02$ ensembles plotted in Figure~\ref{fig:thm1}(b), with actual bootstrap $\pm 1\mathrm{SE}$ bars on $(\Sigmat_Q^{\mathrm{emp}})_{11}$). At equilibrium (where the rank-$1$ TUR is undefined) and in weakly varying SSEP, the exact MFT covariance lies on or near the sharp boundary $2\Cmat_{\sigma(\bar\rho)}$, so all four SSEP eigenvalues $\lambda_{\min}|_{V_0}(\Sigmat^{\mathrm{emp}}-2\Cmat_{\sigma(\bar\rho)})$ lie within $0.8$ bootstrap SE of $\ge 0$ (and equilibrium \texttt{T3 KMP\_EQ} exhibits a $-2.41$ bootstrap-SE fluctuation at the repeated zero boundary, reported descriptively); in strongly driven nonlinear \texttt{T3 KMP\_NEQ}, the microscopic covariance matrix strictly clears the Theorem~\ref{thm:multiterminal}(3) floor at $\lambda_{\min}|_{V_0} = +0.5719 \pm 0.2320$ ($+2.47$ bootstrap SE).
+
+\begin{table}[htbp]
+\centering
+\caption{Theorem~\ref{thm:multiterminal} verification on 3D $M=3$ T-junction (\texttt{T3}) and $M=4$ cross-duct (\texttt{X4}) geometries: continuum finite-volume 3D MFT ($n=40$, top; $\Sigmat_Q^{\mathrm{lin}} = 2\Gmat_{\sigma(\bar\rho)}$) and direct 3D microscopic SSEP/KMP lattice-gas GPU Monte Carlo ($n=12$, $B=1536$ replicas, $\Delta t=0.02$ at $T_{\mathrm{meas}}=1500$ plus $\Delta t=0.01$ check at $T_{\mathrm{meas}}=1000$, bottom). All eigenvalues $\lambda_{\min}|_{V_0}$ and Frobenius norms are evaluated in the orthonormal Helmert basis $\mathbf{U}_{V_0}$ of $V_0$. The rank-$1$ uncertainty bound of Gingrich et al.~\cite{GingrichHorowitz2016} (GH-TUR) equals $0$ identically along every unit $\uvec_\perp \in V_0\cap\bar\Qvec^\perp$ out of equilibrium (undefined at equilibrium). In Part~A, ``Fol.\ $\sin\theta_{\mathrm{rms}}$'' reports the gradient-product-weighted root-mean-square sine misalignment between the diffusion-harmonic field and the stationary-mobility Thomson field (quantifying multi-terminal foliation breakdown).}
+\label{tab:thm1_num}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+\multicolumn{8}{c}{\emph{Part A: Continuum 3D MFT ($n=40$, exact orthonormal $V_0$ projection)}} \\
+\midrule
+Domain & Model & $\|\bar\Qvec+\Cmat_{\Amat}\Kvec\|_2$ & $\mathrm{Var}_{\perp,1}^{\mathrm{MFT}}$ & Thm.~1 Floor & Rank-1 TUR & $\lambda_{\min}|_{V_0}(\Sigmat_Q^{\mathrm{lin}} - 2\Cmat_{\sigma(\bar\rho)})$ & Fol.\ $\sin\theta_{\mathrm{rms}}$ \\
+\midrule
+T3 & SSEP   & $6.02\times 10^{-14}$ & $0.1669$ & $0.1639$ & $0.0000$ & $+3.058\times 10^{-3}$ & $0.1576$ \\
+T3 & KMP    & $1.40\times 10^{-13}$ & $0.8475$ & $0.7882$ & $0.0000$ & $+5.838\times 10^{-2}$ & $0.0833$ \\
+T3 & NL\_KMP & $1.93\times 10^{-13}$ & $0.8753$ & $0.8015$ & $0.0000$ & $+6.872\times 10^{-2}$ & $0.0799$ \\
+X4 & SSEP   & $6.65\times 10^{-14}$ & $0.1645$ & $0.1607$ & $0.0000$ & $+1.065\times 10^{-4}$ & $0.1364$ \\
+X4 & KMP    & $1.52\times 10^{-13}$ & $0.8390$ & $0.7522$ & $0.0000$ & $+4.270\times 10^{-2}$ & $0.0486$ \\
+\midrule
+\multicolumn{8}{c}{\emph{Part B: Direct 3D Microscopic Lattice-Gas GPU Monte Carlo ($n=12$, $B=1536$, exact $V_0$ norms)}} \\
+\midrule
+Domain & Scenario & $(\Sigmat_Q^{\mathrm{emp}})_{11}$ & $(\Sigmat_Q^{\mathrm{MFT}})_{11}$ & $(2\Cmat_{\sigma(\bar\rho)})_{11}$ & Frob.\ Err. & $\lambda_{\min}|_{V_0}(\Sigmat^{\mathrm{emp}}-2\Cmat_{\sigma(\bar\rho)})$ & Kirchhoff Err. \\
+\midrule
+T3 & SSEP\_EQ       & $0.902 \pm 0.035$ & $0.881$ & $0.881$ & $2.41\%$ & $-0.0312 \pm 0.0426$ & $3.43\times 10^{-15}$ \\
+T3 & SSEP\_NEQ      & $0.795 \pm 0.027$ & $0.762$ & $0.740$ & $4.97\%$ & $+0.0219 \pm 0.0407$ & $6.67\times 10^{-14}$ \\
+T3 & SSEP\_NEQ$_{\Delta t=0.01}$ & $0.749 \pm 0.028$ & $0.762$ & $0.740$ & $1.16\%$ & $+0.0120 \pm 0.0350$ & $8.33\times 10^{-14}$ \\
+T3 & KMP\_EQ        & $3.373 \pm 0.120$ & $3.523$ & $3.523$ & $5.54\%$ & $-0.4027 \pm 0.1674$ & $8.66\times 10^{-15}$ \\
+T3 & KMP\_NEQ       & $4.479 \pm 0.163$ & $4.118$ & $2.749$ & $5.62\%$ & $+0.5719 \pm 0.2320$ & $1.76\times 10^{-13}$ \\
+X4 & SSEP\_NEQ      & $0.947 \pm 0.035$ & $0.906$ & $0.880$ & $3.27\%$ & $-0.0323 \pm 0.0412$ & $6.99\times 10^{-14}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{fig1_multiterminal_enclosures.pdf}
+  \caption{Verification of Theorem~\ref{thm:multiterminal} on 3D multi-terminal geometries ($M=3$ T-junction \texttt{T3}, $M=4$ cross-duct \texttt{X4}). (a) Continuum 3D MFT ($n=40$, orthonormal $V_0$ projection): unit transverse variance orthogonal to $\bar\Qvec$ compared against the Theorem~\ref{thm:multiterminal}(3) floor $2\uvec_\perp^\top\Cmat_{\sigma(\bar\rho)}\uvec_\perp$ and the identically vanishing rank-$1$ GH-TUR. (b) Direct 3D microscopic SSEP and KMP lattice-gas GPU Monte Carlo ($n=12, B=1536, \Delta t=0.02$, $\pm 1\mathrm{SE}$ bootstrap bars on $(\Sigmat_Q^{\mathrm{emp}})_{11}$) matching $2\Gmat_{\sigma(\bar\rho)}$ within $2.4\%$--$5.6\%$ $V_0$-Frobenius error ($1.16\%$ in the $\Delta t=0.01$ refinement row of Table~\ref{tab:thm1_num}) and strictly exceeding $2\Cmat_{\sigma(\bar\rho)}$ in nonlinear \texttt{T3 KMP\_NEQ}.}
+  \label{fig:thm1}
+\end{figure}
+
+\subsection{Suites 2 \& 5: Transverse Filamentation, Szeg\H{o}--Weinberger Maximality, Onofri--Cianchi Pinning, UV Collapse, and Dirichlet Restoration (Theorems~\ref{thm:filamentation} and~\ref{thm:isoperimetric})}
+
+Across seven unit-area ($A_\perp = 1$) cross-sections discretized at $n=96$ ($91/91$ runs fully converged; Table~\ref{tab:thm25_num}, Part~A; Figure~\ref{fig:thm2}(a)), the computed Neumann eigenvalues and KMP thresholds ($D_0=c_\sigma=\rho_0=L_x=1$) confirm the Szeg\H{o}--Weinberger circular-disk maximality of Theorem~\ref{thm:isoperimetric}(1) alongside the empirical shape ranking: circular disk ($j_c = 3.2553$, analytic $j'_{1,1}\sqrt{\pi}=3.2634$) $>$ square ($3.1415$, analytic $\pi$) $>$ $2{:}1$ ellipse ($2.3326$) $>$ $2{:}1$ rectangle ($2.2214$) $>$ $4{:}1$ rectangle ($1.5708$) $>$ dumbbell ($1.3808$). Multi-start local nonlinear static optimization (L-BFGS-B) at $j_*/j_c = 8.0$ yields $81.1\%$--$96.5\%$ action collapse relative to the homogeneous state and directly observes spontaneous pinning (measuring wall/corner distances to boundary-cell centers): filaments pin to the smooth Neumann wall on the disk and ellipse ($d_{\mathrm{wall}} = 0.0000$) and snap directly into the $90^\circ$ corner on the square and rectangles ($d_{\mathrm{corner}} = 0.0074 = h/\sqrt{2}$), making the square action ($6.345$) strictly lower than the disk ($8.571$) at equal $j_*/j_c = 8.0$. (In the low-current sweep, near-uniform initializations at $j_*/j_c \le 1.2$ track local minima and do not show that the uniform branch is globally optimal; indeed, the explicit two-mode quartic trial of Step~2.1 in Appendix~\ref{app:thm2} beats the uniform state on $\T^2$ and the square for $j_*/j_c \gtrsim 0.9830$---e.g.\ at $j_*/j_c = 0.99$ with $\epsilon = 0.2$---while broader multi-mode perturbations extend the subcritical filament branch further below $j_c$.) In contrast, all seven shapes run with concave SSEP mobility ($\sigma''=-2<0$) at $5 j_c^{\mathrm{KMP}}$ remain completely uniform ($\mathrm{Var}(\rho) < 5\times 10^{-14}$, action saving $< 5\times 10^{-13}$), confirming the Theorem~\ref{thm:filamentation}(1) dichotomy.
+
+Radial symmetry-restricted minimization on truncated circular sectors of imposed opening angle $\theta_0 \in \{2\pi, \pi, \pi/2, \pi/3\}$ over $3.30$ decades ($N_r = 600$, $r_{\min} = 10^{-8}R$, $j_* \in [5, 10^4]$, all runs strictly converged; Table~\ref{tab:thm25_num}, Part~B; Figure~\ref{fig:thm2}(b)) provides numerical confirmation of the exact Theorem~\ref{thm:filamentation}(2) leading Onofri--Cianchi slope $\theta_0$ via backward logarithmic secants within $1.31\%$--$1.54\%$ from above across all four angle classes (note that the $\theta_0=2\pi$ calculation is a truncated radial disk rather than a periodic torus, and tests the leading slope of the radial symmetry-restricted sector rather than the $+O(1)$ remainder or global pinning), while the 2D strip ($d_\perp=1$, strictly converged across the sweep up to $j_* = 257.4$) grows linearly ($\Phi_{\mathrm{2D}}/j_* = 1.5591$ at $j_* = 257.4$). Auxiliary 2D overdamped Langevin relaxation ensembles of the static filamentation functional ($n=44$, $B=64$ trajectories; Figure~\ref{fig:thm2}(c)) directly resolve the geometric bifurcation separation: at $j_*=2.8$, the dumbbell ($j_c = 1.33$) exhibits $\langle\mathrm{Var}(\rho)\rangle = 0.5200 \pm 0.0039$ versus $0.0035 \pm 0.0003$ in the equal-area circular disk ($j_c = 3.24$)---a $147\times$ separation---before the disk itself jumps $97.63\times$ to $0.3458 \pm 0.0058$ at $j_* = 3.6$.
+
+\begin{table}[htbp]
+\centering
+\caption{Theorems~\ref{thm:filamentation} and~\ref{thm:isoperimetric} numerical tests ($D_0=c_\sigma=\rho_0=1$, $A_\perp=1$ for KMP; $\rho_0=\frac{1}{2}$ for SSEP controls): equal-area cross-section Szeg\H{o}--Weinberger ordering and spontaneous wall/corner pinning at $j_*/j_c = 8.0$ ($91/91$ converged, Part~A), $3.30$-decade radial-sector backward logarithmic secant slopes at $j_*=10^4$ vs.\ 2D strip (Part~B), shrinking-mass ($\gamma=1$) 3D UV traveling-droplet collapse for Gaussian and compact $C^2$ ($p=8$, admissible for both $\alpha=2$ and $\alpha=5/3$) bumps across $\ell\in[10^{-1},10^{-8}]$ (Part~C), and $32\times 20\times 20$ open Dirichlet vs.\ periodic $L_x\Phi_{\mathrm{fil}}^{\mathrm{2D}}$ 3D square duct at $j_*=12.0$ (Part~D).}
+\label{tab:thm25_num}
+\scriptsize
+\setlength{\tabcolsep}{2.0pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\multicolumn{7}{c}{\emph{Part A: Equal-Area Cross-Sections ($n=96$, $91/91$ converged, KMP $j_*/j_c = 8.0$; SSEP control $\rho_0=\frac{1}{2}$, $\mathrm{Var}(\rho)<5\times 10^{-14}$)}} \\
+\midrule
+Cross-Section & $\lambda_2^{\mathrm{num}}$ & $j_c^{\mathrm{3D}}$ & $\Phi_{\mathrm{hom}}$ & $\Phi_{\mathrm{fil}}$ & Saving & Peak Location \\
+\midrule
+Periodic $\T^2$ & $39.4643$ & $6.2821$ & $631.43$ & $22.151$ & $96.5\%$ & Interior (no wall) \\
+Circular Disk   & $10.5973$ & $3.2553$ & $169.56$ & $8.571$  & $94.9\%$ & Smooth wall ($d_{\mathrm{wall}}=0.000$) \\
+Square          & $9.8687$  & $3.1415$ & $157.90$ & $6.345$  & $96.0\%$ & $90^\circ$ corner ($d_{\mathrm{corn}}=0.0074$) \\
+Ellipse ($2{:}1$) & $5.4413$ & $2.3326$ & $87.06$ & $6.954$ & $92.0\%$ & Smooth wall ($d_{\mathrm{wall}}=0.000$) \\
+Rectangle ($2{:}1$) & $4.9346$ & $2.2214$ & $78.95$ & $5.593$ & $92.9\%$ & $90^\circ$ corner ($d_{\mathrm{corn}}=0.0074$) \\
+Rectangle ($4{:}1$) & $2.4673$ & $1.5708$ & $39.48$ & $4.740$ & $88.0\%$ & $90^\circ$ corner ($d_{\mathrm{corn}}=0.0074$) \\
+Dumbbell        & $1.9065$  & $1.3808$ & $30.50$  & $5.757$  & $81.1\%$ & Smooth wall ($d_{\mathrm{wall}}=0.000$) \\
+\midrule
+\multicolumn{7}{c}{\emph{Part B: $3.30$-Decade Radial-Sector Backward Secants ($L_x=1$, $j_*=10^4$) vs.\ 2D Strip ($j_*=257.4$)}} \\
+\midrule
+Geometry & $\theta_0$ & $j_*$ & $\Phi_{\mathrm{rad}}$ & $\Delta\Phi/\Delta\ln j_*$ & Theory $\theta_0$ & $\Phi_{\mathrm{rad}}/j_*$ \\
+\midrule
+3D Sector ($\theta_0=2\pi$) & $2\pi$   & $10^4$  & $59.4430$ & $6.3799$ & $6.2832$ & $0.0059$ \\
+3D Sector ($\theta_0=\pi$)  & $\pi$    & $10^4$  & $30.8261$ & $3.1870$ & $3.1416$ & $0.0031$ \\
+3D Sector ($\theta_0=\pi/2$)& $\pi/2$  & $10^4$  & $15.9649$ & $1.5921$ & $1.5708$ & $0.0016$ \\
+3D Sector ($\theta_0=\pi/3$)& $\pi/3$  & $10^4$  & $10.8583$ & $1.0609$ & $1.0472$ & $0.0011$ \\
+2D Strip ($d_\perp=1$) & ---    & $257.4$ & $401.32$  & ---      & Linear   & $1.5591$ \\
+\midrule
+\multicolumn{7}{c}{\emph{Part C: Shrinking-Mass ($\gamma=1$) Traveling-Droplet UV Collapse ($\ell: 10^{-1} \to 10^{-8}$, Gaussian \& Compact $C^2$ $p=8$)}} \\
+\midrule
+Profile \& Regime $(d,\alpha)$ & Mobility & $\Iact(10^{-1})$ & $\Iact(10^{-8})$ & $\Iact_{\mathrm{grad}}(10^{-8})$ & $\Iact_{\mathrm{curr}}(10^{-8})$ & Scaling Behavior \\
+\midrule
+Gauss: $d=3,\; \alpha=2$ (KMP)    & Unbounded & $3.577$ & $2.472\times 10^{-4}$ & $2.25\times 10^{-4}$ & $2.26\times 10^{-5}$ & $\Theta(\ell\ln^{5/2}\ell^{-1})\to 0$ \\
+$C^2$ ($p=8$): $d=3,\; \alpha=2$  & Unbounded & $7.989$ & $4.115\times 10^{-4}$ & $4.11\times 10^{-4}$ & $4.13\times 10^{-8}$ & $\Theta(\ell^{3/4})\to 0$ (Thm.~2(3)) \\
+Gauss: $d=3,\; \alpha=5/3$        & Unbounded & $4.782$ & $2.285\times 10^{-1}$ & $1.58\times 10^{-1}$ & $7.03\times 10^{-2}$ & $O(\ell^{1/3})\to 0$ \\
+$C^2$ ($p=8$): $d=3,\; \alpha=5/3$& Unbounded & $17.42$ & $2.425\times 10^{-1}$ & $2.40\times 10^{-1}$ & $2.67\times 10^{-3}$ & $O(\ell^{1/3})\to 0$ (admissible $p=8$) \\
+Gauss: $d=3,\; \alpha=3/2$        & Unbounded & $5.588$ & $2.806\times 10^{1}$  & $1.68\times 10^{1}$  & $1.12\times 10^{1}$  & Ansatz $O(1)$ plateau \\
+Gauss: $d=3,\; \alpha=1.3$        & Unbounded & $6.799$ & $1.282\times 10^{4}$  & $6.63\times 10^{3}$  & $6.19\times 10^{3}$  & Diverges $O(\ell^{-0.4})$ \\
+Gauss: $d=2,\; \alpha=2$ (2D KMP) & Unbounded & $3.290$ & $4.829\times 10^{2}$  & $3.85\times 10^{2}$  & $9.79\times 10^{1}$  & Diverges \\
+Gauss: $d=3,\; \alpha=2$          & $\min(\rho^2,10)$ & $4.658$ & $3.087\times 10^{21}$ & $8.42\times 10^{20}$ & $2.24\times 10^{21}$ & Blocked (Thm.~2(3)) \\
+\midrule
+\multicolumn{7}{c}{\emph{Part D: Full 3D Square Duct ($32\times 20\times 20$, $j_*=12.0$, $\rho_a=\rho_b=1$, asymptote $\Phi_{\mathrm{open}}/j_*\to 1.0$)}} \\
+\midrule
+Duct Length $L_x$ & $\Phi_{\mathrm{hom}}$ & $L_x\Phi_{\mathrm{fil}}^{\mathrm{2D}}$ & $\Phi_{\mathrm{open}}$ & $\Phi_{\mathrm{open}}/j_*$ & $\Phi_{\mathrm{fil}}^{\mathrm{2D}}$ & Regime \\
+\midrule
+$L_x = 1.0$ & $36.00$  & $5.31$  & $9.87$  & $0.8229$ & $5.31$ & Short duct \\
+$L_x = 2.0$ & $72.00$  & $10.61$ & $10.82$ & $0.9015$ & $5.31$ & Monotonic approach \\
+$L_x = 4.0$ & $144.00$ & $21.23$ & $11.28$ & $0.9401$ & $5.31$ & Monotonic approach \\
+$L_x = 8.0$ & $288.00$ & $42.45$ & $11.36$ & $0.9463$ & $5.31$ & $L_x$-indep.\ linear limit \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{fig2_filamentation_szego_log_collapse.pdf}
+  \caption{Numerical tests of Theorems~\ref{thm:filamentation}(1)--(2) and~\ref{thm:isoperimetric}(1). (a) Exact Szeg\H{o}--Weinberger equal-area ordering ($A_\perp=1$, $n=96$): among bounded connected Neumann-walled planar cross-sections, the circular disk uniquely maximizes the transverse threshold $j_c^{\mathrm{3D}}$. (b) Radial minimization on truncated circular sectors of angle $\theta_0 \in \{2\pi,\pi,\pi/2,\pi/3\}$ over $3.30$ decades confirming leading slopes $\theta_0$ versus linear $O(|j_*|)$ growth in a 2D strip ($d_\perp=1$). (c) 2D auxiliary overdamped Langevin relaxation ensembles of the static functional ($n=44, B=64$): $147\times$ transverse-variance separation between dumbbell ($j_c=1.33$) and equal-area circular disk ($j_c=3.24$) at $j_*=2.8$, followed by the disk's $97.63\times$ jump at $j_*=3.6$.}
+  \label{fig:thm2}
+\end{figure}
+
+Figure~\ref{fig:thm3}(a) and Table~\ref{tab:thm25_num} (Part~C) test the shrinking-mass ($\gamma=1$, $M_\ell = \ell$) traveling-droplet collapse of Theorem~\ref{thm:filamentation}(3) across $\ell \in [10^{-1}, 10^{-8}]$ ($j_* = 2.0$, $\bar\rho = 1.0$) for both an auxiliary Gaussian radial quadrature on effectively unbounded space ($N_u = 4000$, shown for scaling comparison) and the strictly periodic compactly supported $C^2$ ($p=8$) bump of Theorem~\ref{thm:filamentation}(3) (edge-resolved quadrature $s = t^4$; note that Theorem~\ref{thm:filamentation}(3)'s minimum exponent gives $p=8$ for $\alpha=2$ and $p=6$ for $\alpha=5/3$, with $p=8$ also admissible): unconstrained 3D KMP ($d=3, \alpha=2$) collapses by $14{,}471\times$ for the Gaussian ($3.577 \to 2.472\times 10^{-4}$, $\Theta(\ell\ln^{5/2}\ell^{-1})$ scaling) and by $19{,}414\times$ for the compact $p=8$ bump ($7.989 \to 4.115\times 10^{-4}$, local exponent $0.734 \to 3/4$), and $d=3, \alpha=5/3$ collapses cleanly as $O(\ell^{1/3})\to 0$ for both profiles ($4.782 \to 2.285\times 10^{-1}$ Gaussian; $17.42 \to 2.425\times 10^{-1}$ compact $p=8$, finest-interval exponent $0.333 \to 1/3$). By contrast, the $\gamma=1$ Gaussian ansatz sits at a flat $O(1)$ plateau ($28.06$) at $\alpha = 3/2$, diverges for $d=3, \alpha=1.3$ ($1.28\times 10^4$) and $d=2, \alpha=2$ ($4.83\times 10^2$), and rockets to $3.09\times 10^{21}$ under the clipped quadratic mobility $\sigma(\rho)=\min(\rho^2,10)$ (illustrating the periodic bounded-mobility floor $\frac{1}{T}\Iact_{[0,T]} \ge V j_*^2/(4\sigma_{\max})$ valid for any $\sigma\le\sigma_{\max}$). Note that this quadrature tests the explicit $\gamma=1$ droplet family and does not by itself exclude collapse below $\alpha=3/2$ via other space-time paths (Remark~\ref{rem:heydecker} and Open Question~\ref{oq:cutoff}). Figure~\ref{fig:thm3}(b) and Table~\ref{tab:thm25_num} (Part~D) test the open-reservoir transverse suppression of Theorem~\ref{thm:filamentation}(4) on $32\times 20\times 20$ 3D square ducts (multi-started from both 3D corner-filament and 1D axial seeds): as $L_x$ increases from $0.5$ to $8.0$ at $j_*=12.0$, the periodic-tube reference $L_x\Phi_{\mathrm{fil}}^{\mathrm{2D}}$ grows strictly linearly in $L_x$ ($2.65 \to 42.45$, $\Phi_{\mathrm{fil}}^{\mathrm{2D}} = 5.31$), whereas all $15/15$ open Dirichlet-end-cap 3D runs collapse onto the transversely uniform discrete 1D $32$-cell minimum ($\mathrm{midplane\ Var}(\rho) < 1.3\times 10^{-10}$, matching an independent 1D $32$-cell optimization to $< 10^{-9}$) and saturate monotonically below the leading continuum slope $j_* = 12.0$ ($0.6925 \to 0.8229 \to 0.9015 \to 0.9401 \to 0.9463$). Note that the $32$-cell axial finite-volume grid introduces discretization error across the large-$L_x$ runs---falling slightly below the continuum lower bound~\eqref{eq:thm2_open_o1} at $L_x=4, j_*=12$ ($11.28$ vs.\ $11.383$), at $L_x=8, j_*=12$ ($11.3557$, $2.9\%$ below the exact Theorem~\ref{thm:filamentation}(4) continuum value $A_\perp\Phi_{\mathrm{1D}}^{\mathrm{open,KMP}} = 11.6979 \in [11.6916,\, 12.0000]$, whereas a 1D finite-element computation with $N_x=256$ gives $11.6991 \ge 11.6979$), and similarly at $L_x=8, j_*\in\{4.5, 7.0\}$---confirming that the $32\times 20\times 20$ suite verifies discrete 3D$\to$1D transverse collapse rather than continuum-limit accuracy.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{fig3_uv_droplet_and_open_dirichlet.pdf}
+  \caption{Numerical tests of Theorem~\ref{thm:filamentation}(3)--(4). (a) Shrinking-mass ($\gamma=1$) traveling-droplet action rate $\Iact_{\mathrm{drop}}(\ell)$ vs.\ radius $\ell \in [10^{-1},10^{-8}]$: unconstrained 3D power-law mobilities with $\alpha > 3/2$ collapse toward $0$ (at $\alpha=2$: $\Theta(\ell\ln^{5/2}\ell^{-1})$ for Gaussian and $\Theta(\ell^{3/4})$ for compact $C^2$ $p=8$; at $\alpha=5/3$: plotted Gaussian curve scales as $O(\ell^{1/3})$, with both Gaussian and compact $C^2$ $p=8$ values reported in Table~\ref{tab:thm25_num}), whereas $\alpha=3/2$ hits an $O(1)$ ansatz plateau, $\alpha=1.3$ and 2D KMP diverge, and the clipped quadratic mobility $\sigma(\rho)=\min(\rho^2,10)$ is strictly blocked. (b) Full 3D square duct ($32\times 20\times 20$, multi-started from 3D corner and 1D axial seeds): open Dirichlet end-caps suppress the $L_x\Phi_{\mathrm{fil}}^{\mathrm{2D}}$ periodic filamentation branch and collapse onto the discrete 1D solution monotonically below the leading continuum asymptote $D_0 A_\perp j_*/(c_\sigma\rho_a)$ (dotted lines).}
+  \label{fig:thm3}
+\end{figure}
+
+\subsection{Suites 3 \& 4: Open-Port 3-Way Hodge Splitting, Closed-Box Microscopic Dipole, and Anisotropic Non-Proportional Breakdown (Theorems~\ref{thm:curled} and~\ref{thm:nonprop})}
+
+On an open 2-terminal 3D unit cube ($n\in\{16,24,32\}$, Dirichlet end ports at $x=0,1$, insulating Neumann side walls on $y,z\in\{0,1\}$, conductance $C_\sigma = 0.241939$ at $n=32$; Table~\ref{tab:thm34_num}, Part~A), the discrete $\Bmat^{-1}$-weighted three-way Helmholtz--Hodge decomposition $\mathcal{G}_0 \oplus \mathcal{H}_{\mathrm{harm}} \oplus \mathcal{S}_0$ satisfies all three pairwise orthogonalities and Pythagorean splitting to $< 9.0\times 10^{-14}$ (with $I_{\mathrm{harm}} = \bar Q^2/(4C_\sigma)$ to $< 10^{-13}$) and confirms exact clamped-$\Qvec=\mathbf{0}$ solenoidal dissipation savings: $100.0\%$ for pure solenoidal driving ($\bar Q = 0$, $I_{\mathrm{ss}}=5.2957 \to I_{\mathrm{harm}}(\mathbf{0}) = 0.0000$), $46.7\%$ for mixed curl-plus-harmonic driving ($\bar Q = 2.4194$, $I_{\mathrm{ss}}=11.3442 \to I_{\mathrm{harm}}(\mathbf{0}) = 6.0485$), and $0.0\%$ for pure harmonic driving ($\bar Q = 0.2419$, $I_{\mathrm{ss}} = I_{\mathrm{harm}}(\mathbf{0}) = 0.0605$).
+
+Direct 3D microscopic closed-box WASEP GPU Monte Carlo ($12^3$ lattice, $B=1024$ replicas, $T_{\mathrm{meas}}=1200$, strictly clamped $\Qvec\equiv\mathbf{0}$; Table~\ref{tab:thm34_num}, Part~B; Figure~\ref{fig:thm4}(a)) agrees closely with the uniform-density ($\rho\equiv\frac{1}{2}$) discrete-lattice solenoidal eddy approximation $m_x^{\mathrm{eddy}}$ across all curled-drive amplitudes $E_0 \in \{0, 1.5, 3.0, 5.0\}$ (e.g.\ $m_x = 1.9251 \pm 0.0004$ vs.\ $1.9257$ at $E_0=5.0$, compatible within $1.5\sigma$, with the largest mean deviation across all four drives being $1.85\,$SE at $E_0=0$, $-0.0008\pm 0.0004$ vs.\ $0$; because the ensemble initializes i.i.d.\ $\mathrm{Bernoulli}(\frac{1}{2})$ occupations—averaging over particle-number sectors around mean $\rho_0=\frac{1}{2}$ rather than fixing a single mass sector—and advances bonds via split-step probabilities $1-e^{-r_\pm\Delta t}$ with $O(h_b^2)$ boundary-cell divergence, $m_x^{\mathrm{eddy}}$ and the discrete graph variances serve as microscopic benchmarks rather than exact finite-lattice theorems implied by continuum Theorem~\ref{thm:curled}). At $E_0 = 0$, the empirical variance $\Sigmat_{m_x}^{\mathrm{emp}} = 0.2154\pm 0.0095$ agrees within $1.0\sigma$ with the discrete Leray-projected graph benchmark $\Sigmat_{m_x}^{\mathrm{Hodge}} = 0.2062$ (while $\Sigmat_{m_x}^{\mathrm{act}} = 0.2276$ is the looser unprojected bond-activity benchmark). At nonzero $E_0 \in \{1.5, 3.0, 5.0\}$, empirical variances deviate from the graph benchmark $0.2062$ by $-0.72\sigma, +0.55\sigma$, and $+1.53\sigma$ respectively (all within $1.53\sigma$; $0.1999\pm 0.0088$ at $E_0=1.5$ and $0.2211\pm 0.0098$ at $E_0=5.0$), and the empirical-to-modeled dipole precision ratio $2 m_x^2 / (\Sigmat_{m_x}\mathrm{EP}_{\mathrm{sol}})$ (computed with the uniform-density eddy entropy production $\mathrm{EP}_{\mathrm{sol}}$) reaches a maximum of $0.98203 < 1$ at $E_0=1.5$ (undefined at equilibrium $E_0=0$).
+
+Finally, 3D inhomogeneous anisotropic elliptic solves ($n=32$, $30$ parameter points across $(\gamma_D,\gamma_S)$ and spatial phase misalignment $\delta\in[0,\pi]$; Table~\ref{tab:thm34_num}, Part~C; Figure~\ref{fig:thm4}(b)) verify Theorem~\ref{thm:nonprop} on all $30/30$ rows via the three-way primal--dual conductance sandwich $C_{\mathrm{Th}} := R_{\mathrm{fol}}^{-1} \le C_{\Bmat} \le G_{\Bmat} := \int_\Omega \nabla h\cdot\Bmat\nabla h\,d^3x = \frac{1}{2}\Sigma_Q^{\mathrm{exact}}$ (for constant scalar $\sigma(\rho)\equiv\sigma_0$, where Dirichlet's principle gives $C_{\Bmat}\le G_{\Bmat}$ and $\Sigma_Q^{\mathrm{exact}} = 2G_{\Bmat}$): exact collapse as in Akkermans et al.~\cite{Akkermans2013} (ABDS; $\Delta_{\mathrm{Dir}} = \Delta_{\mathrm{Th}} = 0.00\%$) at both proportional points ($\delta=0, \gamma_D=\gamma_S \in \{1,2\}$), while non-proportional phase misalignment separates the two inequivalent metrics of Theorem~\ref{thm:nonprop}(2): the harmonic Dirichlet-energy / covariance mismatch $\Delta_{\mathrm{Dir}} = G_{\Bmat}/C_{\Bmat}-1 = \Sigma_Q/(2C_{\Bmat})-1$ plotted in Figure~\ref{fig:thm4}(b) rises monotonically to $6.21\%$ at $(\gamma_D=1, \gamma_S=4, \delta=\pi)$ (where $\Delta_{\mathrm{Th}} = 51.3\%$), whereas the distinct Thomson foliation gap $\Delta_{\mathrm{Th}} = C_{\Bmat}R_{\mathrm{fol}}-1$ reaches $60.3\%$ at $(\gamma_D=6, \gamma_S=0.2, \delta=\pi)$ (where $\Delta_{\mathrm{Dir}} = 2.66\%$).
+
+\begin{table}[htbp]
+\centering
+\caption{Theorems~\ref{thm:curled} and~\ref{thm:nonprop} verification: open 2-terminal 3D cube 3-way weighted Hodge splitting ($n=32$, Dirichlet ports at $x=0,1$, Part~A; ``Dipole TUR'' denotes the solenoidal dipole precision ratio $2(\bar m_x^{\mathrm{sol}})^2/(\Sigmat_{m_x}^{\mathrm{Hodge}}\dot\Sigma_{\mathrm{sol}})$, undefined when $\bar\Jvec_{\mathrm{sol}}=\mathbf{0}$), direct 3D closed-box microscopic WASEP GPU Monte Carlo at $\Qvec\equiv\mathbf{0}$ ($12^3, B=1024, T_{\mathrm{meas}}=1200$, Part~B; ``TUR Ratio'' undefined at equilibrium $E_0=0$), and 3D inhomogeneous anisotropic primal--dual enclosures ($n=32$, representative $\delta\in\{0,\pi\}$ rows, Part~C; reporting the harmonic Dirichlet-energy mismatch $\Delta_{\mathrm{Dir}} = G_{\Bmat}/C_{\Bmat}-1$ alongside $C_{\mathrm{Th}} = R_{\mathrm{fol}}^{-1}$).}
+\label{tab:thm34_num}
+\scriptsize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\multicolumn{7}{c}{\emph{Part A: Continuum Open 2-Terminal 3D Weighted 3-Way Hodge Splitting ($n=32$, $C_\sigma = 0.2419$)}} \\
+\midrule
+Drive Type & Hodge Orth.\ Err. & Pyth.\ Err. & $I_{\mathrm{ss}}$ & $I_{\mathrm{harm}}(\mathbf{0})$ & Escape Frac. & Dipole TUR \\
+\midrule
+Pure solenoidal & $0.00$ & $0.00$ & $5.2957$ & $0.0000$ & $100.0\%$ & $0.8694$ \\
+Mixed curl+harm & $8.99\times 10^{-14}$ & $1.95\times 10^{-14}$ & $11.3442$ & $6.0485$ & $46.7\%$  & $0.8694$ \\
+Pure harmonic   & $2.58\times 10^{-15}$ & $1.28\times 10^{-15}$ & $0.0605$ & $0.0605$ & $0.0\%$   & --- \\
+\midrule
+\multicolumn{7}{c}{\emph{Part B: Direct 3D Microscopic Closed-Box WASEP GPU KMC ($\Qvec\equiv\mathbf{0}$, $12^3$, $B=1024$)}} \\
+\midrule
+Curled Drive $E_0$ & $m_x^{\mathrm{emp}}$ & $m_x^{\mathrm{eddy}}$ & $\Sigmat_{m_x}^{\mathrm{emp}}$ & $\Sigmat_{m_x}^{\mathrm{Hodge}}$ & $\Sigmat_{m_x}^{\mathrm{act}}$ & TUR Ratio \\
+\midrule
+$E_0 = 0.0$ & $-0.0008 \pm 0.0004$ & $+0.0000$ & $0.2154 \pm 0.0095$ & $0.2062$ & $0.2276$ & --- \\
+$E_0 = 1.5$ & $+0.5756 \pm 0.0004$ & $+0.5757$ & $0.1999 \pm 0.0088$ & $0.2062$ & $0.2278$ & $0.9820$ \\
+$E_0 = 3.0$ & $+1.1528 \pm 0.0004$ & $+1.1527$ & $0.2113 \pm 0.0093$ & $0.2062$ & $0.2284$ & $0.9304$ \\
+$E_0 = 5.0$ & $+1.9251 \pm 0.0004$ & $+1.9257$ & $0.2211 \pm 0.0098$ & $0.2062$ & $0.2297$ & $0.8903$ \\
+\midrule
+\multicolumn{7}{c}{\emph{Part C: 3D Inhomogeneous Anisotropic Non-Proportional Breakdown ($n=32$, selected rows of 30)}} \\
+\midrule
+$(\gamma_D,\gamma_S,\delta)$ & Regime & $C_{\mathrm{Th}}$ (LB) & $C_{\Bmat}$ (Exact) & $G_{\Bmat}$ (UB) & $\Delta_{\mathrm{Dir}}$ & Ordering \\
+\midrule
+$(1.0, 1.00, 0)$    & Proportional     & $0.9889$ & $0.9889$ & $0.9889$ & $0.00\%$ & Exact ABDS \\
+$(1.0, 1.00, \pi)$  & Phase-misaligned & $0.6562$ & $0.9889$ & $1.0367$ & $4.84\%$ & Strict gap \\
+$(2.0, 2.00, 0)$    & Proportional     & $0.9925$ & $0.9925$ & $0.9925$ & $0.00\%$ & Exact ABDS \\
+$(1.0, 4.00, \pi)$  & Non-proportional & $0.6580$ & $0.9954$ & $1.0572$ & $6.21\%$ & Strict gap \\
+$(4.0, 0.25, \pi)$  & Non-proportional & $0.6242$ & $0.9822$ & $1.0108$ & $2.91\%$ & Strict gap \\
+$(6.0, 0.20, \pi)$  & Non-proportional & $0.6122$ & $0.9814$ & $1.0075$ & $2.66\%$ & Strict gap \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{fig4_curled_drive_and_anisotropic_dual.pdf}
+  \caption{Verification of Theorems~\ref{thm:curled} and~\ref{thm:nonprop}. (a) Direct 3D closed-box microscopic WASEP GPU Monte Carlo ($\Qvec\equiv\mathbf{0}$, $12^3, B=1024$): internal solenoidal magnetic-dipole moment $m_x$ closely tracking the uniform-density eddy approximation, with inset reporting open 2-terminal 3-way Hodge dissipation savings ($100.0\%$ pure solenoidal, $46.7\%$ mixed, $0.0\%$ pure harmonic). (b) Harmonic Dirichlet-energy / covariance mismatch $\Delta_{\mathrm{Dir}} = G_{\Bmat}/C_{\Bmat} - 1 = \Sigma_Q/(2C_{\Bmat}) - 1$ in 3D inhomogeneous anisotropic media ($n=32$; distinct from the Thomson foliation gap $\Delta_{\mathrm{Th}} = C_{\Bmat}R_{\mathrm{fol}}-1$, which reaches $60.3\%$): exact $0.00\%$ at proportional ABDS points ($\delta=0, \gamma_D=\gamma_S$) rising monotonically to $6.21\%$ under non-proportional phase misalignment.}
+  \label{fig:thm4}
+\end{figure}
+
+\FloatBarrier
+\section{Discussion, Scope, and Open Questions}
+\label{sec:discussion}
+
+Our five theorems establish a unified three-dimensional variational theory of nonlinear Macroscopic Fluctuation Theory, revealing structural phenomena---multi-terminal covariance floors beyond the rank-$1$ TUR, exact Helmholtz--Leray transverse filamentation, exact $+O(1)$ Onofri--Cianchi wall/corner energetic advantage for static KMP filaments, super-critical 3D UV droplet collapse ($\alpha > 3/2$), exact $T$-periodic 3D$=$1D open-Dirichlet Additivity Principle restoration, curled-drive solenoidal dissipation savings, non-proportional Thomson resistance improvement, and Szeg\H{o}--Weinberger circular-cylinder maximality---that are absent in one spatial dimension, with the critical Onofri--Cianchi logarithmic static KMP law specifically tied to the two-dimensional cross-section of a 3D tube (whereas in 2D strips the static KMP rate grows linearly, and dynamic collapse in 2D depends on the mobility exponent and instantaneous vs.\ time-averaged current constraint).
+
+\paragraph{Scope.} Several limits of validity deserve emphasis:
+\begin{enumerate}
+  \item The trajectory-wide lower bound~\eqref{eq:thm1_lower}, the periodic bounded-mobility floor $\frac{1}{T}\Iact_{[0,T]} \ge V j_*^2/(4\sigma_{\max})$, and the closed-box dipole lower bound~\eqref{eq:thm3_box_lower} require bounded mobility $\sigma(\rho)\le\sigma_{\max}$ (as in SSEP and hard-core lattice gases); as Theorem~\ref{thm:filamentation}(3) proves, no positive trajectory-wide continuum lower bound can hold for unconstrained power-law mobilities with $\alpha > 3/2$ (including 3D KMP) on periodic 3D tubes.
+  \item Conversely, the stationary-mobility upper bound and $(M-1)$-dimensional covariance floor~\eqref{eq:thm1_upper}--\eqref{eq:thm1_cov} hold for arbitrary strictly positive $\sigma\in C^0(I_\rho)$ (including KMP), provided the reservoir densities stay strictly inside $I_\rho$ (if all reservoir densities simultaneously approach $0$ or $1$ in SSEP, $\Cmat_{\sigma(\bar\rho)}$ degenerates to $0$).
+  \item Theorem~\ref{thm:filamentation}(2)--(4) separates three regimes that must not be conflated: periodic static AP ($\frac{\theta_{\min}L_x D_0^2}{c_\sigma}\ln|j_*| + O(1)$), unconstrained periodic time-dependent power-law models ($\Phi_{\mathrm{3D}}^{\mathrm{per}}\equiv 0$ for $\alpha > 3/2$ via infimizing shrinking-mass UV droplets), and open Dirichlet-end-cap 3D KMP (exact 3D$=$1D Additivity Principle equality $\Phi_{\mathrm{3D}}^{\mathrm{open,KMP}}(j_*) = A_\perp\Phi_{\mathrm{1D}}^{\mathrm{open,KMP}}(j_*)$ over all $T$-periodic paths for every $j_*\in\R$ and every $T>0$, versus free-endpoint finite-$T$ collapse when initial-state cost is omitted). Furthermore, Theorem~\ref{thm:filamentation}(1) establishes the exact static second-variation instability threshold $j_c^{\mathrm{3D}}$, which does not by itself prove the global structure of nonlinear branches or dynamic transitions.
+  \item Our numerical tests use only direct three-dimensional microscopic lattice-gas (SSEP, KMP, WASEP), 2D auxiliary Langevin relaxation, and 3D elliptic/variational PDE simulations; direct laboratory measurement of exponential or heavy-tailed rare-event current rate functions in three-dimensional classical diffusive conductors remains an experimental frontier.
+\end{enumerate}
+
+\begin{openquestion}[Microscopic Lattice-Cutoff Scaling and Criticality for 3D Power-Law Mobilities]
+\label{oq:cutoff}
+Theorem~\ref{thm:filamentation}(3) proves that unconstrained continuum 3D power-law models collapse to $\Phi_{\mathrm{3D}}^{\mathrm{per}}(j_*)\equiv 0$ for every $\alpha > 3/2$ under an instantaneous spatial-mean current constraint (while the clipped-exponent fixed-mass burst heuristic of Remark~\ref{rem:heydecker} points to $\alpha > 4/3$ under time-averaged constraints, matching the 3D Sobolev scaling of $w = (1+\rho)^{1-\beta/2}$ at $\beta=3/2$ and $\beta=4/3$). Establishing sharp continuum positivity at and below $\alpha = 3/2$ (instantaneous) and $\alpha = 4/3$ (time-averaged)---together with determining on a microscopic 3D lattice of linear size $L$ (spacing $a=L^{-1}$) the exact finite-size scaling exponent $\gamma \in (0,3)$ of the anomalous sub-extensive large-deviation action $I_L(j_*) \sim L^\gamma f(j_*)$---remains an important open problem.
+\end{openquestion}
+
+\begin{openquestion}[Quasipotential-Conditioned Free Endpoints and Super-Quadratic Exponents in Open 3D Tubes]
+\label{oq:open_dyn}
+Theorem~\ref{thm:filamentation}(4) proves exact 3D$=$1D Additivity Principle equality $\Phi_{\mathrm{3D}}^{\mathrm{open,KMP}}(j_*) = A_\perp\Phi_{\mathrm{1D}}^{\mathrm{open,KMP}}(j_*)$ over all $T$-periodic 3D trajectories for every $j_*\in\R$ and every $T>0$, while showing that unpenalized free-endpoint trajectories collapse the finite-$T$ action to zero. When free-endpoint trajectories are instead penalized by the stationary quasipotential $V(\rho(\cdot,0))$ (starting from the stationary state $\bar\rho$ or its large-deviation fluctuation distribution), does the long-time rate function still equal $A_\perp\Phi_{\mathrm{1D}}^{\mathrm{open,KMP}}(j_*)$ for all $j_*\in\R$, and do open Dirichlet end-caps similarly suppress 3D UV droplets for super-quadratic mobilities $\sigma(\rho)=c_\sigma\rho^\alpha$ with $\alpha > 2$?
+\end{openquestion}
+
+\begin{openquestion}[Exact Two-Sided Rate-Function Bounds for Multi-Terminal Unbounded Mobilities]
+\label{oq:unbounded}
+For $M\ge 3$ reservoirs with unbounded convex mobility (such as 3D KMP, where Theorem~\ref{thm:multiterminal}(2) does not apply), can the space-time Bogomolny--slice method of Theorem~\ref{thm:filamentation}(4) be extended to arbitrary $M$-terminal Lipschitz geometries to yield a sharp linear lower bound on $\underline{\Phi}(\Qvec)$ expressed directly in terms of the reservoir densities $\{\bar\rho_a\}$ and the Maxwell conductance matrix $\Cmat_{\Amat}$?
+\end{openquestion}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\appendix
+\section{Proofs}
+\label{app:proofs}
+
+\subsection{Proof of Theorem~\texorpdfstring{\ref{thm:multiterminal}}{1}}
+\label{app:thm1}
+
+\begin{proof}
+\emph{Step 1.1 (Existence, partition of unity, and kernel of $\Cmat_{\Amat}$).} By the separated-port hypothesis, the Lax--Milgram theorem, and the weak maximum principle~\cite{Evans2010,GilbargTrudinger2001}, each $h_a \in H^1(\Omega)$ exists uniquely, satisfies $0 \le h_a \le 1$ a.e., and obeys $\sum_{a=1}^M h_a \equiv 1$ by uniqueness of the $\Amat$-harmonic function with boundary trace $1$ on $\Gamma_D$. Hence $\sum_{a=1}^M \nabla h_a \equiv \mathbf{0}$ a.e., so $\Cmat_{\Amat}\onevec = \mathbf{0}$ and $\onevec^\top\Qvec^{\mathrm{bulk}} = 0$, giving $\Qvec^{\mathrm{bulk}} \in V_0$. For any $\alphavec\in\R^M$, set $\phi_\alpha := \sum_{a=1}^M \alpha_a h_a \in H^1(\Omega)$. Then $\alphavec^\top\Cmat_{\Amat}\alphavec = \int_\Omega \nabla\phi_\alpha\cdot\Amat\nabla\phi_\alpha\,d^3x \ge \lambda_-\|\nabla\phi_\alpha\|_{L^2(\Omega)}^2 \ge 0$. If $\alphavec^\top\Cmat_{\Amat}\alphavec = 0$, then $\nabla\phi_\alpha = \mathbf{0}$ a.e.; since $\Omega$ is connected, $\phi_\alpha$ is a constant $c\in\R$ a.e., and because $\mathcal{H}^2(\Gamma_a)>0$, $\alpha_a = \operatorname{tr}(\phi_\alpha)|_{\Gamma_a} = c$ for all $a$. Thus $\ker(\Cmat_{\Amat}) = \spn\{\onevec\}$ and $\ran(\Cmat_{\Amat}) = V_0$.
+
+\emph{Step 1.2 (Stationary solution and nonlinear bulk-drift cancellation).} Since $K: I_\rho \to K(I_\rho)$ is strictly increasing and continuous and $\sum_a h_a \equiv 1$ with $h_a \ge 0$, $K(\bar\rho(\xvec)) := \sum_{a=1}^M K(\bar\rho_a) h_a(\xvec)$ lies in $[\min_a K(\bar\rho_a), \max_a K(\bar\rho_a)] \Subset K(I_\rho)$, uniquely defining $\bar\rho\in H^1(\Omega)$ with $\bar\Jvec = -\Amat\nabla K(\bar\rho)$ and $\bar Q_a = \int_\Omega \nabla h_a\cdot\bar\Jvec\,d^3x = -\sum_b (\Cmat_{\Amat})_{ab} K(\bar\rho_b)$. For any admissible trajectory $(\rho,\jvec)$ on $[0,T]$, $w(\cdot,t) := K(\rho(\cdot,t)) - K(\bar\rho) \in H^1_{\Gamma_D}(\Omega)$ for a.e.\ $t$. Testing the weak $\Amat$-harmonicity of $\phi_\alpha = \sum_a \alpha_a h_a$ against $w(\cdot,t)$ gives $\int_\Omega \nabla\phi_\alpha\cdot(\Jvec_{\mathrm{hyd}}(\rho(\cdot,t)) - \bar\Jvec)\,d^3x = -\int_\Omega \nabla\phi_\alpha\cdot\Amat\nabla w(\cdot,t)\,d^3x = 0$. Averaging over $t\in[0,T]$ yields the exact trajectory-wide identity
+\begin{equation}
+  \alphavec^\top(\Qvec^{\mathrm{bulk}} - \bar\Qvec) = \frac{1}{T}\int_0^T\int_\Omega \nabla\phi_\alpha\cdot\bigl(\jvec - \Jvec_{\mathrm{hyd}}(\rho)\bigr)\,d^3x\,dt.
+\end{equation}
+
+\emph{Step 1.3 (Proof of Part~2).} Writing $\nabla\phi_\alpha\cdot(\jvec-\Jvec_{\mathrm{hyd}}) = (\sigmat^{1/2}\nabla\phi_\alpha)\cdot(\sigmat^{-1/2}(\jvec-\Jvec_{\mathrm{hyd}}))$ with $\sigmat = \sigma(\rho)\Amat$, Cauchy--Schwarz on $\Omega\times[0,T]$ and $\sigma(\rho)\le\sigma_{\max}$ give
+\begin{equation}
+  \bigl|\alphavec^\top(\Qvec^{\mathrm{bulk}} - \bar\Qvec)\bigr|^2 \le \frac{4\sigma_{\max}}{T}\Iact_{[0,T]}[\rho,\jvec]\,(\alphavec^\top\Cmat_{\Amat}\alphavec).
+\end{equation}
+If $\Qvec^{\mathrm{bulk}} = \bar\Qvec$,~\eqref{eq:thm1_lower} is trivial ($0 \le \frac{1}{T}\Iact_{[0,T]}$). Otherwise $\Qvec^{\mathrm{bulk}} - \bar\Qvec \in V_0\setminus\{\mathbf{0}\}$, and choosing $\alphavec = \Cmat_{\Amat}^+(\Qvec^{\mathrm{bulk}} - \bar\Qvec)$ gives $\alphavec^\top\Cmat_{\Amat}\alphavec = \alphavec^\top(\Qvec^{\mathrm{bulk}} - \bar\Qvec) > 0$; dividing both sides by $4\sigma_{\max}(\alphavec^\top\Cmat_{\Amat}\alphavec) > 0$ yields~\eqref{eq:thm1_lower}.
+
+\emph{Step 1.4 (Proof of Part~3).} Because $\bar\rho(\Omega) \subset [\min_a\bar\rho_a,\max_a\bar\rho_a] \Subset I_\rho$ and $\sigma \in C^0(I_\rho)$ is strictly positive, $\sigma_{\min} := \min_{[\min_a\bar\rho_a,\max_a\bar\rho_a]}\sigma > 0$, so $\Bmat(\xvec) := \sigma(\bar\rho(\xvec))\Amat(\xvec)$ is uniformly elliptic. Let $\psi_a \in H^1(\Omega)$ be the $\Bmat$-harmonic basis and $\Cmat_{\sigma(\bar\rho)}$ its conductance matrix, which satisfies $\ker(\Cmat_{\sigma(\bar\rho)})=\spn\{\onevec\}$ and $\ran(\Cmat_{\sigma(\bar\rho)})=V_0$. For any $\Qvec\in V_0$, set $\betavec := \Cmat_{\sigma(\bar\rho)}^+(\Qvec-\bar\Qvec)\in V_0$, $\phi_\beta := \sum_a \beta_a\psi_a$, and consider the static trial pair $\rho\equiv\bar\rho$, $\jvec := \bar\Jvec + \Bmat\nabla\phi_\beta \in H_{\mathrm{div},0}(\Omega)$. Since $h_a - \psi_a \in H^1_{\Gamma_D}(\Omega)$ and $\phi_\beta$ is $\Bmat$-harmonic, $\int_\Omega \nabla(h_a-\psi_a)\cdot(\Bmat\nabla\phi_\beta)\,d^3x = 0$, so $\int_\Omega \nabla h_a\cdot\jvec\,d^3x = \bar Q_a + (\Cmat_{\sigma(\bar\rho)}\betavec)_a = Q_a$. Evaluating the action rate gives $\overline{\Phi}(\Qvec) \le \PhiAP(\Qvec) \le \frac{1}{4}\int_\Omega (\Bmat\nabla\phi_\beta)\cdot\Bmat^{-1}(\Bmat\nabla\phi_\beta)\,d^3x = \frac{1}{4}(\Qvec-\bar\Qvec)^\top\Cmat_{\sigma(\bar\rho)}^+(\Qvec-\bar\Qvec)$. By Legendre--Fenchel duality~\cite{Rockafellar1970},
+\begin{equation}
+  \underline{\mu}(\lamvec) = \sup_{\Qvec\in V_0}[\lamvec^\top\Qvec - \overline{\Phi}(\Qvec)] \ge \sup_{\delta\Qvec\in V_0}\Bigl[\lamvec^\top(\bar\Qvec+\delta\Qvec) - \frac{1}{4}\delta\Qvec^\top\Cmat_{\sigma(\bar\rho)}^+\delta\Qvec\Bigr] = \lamvec^\top\bar\Qvec + \lamvec^\top\Cmat_{\sigma(\bar\rho)}\lamvec,
+\end{equation}
+attained at $\delta\Qvec = 2\Cmat_{\sigma(\bar\rho)}\lamvec \in V_0$. Since $\mu(\mathbf{0})=0$ and $\nabla\mu(\mathbf{0})=\bar\Qvec$, second-order expansion at $\lamvec=\mathbf{0}$ yields $\Sigmat_Q \succeq 2\Cmat_{\sigma(\bar\rho)}$ (and $\Sigmat_Q \preceq 2\sigma_{\max}\Cmat_{\Amat}$ when $\sigma\le\sigma_{\max}$). For the TUR domination, set $\wvec := \Bmat^{-1/2}\bar\Jvec$ ($\|\wvec\|_{L^2}^2 = \dot\Sigma_{\mathrm{ss}}$) and $\vvec_\beta := \Bmat^{1/2}\nabla\phi_\beta$ ($\|\vvec_\beta\|_{L^2}^2 = \betavec^\top\Cmat_{\sigma(\bar\rho)}\betavec$). Since $\phi_\beta - \sum_a\beta_a h_a \in H^1_{\Gamma_D}(\Omega)$ and $\nabla\cdot\bar\Jvec = 0$, $\langle\vvec_\beta,\wvec\rangle_{L^2} = \int_\Omega \nabla\phi_\beta\cdot\bar\Jvec = \betavec^\top\bar\Qvec$. Cauchy--Schwarz gives $(\betavec^\top\bar\Qvec)^2 \le (\betavec^\top\Cmat_{\sigma(\bar\rho)}\betavec)\dot\Sigma_{\mathrm{ss}}$ for all $\betavec\in\R^M$, establishing $\Cmat_{\sigma(\bar\rho)} \succeq \dot\Sigma_{\mathrm{ss}}^{-1}\bar\Qvec\bar\Qvec^\top$. Because $\rank(\Cmat_{\sigma(\bar\rho)}) = M-1$ while $\rank(\bar\Qvec\bar\Qvec^\top) \le 1$, domination is strict on the $(M-2)$-dimensional orthogonal complement in $V_0$ whenever $M \ge 3$.
+
+\emph{Step 1.5 (Proof of Part~4).} For $\phi = K(\bar\rho)$, $\jvec = c\Amat\nabla\phi$ has flux $\Qvec = -c\bar\Qvec \in \spn\{\bar\Qvec\}$, proving (a). For an admissible static ansatz $(\rho,\jvec) = (F(\phi), c\Amat\nabla\phi)$ with $c\neq 0$, $\jvec\in H_{\mathrm{div},0}(\Omega)$ gives $(\Amat\nabla\phi)\cdot\nvec|_{\Gamma_0}=0$, so $\phi = \sum_a\alpha_a h_a \in H^1(\Omega)\cap L^\infty(\Omega)$ and $\Qvec = c\Cmat_{\Amat}\alphavec$; applying $\Cmat_{\Amat}^+$ yields $c(\alphavec - \bar\alpha\onevec) = \alphavec_Q := \Cmat_{\Amat}^+\Qvec$ (with $\bar\alpha = \frac{1}{M}\sum_a\alpha_a$), hence $\alpha_a = \bar\alpha + c^{-1}(\alphavec_Q)_a$. Moreover, admissibility implies $G(\phi) := K(F(\phi)) = K(\rho) \in H^1(\Omega)$ with $\operatorname{tr}(G(\phi))|_{\Gamma_a} = K(\bar\rho_a)$ $\mathcal{H}^2$-a.e.\ on $\Gamma_a$, and $G = K\circ F$ is continuous at each $\alpha_a$. By the Lebesgue-point characterization of Sobolev traces~\cite{EvansGariepy2015} (Theorem~5.7), at $\mathcal{H}^2$-a.e.\ $\xvec\in\Gamma_a$, both $\fint_{B_r(\xvec)\cap\Omega}|\phi-\alpha_a|\,d^3y \to 0$ and $\fint_{B_r(\xvec)\cap\Omega}|G(\phi)-K(\bar\rho_a)|\,d^3y \to 0$ as $r\to 0^+$. Given any $\varepsilon>0$ and continuity radius $\delta_\varepsilon>0$ of $G$ at $\alpha_a$, Markov's inequality for sufficiently small $r>0$ yields a point $\yvec\in B_r(\xvec)\cap\Omega$ satisfying both $|\phi(\yvec)-\alpha_a|<\delta_\varepsilon$ and $|G(\phi(\yvec))-K(\bar\rho_a)|<\varepsilon$, forcing $|G(\alpha_a)-K(\bar\rho_a)|<2\varepsilon$ and hence $F(\alpha_a)=\bar\rho_a$ for every $a=1,\dots,M$. If $(\alphavec_Q)_a = (\alphavec_Q)_b$ with $\bar\rho_a \neq \bar\rho_b$, then $\alpha_a = \alpha_b$ contradicts $F(\alpha_a)=\bar\rho_a \neq \bar\rho_b=F(\alpha_b)$. If $\bar\rho_1 < \bar\rho_2 < \bar\rho_3$ and $F$ is monotone, then $\alpha_2$ (hence $(\alphavec_Q)_2$) must lie strictly between $\alpha_1$ and $\alpha_3$; this fails on the nonempty open cone of $\Qvec\in V_0$ violating that ordering (e.g.\ $\Qvec = \Cmat_{\Amat}\alphavec_Q$ with $\alphavec_Q = (1,-2,1)^\top$ for $M=3$).
+\end{proof}
+
+\subsection{Proof of Theorem~\texorpdfstring{\ref{thm:filamentation}}{2}}
+\label{app:thm2}
+
+\begin{proof}
+\emph{Step 2.1 (Second variation, exact mode eigenvalues, and Helmholtz--Leray projection --- Proof of Part~1).} For smooth bounded perturbations $(\eta,\qvec)$ with $\int_\Omega\eta = 0$, $\int_\Omega q_x = 0$, $\qvec \in H_{\mathrm{div},0}(\Omega)$, and $|\epsilon|$ small enough that $\rho_0 + \epsilon\eta \in I_\rho$ uniformly, Taylor expansion under $D\in C^1(I_\rho)$ and $\sigma\in C^2(I_\rho)$ gives $D(\rho) = D_0 + \epsilon D_0'\eta + o(\epsilon)$ and $\sigma(\rho)^{-1} = \sigma_0^{-1}\bigl[1 - \epsilon\frac{\sigma_0'}{\sigma_0}\eta + \epsilon^2\bigl(\frac{(\sigma_0')^2}{\sigma_0^2} - \frac{\sigma_0''}{2\sigma_0}\bigr)\eta^2 + o(\epsilon^2)\bigr]$. The $\epsilon^2$ integrand of $\frac{1}{4}|\jvec+D(\rho)\nabla\rho|^2/\sigma(\rho)$ is
+\begin{equation}
+  \frac{1}{4\sigma_0}\left[D_0^2|\nabla\eta|^2 + \left|\qvec - j_*\frac{\sigma_0'}{\sigma_0}\eta\evec_x\right|^2 - \frac{j_*^2\sigma_0''}{2\sigma_0}\eta^2\right] + \frac{D_0}{2\sigma_0}\qvec\cdot\nabla\eta + \frac{j_*}{2}\left(\frac{D_0'}{\sigma_0} - \frac{D_0\sigma_0'}{\sigma_0^2}\right)\eta\,\partial_x\eta.
+\end{equation}
+Integrating over $\Omega = \T_{L_x}\times\Omega_\perp$, both $\int_\Omega\qvec\cdot\nabla\eta = 0$ (since $\qvec\in H_{\mathrm{div},0}(\Omega)$) and $\int_\Omega \eta\,\partial_x\eta = \frac{1}{2}\int_\Omega \partial_x(\eta^2) = 0$ (by $x$-periodicity) vanish identically. By the orthogonal Helmholtz--Leray decomposition~\cite{GiraultRaviart1986,Temam2001}, minimizing over $\qvec\in H_{\mathrm{div},0}(\Omega)$ attains its unique minimum at $\qvec_* = j_*\frac{\sigma_0'}{\sigma_0}\Pproj(\eta\evec_x)$ (which automatically satisfies $\int_\Omega q_{*,x} = \langle\Pproj(\eta\evec_x),\evec_x\rangle = \int_\Omega \eta = 0$ because $\evec_x \in H_{\mathrm{div},0}(\Omega)$), leaving~\eqref{eq:thm2_secvar}.
+
+For any eigenmode $\eta_{nm} = e^{ik_n x}\psi_m(\yvec_\perp)$ ($k_n = 2\pi n/L_x$, $-\Delta_\perp\psi_m = \lambda_m\psi_m$ with Neumann/periodic BC, $\lambda_1=0, \lambda_2>0$), $\nabla\cdot(\eta_{nm}\evec_x) = ik_n\eta_{nm}$, so the unique gradient part of $\eta_{nm}\evec_x$ is $\nabla\phi_{nm}$ solving $-\Delta\phi_{nm} = -ik_n\eta_{nm}$, namely $\phi_{nm} = \frac{-ik_n}{k_n^2+\lambda_m}\eta_{nm}$. Hence $\|(\Imat-\Pproj)(\eta_{nm}\evec_x)\|_{L^2}^2 = \|\nabla\phi_{nm}\|_{L^2}^2 = \frac{k_n^2}{k_n^2+\lambda_m}\|\eta_{nm}\|_{L^2}^2$, yielding the exact projected eigenvalue~\eqref{eq:thm2_eigs}. For $m\ge 2$, both $k_n^2+\lambda_m \ge \lambda_2$ and $\frac{k_n^2}{k_n^2+\lambda_m} \ge 0$ are minimized simultaneously at $n=0, m=2$, where $\Lambda_{02}(j_*) = \frac{1}{4\sigma_0}(D_0^2\lambda_2 - \frac{j_*^2\sigma_0''}{2\sigma_0})$ stays strictly positive for all $j_*$ if $\sigma_0''\le 0$ and first crosses zero at $|j_*| = j_c^{\mathrm{3D}}$ if $\sigma_0'' > 0$. For purely longitudinal modes ($m=1, n\neq 0$), $\frac{k_n^2}{k_n^2+0} = 1$ gives $\Lambda_{n1}(j_*) = \frac{1}{4\sigma_0}[D_0^2 k_n^2 + j_*^2((\sigma_0'/\sigma_0)^2 - \sigma_0''/(2\sigma_0))]$, which is positive for all $j_*$ whenever $\sigma_0\sigma_0'' \le 2(\sigma_0')^2$ and crosses zero at $k_1 = 2\pi/L_x$ otherwise. This proves Part~1. To verify the two parenthetical caveats: (i) for KMP on $\T_L^2$ ($k=2\pi/L$) or $[0,L]^2$ ($k=\pi/L$, where $j_c^{\mathrm{3D}} = D_0\rho_0 k$), setting $X = \cos(k y)$, $Y = \cos(k z)$, $u_\epsilon = \epsilon(X+Y) + 3\epsilon^2 XY$, $\rho_\epsilon = \rho_0 e^{u_\epsilon}/\langle e^{u_\epsilon}\rangle$, and $\jvec_\epsilon = j_*(\rho_\epsilon^2/\langle\rho_\epsilon^2\rangle)\evec_x$ gives exact trigonometric averages $\langle|\nabla_\perp u_\epsilon|^2\rangle/k^2 = \epsilon^2 + \frac{9}{2}\epsilon^4$ and $\langle e^{u_\epsilon}\rangle^2/\langle e^{2u_\epsilon}\rangle = 1 - \epsilon^2 - \frac{93}{16}\epsilon^4 + O(\epsilon^6)$, so at $j_* = j_c^{\mathrm{3D}}$, $\frac{4c_\sigma}{A_\perp L_x D_0^2 k^2}(\Iact_{\mathrm{AP}}[\rho_\epsilon,\jvec_\epsilon] - \Phi_{\mathrm{hom}}(j_c^{\mathrm{3D}})) = -\frac{21}{16}\epsilon^4 + O(\epsilon^6) < 0$ for small $\epsilon > 0$; continuity in $j_*$ proves strict subcritical filamentation below $j_c^{\mathrm{3D}}$. (ii) For a longitudinal time-dependent perturbation $\eta(x,t) = \cos(k_n x - \omega t)$, continuity $\partial_t\eta + \partial_x q_x = 0$ fixes $q_x = (\omega/k_n)\eta$ (with $x$-periodicity killing the cross terms), yielding dynamic $\epsilon^2$ coefficient $4\sigma_0\Lambda_{\mathrm{dyn}}(k_n,\omega) = D_0^2 k_n^2 + (\frac{\omega}{k_n} - j_*\frac{\sigma_0'}{\sigma_0})^2 - \frac{j_*^2\sigma_0''}{2\sigma_0}$; optimizing over continuous frequencies $\omega\in\R$ (or compatible $T$-periodic frequencies $\omega T\in 2\pi\mathbb{Z}$, hence as $T\to\infty$) at $\omega = k_1 j_*\sigma_0'/\sigma_0$ (a genuine traveling wave when $\sigma_0'\neq 0$, and reducing to the static longitudinal mode $\omega = 0$ when $\sigma_0'=0$) cancels the $(\sigma_0')^2$ term and gives $|j_*| = D_0(2\pi/L_x)\sqrt{2\sigma_0/\sigma_0''}$.
+
+\emph{Step 2.2 (Onofri--Cianchi double-Jensen lower bound and universal strict positivity without $\essinf\rho>0$).} Let $(\rho,\jvec)$ be any static admissible pair on $\Omega = \T_{L_x}\times\Omega_\perp$ with $\rho\in H^1(\Omega)$, $\rho > 0$ a.e., $\fint_\Omega\rho = \rho_0$, and $\jvec\in H_{\mathrm{div},0}(\Omega)$. Fix any $\delta > 0$ and set $\rho_\delta := \rho + \delta \in H^1(\Omega)$ ($\rho_\delta \ge \delta > 0$, $\nabla\rho_\delta = \nabla\rho$, $\fint_\Omega\rho_\delta = \rho_0 + \delta$). Because $0 < \rho < \rho_\delta$, $\rho^{-2} \ge \rho_\delta^{-2}$ pointwise, so $\Iact_{\mathrm{AP}}[\rho,\jvec] \ge \Iact_{\mathrm{AP}}[\rho_\delta,\jvec]$. Since $\rho_\delta^{-1} \in H^1(\Omega)\cap L^\infty(\Omega)$,
+\begin{equation}
+  \int_\Omega \frac{2 D_0\jvec\cdot\nabla\rho_\delta}{c_\sigma\rho_\delta^2}\,d^3x = -\frac{2 D_0}{c_\sigma}\int_\Omega \jvec\cdot\nabla(\rho_\delta^{-1})\,d^3x = 0.
+\end{equation}
+Integrating $\partial_x j_x + \nabla_\perp\cdot\jvec_\perp = 0$ over $\Omega_\perp$ gives $\frac{d}{dx}\int_{\Omega_\perp} j_x(x,\yvec_\perp)\,d^2y = 0$, so every $x$-slice carries the identical flux $A_\perp j_*$. Dropping $(\partial_x\ln\rho_\delta)^2 \ge 0$ and $|\jvec_\perp|^2 \ge 0$ and applying Cauchy--Schwarz on each slice yields
+\begin{equation}
+  \Iact_{\mathrm{AP}}[\rho,\jvec] \ge \frac{1}{4 c_\sigma}\int_0^{L_x}\left[D_0^2\int_{\Omega_\perp}|\nabla_\perp\ln\rho_\delta|^2\,d^2y + \frac{(A_\perp j_*)^2}{\int_{\Omega_\perp}\rho_\delta^2\,d^2y}\right]dx.
+\end{equation}
+Set $m_\delta(x) := \fint_{\Omega_\perp}\rho_\delta(x,\yvec_\perp)\,d^2y > 0$ ($\fint_0^{L_x}m_\delta(x)\,dx = \rho_0+\delta$) and $u_\delta(x,\yvec_\perp) := \ln\rho_\delta(x,\yvec_\perp)$. By the sharp Moser--Trudinger--Onofri inequality~\cite{Fontana1993,DingJostLiWang1999,ChangYang1988,Cianchi2005} (specifically Theorem~1.2 of~\cite{Cianchi2005} on curvilinear polygons, converting the critical mean-zero Trudinger--Moser bound $\fint e^{2\theta_{\min}\hat w^2} \le K_{\mathrm{MT}}$ via Young's inequality $v - \fint v = D\hat w \le \frac{D^2}{8\theta_{\min}} + 2\theta_{\min}\hat w^2$ with $D = \|\nabla_\perp v\|_{L^2}$ and $C_{\mathrm{Onofri}} = \ln K_{\mathrm{MT}}$) applied to $v = 2u_\delta(x,\cdot)$ on $\Omega_\perp$,
+\begin{equation}
+  \ln\!\left(\fint_{\Omega_\perp} e^{2u_\delta(x,\cdot)}\,d^2y\right) \le 2\fint_{\Omega_\perp} u_\delta(x,\cdot)\,d^2y + \frac{1}{2\theta_{\min}(\Omega_\perp)}\int_{\Omega_\perp}|\nabla_\perp u_\delta(x,\cdot)|^2\,d^2y + C_{\mathrm{Onofri}}(\Omega_\perp).
+  \label{eq:onofri_slice}
+\end{equation}
+(For a rectangle $[0,a]\times[0,b]$, reflecting $v$ evenly across $y_1=0$ and $y_2=0$ yields $\tilde v \in H^1(\T^2_{2a,2b})$ with $\int_{\T^2}|\nabla\tilde v|^2 = 4\int_{\Omega_\perp}|\nabla v|^2$, so the $\frac{1}{16\pi}$ torus inequality~\cite{Fontana1993,DingJostLiWang1999} gives $\frac{4}{16\pi} = \frac{1}{8(\pi/2)}$, i.e.\ $\theta_{\min} = \pi/2$ directly.) By slice Jensen ($\fint_{\Omega_\perp}\ln\rho_\delta \le \ln m_\delta(x)$), letting $X_\delta(x) := m_\delta(x)^{-2}\fint_{\Omega_\perp}\rho_\delta(x,\cdot)^2\,d^2y \ge 1$, we obtain $\int_{\Omega_\perp}|\nabla_\perp\ln\rho_\delta|^2\,d^2y \ge 2\theta_{\min}(\ln X_\delta(x) - C_{\mathrm{Onofri}})$. To prove universal strict positivity~\eqref{eq:thm2_pos} for every $j_*\neq 0$, Markov's inequality gives $|E_\delta| \ge L_x/2$ for $E_\delta := \{x\in[0,L_x] : m_\delta(x)\le 2(\rho_0+\delta)\}$; on each $x\in E_\delta$, either $X_\delta(x) \le e^{C_{\mathrm{Onofri}}+1}$ (making the current term $\ge A_\perp j_*^2/(4(\rho_0+\delta)^2 e^{C_{\mathrm{Onofri}}+1})$) or $X_\delta(x) > e^{C_{\mathrm{Onofri}}+1}$ (making the gradient term $\ge 2\theta_{\min} D_0^2$). Integrating over $E_\delta$ and sending $\delta\downarrow 0$ yields~\eqref{eq:thm2_pos}. For the logarithmic asymptotics, minimizing $2\theta_{\min} D_0^2\ln X + A_\perp j_*^2/(m_\delta(x)^2 X)$ over $X > 0$ (attained at $X_* = A_\perp j_*^2/(2\theta_{\min} D_0^2 m_\delta(x)^2)$) gives, for $j_* \neq 0$,
+\begin{equation}
+  D_0^2\int_{\Omega_\perp}|\nabla_\perp\ln\rho_\delta|^2\,d^2y + \frac{A_\perp j_*^2}{m_\delta(x)^2 X_\delta(x)} \ge 2\theta_{\min} D_0^2\left[\ln\!\left(\frac{A_\perp j_*^2}{2\theta_{\min} D_0^2}\right) - 2\ln m_\delta(x) + 1 - C_{\mathrm{Onofri}}\right].
+\end{equation}
+Integrating over $x\in[0,L_x]$, applying longitudinal Jensen ($-\fint_0^{L_x}\ln m_\delta(x)\,dx \ge -\ln(\rho_0+\delta)$), and sending $\delta\downarrow 0$ yields the exact lower bound in~\eqref{eq:thm2_onofri} with
+\begin{equation}
+  C_{\mathrm{low}} = \frac{\theta_{\min} L_x D_0^2}{2 c_\sigma}\left[\ln\!\left(\frac{A_\perp}{2\theta_{\min} D_0^2\rho_0^2}\right) + 1 - C_{\mathrm{Onofri}}(\Omega_\perp)\right].
+\end{equation}
+
+\emph{Step 2.3 (Exact $+O(1)$ matching wall/corner bubble upper bound --- Proof of Part~2).} Center coordinates at a point $\yvec_0\in\overline{\Omega_\perp}$ of minimum interior opening angle $\theta_0 = \theta_{\min}(\Omega_\perp)$. Because $\partial\Omega_\perp$ is piecewise $C^{1,\gamma}$ ($\gamma>0$) near $\yvec_0$, pick $R > 0$ so that the angular opening $\theta(r)$ of $\Omega_\perp\cap\partial B_r(\yvec_0)$ satisfies $|\theta(r)-\theta_0| \le K r^\gamma$ and $\theta(r) \ge \theta_0/2$ for $r\in(0,R]$. For $|j_*| \ge e^2 D_0\rho_0/R$, set $S := \ln(|j_*|R/(D_0\rho_0)) \ge 2$ and define the continuous piecewise-smooth radial log-profile in $t := \ln(R/r)$ ($r = |\yvec_\perp - \yvec_0|$):
+\begin{equation}
+  u(t) := \begin{cases}
+    0, & t \le 0 \;(r \ge R), \\
+    2t - 2\ln\bigl(1 + \min(t, S-t)\bigr), & 0 \le t \le S \;(R e^{-S} \le r \le R), \\
+    2S, & t \ge S \;(r \le R e^{-S}),
+  \end{cases}
+\end{equation}
+with $x$-independent Lipschitz positive trial density $\rho_S(\yvec_\perp) := C_S e^{u(\ln(R/r))}$ ($C_S > 0$ fixing $\fint_{\Omega_\perp}\rho_S = \rho_0$) and optimal axial current $j_S(\yvec_\perp) := A_\perp j_* \rho_S^2/\int_{\Omega_\perp}\rho_S^2$. Exact radial integration yields:
+\begin{enumerate}
+  \item \emph{Uniform mass normalization $C_S = \Theta(\rho_0)$:} With $r\,dr = R^2 e^{-2t}\,dt$, on $[0,S]$ we have $e^{u(t)-2t} = (1+\min(t,S-t))^{-2}$, whose exact integral is $\int_0^S (1+\min(t,S-t))^{-2}\,dt = 2\bigl(1 - (1+S/2)^{-1}\bigr) \in [1,2]$. Both the core $r \le R e^{-S}$ ($\int e^{2S}r\,dr \asymp \frac{1}{2}\theta_0 R^2$) and exterior $r \ge R$ contribute $\Theta(1)$, so $C_S = \Theta(\rho_0)$ uniformly in $S \ge 2$.
+  \item \emph{$O(1)$ current cost:} On the core $r \le R e^{-S}$ alone, $\int_{\Omega_\perp}\rho_S^2\,d^2y \ge \frac{1}{4}\theta_0 C_S^2 R^2 e^{2S} = \Theta(R^4 j_*^2/D_0^2)$, so $(A_\perp j_*)^2/\int_{\Omega_\perp}\rho_S^2\,d^2y = O(1)$ uniformly in $|j_*|$.
+  \item \emph{Exact $4\theta_0 S + O(1)$ Dirichlet energy:} Since $|\nabla_\perp u|^2 r\,dr = |u'(t)|^2\,dt$, on $(0,S/2)$ we have $u'(t) = 2 - \frac{2}{1+t}$ and on $(S/2,S)$ we have $u'(t) = 2 + \frac{2}{1+S-t}$; the $\mp 8\ln(1+S/2)$ cross integrals cancel identically, leaving
+  \begin{equation}
+    \int_0^S |u'(t)|^2\,dt = 4S + 8\left(1 - \frac{1}{1+S/2}\right) \le 4S + 8.
+  \end{equation}
+  Because $|u'(t)| \le 4$ on $[0,S]$, the curved-boundary angular remainder satisfies $\int_0^S |\theta(Re^{-t})-\theta_0|\,|u'(t)|^2\,dt \le 16 K R^\gamma/\gamma = O(1)$ uniformly in $S$. Thus $\int_{\Omega_\perp}|\nabla_\perp\ln\rho_S|^2\,d^2y = 4\theta_0\ln|j_*| + O(1)$, yielding the exact $+O(1)$ upper bound in~\eqref{eq:thm2_onofri} and proving Part~2.
+\end{enumerate}
+
+\emph{Step 2.4 (Shrinking-mass 3D traveling droplet and bounded-mobility floor --- Proof of Part~3).} Let $V = L_x A_\perp$, pick an interior point $\yvec_0\in\Omega_\perp$ with $B_{2\ell_0}(\yvec_0)\Subset\Omega_\perp$, and fix $j_* \in \R\setminus\{0\}$ (the $j_*=0$ case is trivial via $\rho\equiv\rho_0, \jvec\equiv\mathbf{0}$). Choose a positive constant $k > 0$, auxiliary exponent $\beta := \min(\alpha, \frac{7}{4}) \in (\frac{3}{2}, 2)$, and integer $p := \max(3, \lceil \frac{2}{2-\beta}\rceil)$ (so $p(2-\beta)-2 \ge 0$; for $\alpha\ge 2$, $\beta = \frac{7}{4}$ and $p = 8$). For $\ell \in (0, \min(\ell_0, L_x/3, \rho_0 V/(2k)))$, set shrinking droplet mass $M_\ell := k\ell$, background density $\rho_{\mathrm{bg},\ell} := \rho_0 - M_\ell/V \ge \rho_0/2$, speed $v_\ell := j_* V / M_\ell = j_* V / (k\ell)$, and compactly supported $C^2$ bump
+\begin{equation}
+  \tilde\rho_\ell(\rvec) := c_0 M_\ell\ell^{-3}\left(1 - \frac{|\rvec|^2}{\ell^2}\right)_+^p, \qquad c_0 := \left(\int_{|\zvec|\le 1}(1-|\zvec|^2)^p\,d^3z\right)^{-1} > 0,
+\end{equation}
+with $x$-periodic traveling droplet $\rho_\ell(\xvec,t) := \rho_{\mathrm{bg},\ell} + \tilde\rho_\ell(\xvec - v_\ell t\evec_x)$ and $\jvec_\ell(\xvec,t) := v_\ell\,\tilde\rho_\ell(\xvec - v_\ell t\evec_x)\evec_x$ (centered at $\yvec_0$ in $\Omega_\perp$, with $x-v_\ell t$ taken modulo $L_x$; supports never self-overlap since $2\ell < L_x$). Then $\partial_t\rho_\ell + \nabla\cdot\jvec_\ell \equiv 0$, $\fint_\Omega\rho_\ell = \rho_0$, $\fint_\Omega j_{\ell,x}(\cdot,t) = v_\ell M_\ell / V \equiv j_*$ identically at every $t$, and over one period $T_\ell = L_x/|v_\ell|$ the cross term vanishes identically by time-periodicity of $\int_\Omega G(\rho_\ell)\,d^3x$ ($G''(\rho) = D_0/(c_\sigma\rho^\alpha)$). Inside $|\rvec|\le\ell$, $\rho_\ell^\alpha = \rho_\ell^{\alpha-\beta}\rho_\ell^\beta \ge (\rho_0/2)^{\alpha-\beta}\tilde\rho_\ell^\beta$. Substituting $\rvec = \ell\zvec$ with $M_\ell = k\ell$ and $v_\ell = j_* V/(k\ell)$ yields identical scaling exponents $2\beta - 3 > 0$ for both costs:
+\begin{align}
+  \int_{|\rvec|\le\ell}\frac{v_\ell^2\tilde\rho_\ell^2}{\rho_\ell^\alpha}\,d^3r &\le \left(\frac{j_* V}{k}\right)^2\!\left(\frac{\rho_0}{2}\right)^{\beta-\alpha}\!(c_0 k)^{2-\beta}\,\ell^{2\beta-3}\!\int_{|\zvec|\le 1}(1-|\zvec|^2)^{p(2-\beta)}\,d^3z = O\bigl(\ell^{2\beta-3}\bigr) \to 0, \\
+  \int_{|\rvec|\le\ell}\frac{D_0^2|\nabla\rho_\ell|^2}{\rho_\ell^\alpha}\,d^3r &\le 4p^2 D_0^2\left(\frac{\rho_0}{2}\right)^{\beta-\alpha}\!(c_0 k)^{2-\beta}\,\ell^{2\beta-3}\!\int_{|\zvec|\le 1}|\zvec|^2(1-|\zvec|^2)^{p(2-\beta)-2}\,d^3z \notag\\
+  &= O\bigl(\ell^{2\beta-3}\bigr) \to 0,
+\end{align}
+since $p(2-\beta)-2\ge 0$ and $2\beta - 3 > 0$ (for 3D KMP $\alpha = 2$ with $p=8$, the clipped bound gives $O(\ell^{1/2})$, and exact edge-layer analysis near $|\zvec|=1$ gives $\Theta(\ell^{1-2/p}) = \Theta(\ell^{3/4})$). For any fixed continuous horizon $T > 0$, choosing $\ell_N := \frac{|j_*|V}{k L_x}\frac{T}{N}$ with integer $N\in\N$ sufficiently large makes $N T_{\ell_N} = T$, so $(\rho_{\ell_N},\jvec_{\ell_N})$ is strictly $T$-periodic at every $T > 0$; sending $N\to\infty$ proves $\underline{\Phi}_{\mathrm{3D}}^{\mathrm{per}}(j_*) = \overline{\Phi}_{\mathrm{3D}}^{\mathrm{per}}(j_*) = 0$ in~\eqref{eq:thm2_uv}. Conversely, when $\sigma(\rho)\le\sigma_{\max}$ and $K(\rho)\in L^2(0,T; H^1(\Omega))$, $x$-periodicity gives $\int_\Omega \evec_x\cdot\nabla K(\rho)\,d^3x = 0$, so $V j_* = \frac{1}{T}\int_0^T\int_\Omega \evec_x\cdot(\jvec - \Jvec_{\mathrm{hyd}}(\rho))\,d^3x\,dt$; Cauchy--Schwarz gives $(V j_*)^2 \le \frac{4\sigma_{\max}}{T}\Iact_{[0,T]}[\rho,\jvec]\,V$, proving $\frac{1}{T}\Iact_{[0,T]}[\rho,\jvec] \ge V j_*^2/(4\sigma_{\max})$.
+
+\emph{Step 2.5 (Full time-dependent cosine-weighted Bogomolny--slice restoration --- Proof of Part~4).} Let $(\rho,\jvec)$ be any $T$-periodic admissible trajectory on $\Omega_{\mathrm{open}}\times[0,T]$ ($\rho(\cdot,T)=\rho(\cdot,0)$, $\rho > 0$ a.e., space-time mean axial flux $L_x A_\perp j_*$). Fix any $\delta > 0$ and set $\rho_\delta := \rho + \delta \ge \delta > 0$. Since $0 < \rho < \rho_\delta$, $\rho^{-2} \ge \rho_\delta^{-2}$ pointwise, so
+\begin{equation}
+  \frac{1}{T}\Iact_{[0,T]}[\rho,\jvec] \;\ge\; \frac{1}{4 c_\sigma T}\int_0^T\int_{\Omega_{\mathrm{open}}}\frac{|\jvec + D_0\nabla\rho_\delta|^2}{\rho_\delta^2}\,d^3x\,dt.
+\end{equation}
+Define $\bar F_\delta(x) := \frac{1}{T}\int_0^T\int_{\Omega_\perp}\frac{j_x(x,\yvec_\perp,t)}{\rho_\delta(x,\yvec_\perp,t)}\,d^2y\,dt$ and $f_\delta(x) := \bar F_\delta(x)/A_\perp$. Since $\rho_\delta^{-1} \in L^2(0,T; H^1)\cap L^\infty$ and $\jvec\cdot\nabla(\rho_\delta^{-1}) \in L^1(\Omega_{\mathrm{open}}\times(0,T))$, for any $\varphi\in C^1([0,L_x])$ define $c_\varphi(x) := \frac{\varphi(0)}{\rho_a+\delta}(1-x/L_x) + \frac{\varphi(L_x)}{\rho_b+\delta}(x/L_x)$ and test function $\psi(\xvec,t) := \varphi(x)\rho_\delta^{-1} - c_\varphi(x) \in L^2(0,T; H^1_{\Gamma_D}(\Omega_{\mathrm{open}}))$. Because $\psi = \partial_\rho H_\delta(\rho,x)$ for the smooth potential $H_\delta(\rho,x) := \varphi(x)\ln(\rho+\delta) - c_\varphi(x)\rho$ (with bounded derivatives on $[0,\infty)$) and $\partial_t\rho = -\nabla\cdot\jvec \in L^2(0,T;(H^1_{\Gamma_D})')$, the Lions--Magenes chain rule and $T$-periodicity $\rho(\cdot,T) = \rho(\cdot,0)$ yield
+\begin{equation}
+  0 = \int_{\Omega_{\mathrm{open}}}\bigl[H_\delta(\rho(T),x) - H_\delta(\rho(0),x)\bigr]\,d^3x = \int_0^T\langle\partial_t\rho,\psi\rangle\,dt = \int_0^T\int_{\Omega_{\mathrm{open}}}\jvec\cdot\nabla\psi\,d^3x\,dt.
+\end{equation}
+Expanding $\nabla\psi = \varphi'(x)\rho_\delta^{-1}\evec_x + \varphi(x)\nabla(\rho_\delta^{-1}) - \frac{1}{L_x}\bigl(\frac{\varphi(L_x)}{\rho_b+\delta}-\frac{\varphi(0)}{\rho_a+\delta}\bigr)\evec_x$ and dividing by $T$ (using $\frac{1}{T}\int_0^T\int_{\Omega_{\mathrm{open}}} j_x = L_x A_\perp j_*$) gives
+\begin{equation}
+  \int_0^{L_x}\varphi'(x)\bar F_\delta(x)\,dx + \int_0^{L_x}\varphi(x)\left(\frac{1}{T}\int_0^T\int_{\Omega_\perp}\jvec\cdot\nabla(\rho_\delta^{-1})\,d^2y\,dt\right)dx = A_\perp j_*\left(\frac{\varphi(L_x)}{\rho_b+\delta} - \frac{\varphi(0)}{\rho_a+\delta}\right)
+\end{equation}
+for all $\varphi\in C^1([0,L_x])$. Hence $f_\delta \in W^{1,1}(0,L_x) \subset C([0,L_x])$ with weak derivative $f_\delta'(x) = \frac{1}{A_\perp T}\int_0^T\int_{\Omega_\perp}\jvec\cdot\nabla(\rho_\delta^{-1})\,d^2y\,dt$ and exact endpoints $f_\delta(0) = \frac{j_*}{\rho_a+\delta}$, $f_\delta(L_x) = \frac{j_*}{\rho_b+\delta}$. Now let $p(x) := -\operatorname{sgn}(j_*)\cos(\pi x/L_x) \in [-1,1]$ (for $j_* \neq 0$; the $j_*=0$ bound is trivial). Using the pointwise identity
+\begin{equation}
+  \frac{|\jvec + D_0\nabla\rho_\delta|^2}{\rho_\delta^2} = \bigl(1-p(x)^2\bigr)\frac{|\jvec|^2}{\rho_\delta^2} + \left|p(x)\frac{\jvec}{\rho_\delta} + D_0\frac{\nabla\rho_\delta}{\rho_\delta}\right|^2 + 2D_0\bigl(p(x)-1\bigr)\jvec\cdot\nabla(\rho_\delta^{-1}),
+\end{equation}
+dropping the nonnegative square and transverse current $|\jvec_\perp|^2 \ge 0$, applying slice Cauchy--Schwarz $\frac{1}{T}\int_0^T\int_{\Omega_\perp} j_x^2/\rho_\delta^2\,d^2y\,dt \ge A_\perp f_\delta(x)^2$, and integrating $2D_0(p(x)-1)f_\delta'(x)$ by parts over $[0,L_x]$ yields (with $s := \operatorname{sgn}(j_*)\in\{\pm 1\}$, so $p(0)=-s$, $p(L_x)=+s$, $p'(x) = s\frac{\pi}{L_x}\sin(\pi x/L_x)$, and $1-p(x)^2 = \sin^2(\pi x/L_x)$):
+\begin{align}
+  \frac{4 c_\sigma}{A_\perp T}\Iact_{[0,T]}[\rho,\jvec] &\ge \int_0^{L_x}\Bigl[\sin^2\!\Bigl(\frac{\pi x}{L_x}\Bigr)f_\delta(x)^2 + 2D_0\bigl(p(x)-1\bigr)f_\delta'(x)\Bigr]\,dx \notag\\
+  &= \frac{4 D_0 |j_*|}{\rho_{\mathrm{in}}+\delta} + \int_0^{L_x}\left[\left(\sin\!\Bigl(\frac{\pi x}{L_x}\Bigr)f_\delta(x) - s\frac{D_0\pi}{L_x}\right)^2 - \frac{D_0^2\pi^2}{L_x^2}\right]dx \notag\\
+  &\ge \frac{4 D_0 |j_*|}{\rho_{\mathrm{in}}+\delta} - \frac{D_0^2\pi^2}{L_x},
+\end{align}
+where the boundary term $\bigl[2D_0(p(x)-1)f_\delta(x)\bigr]_0^{L_x}$ equals $4D_0 f_\delta(0) = 4D_0 j_*/(\rho_a+\delta)$ for $s=+1$ and $-4D_0 f_\delta(L_x) = 4D_0|j_*|/(\rho_b+\delta)$ for $s=-1$. Dividing by $4 c_\sigma/A_\perp$ and sending $\delta\downarrow 0$ proves the exact non-asymptotic $-O(1)$ lower bound~\eqref{eq:thm2_open_o1}. To prove exact 3D$=$1D Additivity equality~\eqref{eq:thm2_open} for any $|j_*| > D_0|\rho_a-\rho_b|/L_x$, observe that with $\theta := k L_x \in (0,\pi)$,
+\begin{equation}
+  L_x g(k) := \frac{\theta\sqrt{\rho_a^2+\rho_b^2-2\rho_a\rho_b\cos\theta}}{\sin\theta} = \sqrt{(\rho_a-\rho_b)^2\left(\frac{\theta}{\sin\theta}\right)^2 + \rho_a\rho_b\left(\frac{\theta}{\cos(\theta/2)}\right)^2}
+\end{equation}
+is strictly increasing from $|\rho_a-\rho_b|$ to $+\infty$, so there exists a unique $k\in(0,\pi/L_x)$ solving $g(k) = |j_*|/D_0$. Define the positive smooth 1D sine profile
+\begin{equation}
+  r(x) := \frac{\rho_a\sin\bigl(k(L_x-x)\bigr) + \rho_b\sin(kx)}{\sin(k L_x)} > 0, \qquad r(0)=\rho_a,\quad r(L_x)=\rho_b,
+\end{equation}
+which obeys $r'' = -k^2 r$ and $r'^2 + k^2 r^2 \equiv j_*^2/D_0^2$ identically on $[0,L_x]$. Choosing the smooth weight $p(x) := -D_0 r'(x)/j_* \in (-1,1)$ in the same pointwise square-completion identity gives $1-p(x)^2 = D_0^2 k^2 r(x)^2/j_*^2 > 0$ and $D_0 p'(x)/(1-p(x)^2) = j_*/r(x)$ identically. Integrating $2D_0(p(x)-1)f_\delta'(x)$ by parts and completing the square yields
+\begin{equation}
+  \frac{4 c_\sigma}{A_\perp T}\Iact_{[0,T]}[\rho,\jvec] \;\ge\; \Bigl[2D_0\bigl(p(x)-1\bigr)f_\delta(x)\Bigr]_0^{L_x} - \int_0^{L_x}\frac{D_0^2 p'(x)^2}{1-p(x)^2}\,dx,
+\end{equation}
+whose omitted nonnegative squares $\bigl|p\frac{\jvec}{\rho_\delta} + D_0\frac{\nabla\rho_\delta}{\rho_\delta}\bigr|^2$, $(1-p^2)|\jvec_\perp|^2/\rho_\delta^2$, and $(1-p^2)(f_\delta - \frac{D_0 p'}{1-p^2})^2$ all vanish identically on the static (hence $T$-periodic) 1D pair $(\rho, \jvec) = (r(x), j_*\evec_x)$ in the limit $\delta\downarrow 0$. Sending $\delta\downarrow 0$ therefore proves $\frac{1}{T}\Iact_{[0,T]}[\rho,\jvec] \ge \frac{1}{T}\Iact_{[0,T]}[r, j_*\evec_x] = A_\perp\Phi_{\mathrm{1D}}^{\mathrm{open,KMP}}(j_*)$ for every $T$-periodic 3D trajectory at every $T > 0$, establishing~\eqref{eq:thm2_open} for $|j_*| > D_0|\rho_a-\rho_b|/L_x$. For the upper bound in this regime, the piecewise-linear 1D trial $\rho(x) = \rho_a + \frac{j_*}{D_0}x$ on $[0,x_m]$ and $\rho(x) = \rho_b + \frac{j_*}{D_0}(L_x-x)$ on $[x_m,L_x]$ ($x_m = \frac{1}{2}(L_x + \frac{D_0}{j_*}(\rho_b-\rho_a)) \in (0,L_x)$, $j_*>0$, and symmetrically for $j_*<0$) gives $A_\perp\Phi_{\mathrm{1D}}^{\mathrm{open,KMP}}(j_*) \le \frac{D_0 A_\perp |j_*|}{c_\sigma}(\rho_{\mathrm{in}}^{-1} - \rho_m^{-1}) < \frac{D_0 A_\perp |j_*|}{c_\sigma\rho_{\mathrm{in}}}$.
+
+It remains to verify exact 3D$=$1D equality~\eqref{eq:thm2_open} across $|j_*| \le D_0|\rho_a-\rho_b|/L_x$ (noting that $\rho_a = \rho_b$ has only $j_*=0$, where $\bar\rho\equiv\rho_a$ gives $0$).
+\begin{itemize}
+  \item \emph{Zero current ($j_*=0$):} Here $f_\delta(0)=f_\delta(L_x)=0$, so setting $p\equiv 0$ eliminates $-2D_0\int_0^{L_x} f_\delta' = 0$; dropping $|\jvec|^2/\rho_\delta^2 \ge 0$ and $|\nabla_\perp\ln\rho_\delta|^2 \ge 0$ and applying Cauchy--Schwarz in $x$ gives $\frac{1}{T}\Iact_{[0,T]} \ge \frac{A_\perp D_0^2}{4c_\sigma L_x}\bigl(\ln\frac{\rho_b+\delta}{\rho_a+\delta}\bigr)^2 \xrightarrow{\delta\downarrow 0} \frac{A_\perp D_0^2}{4c_\sigma L_x}(\ln(\rho_b/\rho_a))^2$, attained identically by the static 1D exponential profile $r(x) = \rho_a(\rho_b/\rho_a)^{x/L_x}$, $\jvec\equiv\mathbf{0}$.
+  \item \emph{Threshold ($|j_*| = D_0|\rho_a-\rho_b|/L_x$, $\rho_a\neq\rho_b$):} At the stationary current $j_* = \bar j := -D_0(\rho_b-\rho_a)/L_x$, the linear profile $\bar\rho(x) = \rho_a + (\rho_b-\rho_a)x/L_x$ achieves zero action. At the opposite sign $j_* = -\bar j = +D_0(\rho_b-\rho_a)/L_x$, setting $p\equiv -1$ drops $|-\jvec/\rho_\delta + D_0\nabla\ln\rho_\delta|^2 \ge 0$ and yields $\frac{4c_\sigma}{A_\perp T}\Iact_{[0,T]} \ge -4D_0(f_\delta(L_x)-f_\delta(0)) \xrightarrow{\delta\downarrow 0} \frac{4D_0^2(\rho_b-\rho_a)^2}{L_x\rho_a\rho_b}$, attained identically by $(\bar\rho(x), -\bar j\evec_x)$.
+  \item \emph{Sub-threshold window ($0 < |j_*| < D_0|\rho_a-\rho_b|/L_x$, $\rho_a\neq\rho_b$):} Set $\mu := |\ln(\rho_b/\rho_a)| > 0$ and $\sigma_{\mathrm{res}} := \operatorname{sgn}(\rho_b-\rho_a) \in \{\pm 1\}$. For $\theta := k L_x \in (0,\mu)$, the positive 1D hyperbolic profile
+  \begin{equation}
+    r(x) := \frac{\rho_a\sinh\bigl(k(L_x-x)\bigr) + \rho_b\sinh(kx)}{\sinh(k L_x)} > 0, \qquad r(0)=\rho_a,\quad r(L_x)=\rho_b,
+  \end{equation}
+  satisfies $r'' = k^2 r$ and the constant first integral
+  \begin{equation}
+    L_x^2\bigl(r'(x)^2 - k^2 r(x)^2\bigr) = 2\rho_a\rho_b\left(\frac{\theta}{\sinh\theta}\right)^2(\cosh\mu - \cosh\theta),
+  \end{equation}
+  which is a product of two positive strictly decreasing functions mapping $(0,\mu)$ onto $(0, (\rho_a-\rho_b)^2)$. Hence there exists a unique $k\in(0,\mu/L_x)$ solving $r'^2 - k^2 r^2 \equiv j_*^2/D_0^2$, with $\sigma_{\mathrm{res}} r'(x) = \sqrt{k^2 r(x)^2 + j_*^2/D_0^2} > k r(x) > 0$ on $[0,L_x]$. Define $C := D_0 k\sigma_{\mathrm{res}}$, $p(x) := (C r(x) - D_0 r'(x))/j_*$, $f(x) := j_*/r(x)$, and $g(x) := D_0 r'(x)/r(x)$. Rationalizing gives $|p(x)| = |j_*|/\bigl(\sqrt{D_0^2 k^2 r(x)^2 + j_*^2} + D_0 k r(x)\bigr) \in (0,1)$ strictly on $[0,L_x]$ for all four sign combinations of $(j_*, \rho_b-\rho_a)$, while direct differentiation yields $g + pf \equiv C$, $f + pg \equiv D_0 p'$, and $f^2 + g^2 + 2pfg \equiv 2Cg - D_0^2 k^2$. Because $|p(x)|<1$, the quadratic form $Q_p(\mathbf{a},\mathbf{b}) := |\mathbf{a}|^2 + |\mathbf{b}|^2 + 2p\,\mathbf{a}\cdot\mathbf{b}$ is strictly convex in $(\mathbf{a},\mathbf{b})\in\R^3\times\R^3$, so its supporting plane at $(f\evec_x, g\evec_x)$ applied to $\mathbf{a} = \jvec/\rho_\delta$, $\mathbf{b} = D_0\nabla\ln\rho_\delta$ yields
+  \begin{multline}
+    |\mathbf{a}+\mathbf{b}|^2 = Q_p(\mathbf{a},\mathbf{b}) - 2D_0(1-p)\jvec\cdot\nabla(\rho_\delta^{-1}) \\
+    \ge\; Q_p(f\evec_x,g\evec_x) + 2D_0 p'(a_x-f) + 2C(b_x-g) - 2D_0(1-p)\jvec\cdot\nabla(\rho_\delta^{-1}).
+  \end{multline}
+  Integrating over $\Omega_{\mathrm{open}}\times[0,T]$, dividing by $A_\perp T$, and integrating $2D_0(p-1)f_\delta'$ by parts cancels $\pm 2D_0\int_0^{L_x} p' f_\delta$ identically; using $\int_0^{L_x}(b_x-g)\,dx = D_0[\ln\frac{\rho_b+\delta}{\rho_a+\delta} - \ln\frac{\rho_b}{\rho_a}] \to 0$ as $\delta\downarrow 0$ and the identity $\int_0^{L_x} Q_p(f\evec_x,g\evec_x)\,dx + [2D_0(p-1)f]_0^{L_x} - 2D_0\int_0^{L_x} p' f\,dx = \int_0^{L_x}(f+g)^2\,dx$ yields $\frac{1}{T}\Iact_{[0,T]}[\rho,\jvec] \ge \frac{A_\perp}{4c_\sigma}\int_0^{L_x}(f+g)^2\,dx = A_\perp\Phi_{\mathrm{1D}}^{\mathrm{open,KMP}}(j_*)$ as $\delta\downarrow 0$, attained identically by the static 1D hyperbolic pair $(r(x), j_*\evec_x)$.
+\end{itemize}
+(In all four regimes, uniqueness of the positive 1D optimizer follows directly from strict convexity of $\int_0^{L_x}(j_*^2 e^{-2u} + D_0^2(u')^2)\,dx$ in $u = \ln r$ once the fixed-endpoint cross term $2D_0 j_*(\rho_a^{-1}-\rho_b^{-1})$ is extracted.)
+Finally, to prove Part~4(c) (free-endpoint collapse), set $\bar\rho(x) := \rho_a + (\rho_b-\rho_a)x/L_x$, $\bar j := -D_0(\rho_b-\rho_a)/L_x$, and for any $M > 0$ define $\rho_M(\xvec,t) := \bar\rho(x) + M e^{-D_0(\pi/L_x)^2 t}\sin(\pi x/L_x) \ge \min(\rho_a,\rho_b) > 0$ and $\jvec_M(\xvec,t) := -D_0\nabla\rho_M(\xvec,t) + (j_*-\bar j)\evec_x$. Then $\rho_M$ satisfies the exact Dirichlet boundary conditions and insulating side walls, $\partial_t\rho_M + \nabla\cdot\jvec_M = (\partial_t - D_0\partial_x^2)\rho_M \equiv 0$, $\fint_{\Omega_{\mathrm{open}}} j_{M,x}(\cdot,t) \equiv j_*$ instantaneously, and $\frac{1}{T}\Iact_{[0,T]}[\rho_M,\jvec_M] = \frac{A_\perp (j_*-\bar j)^2}{4 c_\sigma T}\int_0^T\int_0^{L_x}\rho_M(x,t)^{-2}\,dx\,dt \to 0$ as $M\to+\infty$ at every fixed $T > 0$ by dominated convergence (bounded above by $\min(\rho_a,\rho_b)^{-2}$ and converging to $0$ pointwise for $x\in(0,L_x)$).
+\end{proof}
+
+\subsection{Proof of Theorem~\texorpdfstring{\ref{thm:curled}}{3}}
+\label{app:thm3}
+
+\begin{proof}
+\emph{Step 3.1 (Proof of Part~1).} Since $\bar\Jvec \in H_{\mathrm{div},0}(\Omega)$, $\langle\Bmat\nabla\psi,\bar\Jvec\rangle_{\Bmat^{-1}} = \int_\Omega \nabla\psi\cdot\bar\Jvec = 0$ for every $\psi\in H^1_{\Gamma_D}(\Omega)$, so $\bar\Jvec \perp_{\Bmat^{-1}} \mathcal{G}_0$ and $\bar\Jvec = \bar\Jvec_{\mathrm{harm}} + \bar\Jvec_{\mathrm{sol}}$ with $\bar\Jvec_{\mathrm{harm}} = \sum_a(\Cmat_{\Bmat}^+\bar\Qvec)_a\Bmat\nabla\psi_a$. Orthogonality yields $\dot\Sigma_{\mathrm{ss}} = \bar\Qvec^\top\Cmat_{\Bmat}^+\bar\Qvec + \|\bar\Jvec_{\mathrm{sol}}\|_{\Bmat^{-1}}^2$. Taking the admissible static trial path $\rho\equiv\bar\rho$, $\jvec := \bar\Jvec_{\mathrm{sol}} \in \mathcal{S}_0$ enforces $\Qvec[\jvec]=\mathbf{0}$ with action rate $\frac{1}{4}\|\bar\Jvec_{\mathrm{sol}}-\bar\Jvec\|_{\Bmat^{-1}}^2 = \frac{1}{4}\|\bar\Jvec_{\mathrm{harm}}\|_{\Bmat^{-1}}^2 = \frac{1}{4}(\dot\Sigma_{\mathrm{ss}} - \dot\Sigma_{\mathrm{sol}})$, proving~\eqref{eq:thm3_escape}.
+
+\emph{Step 3.2 (Strict positive definiteness of $\Mmat_{\mathrm{sol}}$ and Proof of Part~2).} Suppose $\cvec\in\R^3$ satisfies $\cvec^\top\Mmat_{\mathrm{sol}}\cvec = \|\Pi_{\mathcal{S}_0}(\Bmat\sum_k c_k\wvec_k)\|_{\Bmat^{-1}}^2 = 0$. Pick an open ball $B_\delta(\zvec_0)\Subset\Omega$ and any nonnegative nonzero scalar bump $\xi \in C_c^\infty(B_\delta(\zvec_0))$. For any unit vector $\hat\nvec\in\R^3$, the localized solenoidal swirl $\uvec_{\hat\nvec}(\xvec) := \nabla\times(\xi(\xvec)\hat\nvec)$ lies in $C_c^\infty(B_\delta(\zvec_0);\R^3) \cap H_{\mathrm{div},0}(\Omega) \subset \mathcal{S}_0$. Using $\nabla\times\wvec_k = \evec_k$ and integrating by parts gives
+\begin{equation}
+  0 = \Bigl\langle \Bmat\sum_k c_k\wvec_k,\, \uvec_{\hat\nvec}\Bigr\rangle_{\Bmat^{-1}} = \int_{B_\delta} \Bigl(\sum_k c_k\wvec_k\Bigr)\cdot\nabla\times(\xi\hat\nvec)\,d^3x = (\cvec\cdot\hat\nvec)\int_{B_\delta}\xi(\xvec)\,d^3x,
+\end{equation}
+which forces $\cvec = \mathbf{0}$ upon choosing $\hat\nvec$ aligned with $\cvec$. Thus $\Mmat_{\mathrm{sol}} \succ 0$. For any target $\mvec\in\R^3$, setting $\gammavec := \Mmat_{\mathrm{sol}}^{-1}(\mvec-\bar\mvec)$, $\rho\equiv\bar\rho$, and $\jvec := \bar\Jvec + \sum_{l=1}^3 \gamma_l\uvec_l^{\mathrm{sol}}$ preserves $\Qvec[\jvec]=\bar\Qvec$, achieves $m_k[\jvec] - \bar m_k = \sum_l \gamma_l\langle\Bmat\wvec_k,\uvec_l^{\mathrm{sol}}\rangle_{\Bmat^{-1}} = (\Mmat_{\mathrm{sol}}\gammavec)_k = m_k - \bar m_k$, and has action rate $\frac{1}{4}(\mvec-\bar\mvec)^\top\Mmat_{\mathrm{sol}}^{-1}(\mvec-\bar\mvec)$, proving~\eqref{eq:thm3_dipole}. Legendre duality on $\Phi_{\mathrm{marg}}(\mvec) \le \frac{1}{4}(\mvec-\bar\mvec)^\top\Mmat_{\mathrm{sol}}^{-1}(\mvec-\bar\mvec)$ yields $\mu_{\mvec}(\mathbf{h}) \ge \mathbf{h}^\top\bar\mvec + \mathbf{h}^\top\Mmat_{\mathrm{sol}}\mathbf{h}$, hence $\Sigmat_{\mvec} = \nabla^2\mu_{\mvec}(\mathbf{0}) \succeq 2\Mmat_{\mathrm{sol}}\succ 0$ whenever $\mu_{\mvec}$ is $C^2$ at $\mathbf{0}$.
+
+\emph{Step 3.3 (Proof of Part~3).} On a closed box ($\Gamma_D=\emptyset, \Evec\equiv\mathbf{0}$), $\vvec_k \in H_{\mathrm{div},0}(\Omega)$ and $K(\rho)\in L^2(0,T; H^1(\Omega))$ give $\int_\Omega \vvec_k\cdot(-\nabla K(\rho))\,d^3x = 0$ for a.e.\ $t$. For any $\alphavec\in\R^3$, $\vvec_\alpha := \sum_k\alpha_k\vvec_k$ obeys $\alphavec^\top\mvec^{\mathrm{sol}} = \frac{1}{T}\int_0^T\int_\Omega \vvec_\alpha\cdot(\jvec-\Jvec_{\mathrm{hyd}}(\rho))\,d^3x\,dt$. Cauchy--Schwarz with $\sigma(\rho)\le\sigma_{\max}$ gives $(\alphavec^\top\mvec^{\mathrm{sol}})^2 \le \frac{4\sigma_{\max}}{T}\Iact_{[0,T]}(\alphavec^\top\Gmat_{\vvec}\alphavec)$. Since $\Gmat_{\vvec}\succ 0$ by Step~3.2 ($\Bmat=\Imat$), taking $\alphavec = \Gmat_{\vvec}^{-1}\mvec^{\mathrm{sol}}$ proves~\eqref{eq:thm3_box_lower}. On the ball $B_R(\xvec_0)$, $\nabla\cdot\wvec_k = 0$ and $\wvec_k\cdot\nvec = \frac{1}{2}(\evec_k\times\rvec)\cdot(\rvec/R) \equiv 0$, so $\vvec_k = \wvec_k$, and spherical integration gives $(\Gmat_{\vvec})_{kl} = \frac{1}{4}\int_{B_R}(r^2\delta_{kl} - r_k r_l)\,d^3r = \frac{2\pi R^5}{15}\delta_{kl}$. Expanding $\Iact_{[0,T]}$ to second order around $(\rho_0,\mathbf{0})$ gives $\frac{1}{T}\delta^2\Iact = \frac{1}{4\sigma(\rho_0)T}\int_0^T\int_\Omega |\qvec + D(\rho_0)\nabla\eta|^2\,d^3x\,dt$, whose minimum at fixed $\mvec^{\mathrm{sol}}$ is $\frac{1}{4\sigma(\rho_0)}(\mvec^{\mathrm{sol}})^\top\Gmat_{\vvec}^{-1}\mvec^{\mathrm{sol}}$, proving $\Sigmat_{\mvec}^{\mathrm{lin}} = 2\sigma(\rho_0)\Gmat_{\vvec} = \frac{4\pi\sigma(\rho_0)R^5}{15}\Imat_3$. Finally, when $\sigma(\rho_0)=\sigma_{\max}$,~\eqref{eq:thm3_dipole} (with $\Mmat_{\mathrm{sol}} = \sigma(\rho_0)\Gmat_{\vvec}$) and~\eqref{eq:thm3_box_lower} match identically, pinching the global nonlinear rate function to $\Phi_{\mathrm{box}}(\mvec) = \frac{15}{8\pi\sigma_{\max} R^5}|\mvec|^2$ and $\Sigmat_{\mvec} = \frac{4\pi\sigma_{\max} R^5}{15}\Imat_3$.
+\end{proof}
+
+\subsection{Proof of Theorem~\texorpdfstring{\ref{thm:nonprop}}{4}}
+\label{app:thm4}
+
+\begin{proof}
+\emph{Step 4.1 (Loewner comparison and Legendre duality --- Proof of Part~1).} By definition of $\gamma_\pm$, $\gamma_-\Amat_D \preceq \Amat_\sigma \preceq \gamma_+\Amat_D$ a.e.\ in $\Omega$, and operator antitonicity of matrix inversion gives $\gamma_+^{-1}\Amat_D^{-1} \preceq \Amat_\sigma^{-1} \preceq \gamma_-^{-1}\Amat_D^{-1}$ a.e. Integrating the quadratic form $\frac{1}{4}\sigma(\rho)^{-1}(\jvec+\Dmat\nabla\rho)^\top\Amat_\sigma^{-1}(\jvec+\Dmat\nabla\rho)$ against these bounds and taking the infimum over static admissible pairs yields the first line of~\eqref{eq:thm4_enclosure}; Legendre--Fenchel scaling~\cite{Rockafellar1970} yields the SCGF enclosure.
+
+\emph{Step 4.2 (Weak-form anisotropic coarea upper bound and unconditional conditional-expectation + perspective-Jensen equality).} Given any smooth interior 1D profile $\hat\rho \in C^1([0,1];I_\rho)$ with $\hat\rho(0)=\bar\rho_1, \hat\rho(1)=\bar\rho_2$ (so $\hat k := K\circ\hat\rho \in C^1([0,1])$ stays in a compact subinterval of $K(I_\rho)$), define $\rho(\xvec) := \hat\rho(h(\xvec))$ and $\jvec(\xvec) := (Q/C_D)\Amat_D(\xvec)\nabla h(\xvec) \in H_{\mathrm{div},0}(\Omega)$. Since $h\in H^1(\Omega)$ satisfies $0\le h\le 1$ a.e., the Lipschitz chain rule gives $K(\rho) = \hat k(h) \in H^1(\Omega)$ with exact port traces $k_1, k_2$, so $(\rho,\jvec)$ is static admissible. For any continuous $g:[0,1]\to\R$ with antiderivative $G'(s)=g(s)$, testing the weak $\Amat_D$-harmonicity of $h$ against $\varphi := G(h) - G(0) - (G(1)-G(0))h \in H^1_{\Gamma_D}(\Omega)$ yields the exact weak-form flux-tube identity
+\begin{equation}
+  \int_\Omega g(h(\xvec))\bigl(\nabla h\cdot\Amat_D\nabla h\bigr)\,d^3x = \int_\Omega \nabla G(h)\cdot\Amat_D\nabla h\,d^3x = \bigl(G(1)-G(0)\bigr)C_D = C_D\int_0^1 g(s)\,ds,
+\end{equation}
+requiring no $C^1$ or Sard regularity on $\Amat_D(\xvec)$ or $h$. Choosing $g(s) = \frac{1}{4}\bigl(Q/C_D + \hat k'(s)\bigr)^2/\tilde\sigma(\hat k(s))$ gives $\PhiAP^{(\Amat_D,\Amat_D)}(Q) \le C_D\,\mathcal{F}_{\mathrm{1D}}[\hat k]$; for any $\hat k \in H^1(0,1)$ with $\hat k([0,1])\Subset K(I_\rho)$, standard boundary-preserving mollification in $H^1(0,1)$ preserves the compact image inside $K(I_\rho)$ and converges in $\mathcal{F}_{\mathrm{1D}}$ by uniform continuity and positivity of $\tilde\sigma$ on that compact interval, proving $\PhiAP^{(\Amat_D,\Amat_D)}(Q) \le C_D\,\Phi_{\mathrm{1D}}(Q/C_D)$ unconditionally.
+
+For the reverse inequality when $\tilde\sigma := \sigma\circ K^{-1}$ is concave on $K(I_\rho)$, let $(\rho,\jvec)$ be any static admissible pair with $k := K(\rho) \in H^1(\Omega)$, $k|_{\Gamma_1}=k_1:=K(\bar\rho_1)$, $k|_{\Gamma_2}=k_2:=K(\bar\rho_2)$, $k \in K(I_\rho)$ a.e., $\jvec\in H_{\mathrm{div},0}(\Omega)$, $Q(\jvec)=Q$, and $\mathcal{F}[k,\jvec] < \infty$. Define the probability measure $d\mu_h := C_D^{-1}(\nabla h\cdot\Amat_D\nabla h)\,d^3x$ on $\Omega$, which puts zero mass on $Z := \{\nabla h = \mathbf{0}\}$ and whose pushforward under $h:\Omega\to[0,1]$ is exact Lebesgue measure $ds$ on $[0,1]$. On $\Omega\setminus Z$, set $\vvec := \jvec + \Amat_D\nabla k$ and $a := (\vvec\cdot\nabla h)/(\nabla h\cdot\Amat_D\nabla h) = a_{\jvec} + a_k$. Cauchy--Schwarz in $\Amat_D^{-1}$ gives $\vvec^\top\Amat_D^{-1}\vvec \ge a^2(\nabla h\cdot\Amat_D\nabla h)$ on $\Omega\setminus Z$, hence
+\begin{equation}
+  \mathcal{F}[k,\jvec] \;\ge\; \frac{C_D}{4}\int_\Omega \frac{a(\xvec)^2}{\tilde\sigma(k(\xvec))}\,d\mu_h(\xvec).
+\end{equation}
+Directly $a_{\jvec}, a_k \in L^1(\mu_h)$ by Cauchy--Schwarz in $L^2(\Omega)$. For $k$ (even when $I_\rho$ is unbounded), truncate $k_M := \min(\max(k,-M),M) \in H^1(\Omega)\cap L^\infty(\Omega)$ ($M > \max(|k_1|,|k_2|)$) and test weak $\Amat_D$-harmonicity of $h$ against $h(|k_M|-|k_2|) \in H^1_{\Gamma_D}(\Omega)$: $\int_\Omega |k_M|\,d\mu_h = |k_2| - C_D^{-1}\int_\Omega h(\nabla|k_M|\cdot\Amat_D\nabla h)\,d^3x \le |k_2| + \lambda_+ C_D^{-1}\|\nabla k\|_{L^2}\|\nabla h\|_{L^2}$ uniformly in $M$, so monotone convergence gives $k\in L^1(\mu_h)$. Set $\bar k(s) := \mathbb{E}_{\mu_h}[k\mid h=s]$, $\bar a_{\jvec}(s) := \mathbb{E}_{\mu_h}[a_{\jvec}\mid h=s]$, and $\bar a_k(s) := \mathbb{E}_{\mu_h}[a_k\mid h=s] \in L^1(0,1)$; since $k\in K(I_\rho)$ $\mu_h$-a.e.\ and $K(I_\rho)$ is an open interval, $\bar k(s)\in K(I_\rho)$ a.e. For every $\psi\in C([0,1])$ with $\Psi(s)=\int_0^s\psi$, testing $\nabla\cdot\jvec = 0$ against $\Psi(h)-\Psi(0)-(\Psi(1)-\Psi(0))h \in H^1_{\Gamma_D}(\Omega)$ gives $C_D\int_0^1\psi(s)\bar a_{\jvec}(s)\,ds = Q\int_0^1\psi(s)\,ds$, so $\bar a_{\jvec}(s) \equiv Q/C_D$ a.e. For every $\varphi\in C^1([0,1])$, testing weak $\Amat_D$-harmonicity of $h$ against $\varphi(h)k_M - \varphi(0)k_1(1-h) - \varphi(1)k_2 h \in H^1_{\Gamma_D}(\Omega)$ and sending $M\to\infty$ by dominated convergence yields
+\begin{equation}
+  \int_0^1 \varphi'(s)\bar k(s)\,ds + \int_0^1 \varphi(s)\bar a_k(s)\,ds = \varphi(1)k_2 - \varphi(0)k_1 \qquad \forall \varphi\in C^1([0,1]),
+\end{equation}
+proving $\bar k\in W^{1,1}(0,1)\subset C([0,1])$ with weak derivative $\bar k' = \bar a_k$ a.e.\ and exact boundary values $\bar k(0)=k_1, \bar k(1)=k_2$. Because $\tilde\sigma > 0$ is concave on $K(I_\rho)$, the perspective function $(a,b)\mapsto a^2/\tilde\sigma(b)$ is jointly convex on $\R\times K(I_\rho)$; conditional Jensen's inequality on each fiber $\{h=s\}$ therefore yields
+\begin{equation}
+  \mathcal{F}[k,\jvec] \;\ge\; \frac{C_D}{4}\int_0^1 \frac{(Q/C_D + \bar k'(s))^2}{\tilde\sigma(\bar k(s))}\,ds.
+\end{equation}
+Since $\bar k([0,1])$ is compact and concave $\tilde\sigma$ is bounded above on $\bar k([0,1])\cap K(I_\rho)$, $\bar k' \in L^2(0,1)$ and $\bar k \in H^1(0,1)$. Finally, for any $\theta\in(0,1)$, the interior blend $\bar k_\theta(s) := (1-\theta)\bar k(s) + \theta((1-s)k_1 + s k_2) \in H^1(0,1)$ satisfies $\bar k_\theta([0,1]) \Subset K(I_\rho)$ and, by convexity of the 1D functional $\mathcal{F}_{\mathrm{1D}}$, obeys $\Phi_{\mathrm{1D}}(Q/C_D) \le \mathcal{F}_{\mathrm{1D}}[\bar k_\theta] \le (1-\theta)\mathcal{F}_{\mathrm{1D}}[\bar k] + \theta\mathcal{F}_{\mathrm{1D}}[k_{\mathrm{lin}}]$ (with smooth interior approximation via boundary-preserving mollification). Sending $\theta\downarrow 0$ proves $\mathcal{F}[k,\jvec] \ge C_D\,\Phi_{\mathrm{1D}}(Q/C_D)$ and hence exact equality $\PhiAP^{(\Amat_D,\Amat_D)}(Q) = C_D\,\Phi_{\mathrm{1D}}(Q/C_D)$ for all $Q\in\R$.
+
+\emph{Step 4.3 (Thomson--Dirichlet breakdown criterion --- Proof of Part~2).} Set $\uvec_{\mathrm{fol}} := C_D^{-1}\Amat_D\nabla h \in H_{\mathrm{div},0}(\Omega)$. Since $\psi_{\Bmat} - h \in H^1_{\Gamma_D}(\Omega)$ and $\nabla\cdot\uvec_{\mathrm{fol}} = 0$, $\int_\Omega \nabla\psi_{\Bmat}\cdot\uvec_{\mathrm{fol}}\,d^3x = \int_\Omega \nabla h\cdot\uvec_{\mathrm{fol}}\,d^3x = 1$. Cauchy--Schwarz in $\mathcal{H}_{\Bmat^{-1}}$ gives
+\begin{equation}
+  1 = \bigl\langle \Bmat\nabla\psi_{\Bmat},\, \uvec_{\mathrm{fol}}\bigr\rangle_{\Bmat^{-1}}^2 \le \left(\int_\Omega \nabla\psi_{\Bmat}\cdot\Bmat\nabla\psi_{\Bmat}\,d^3x\right)\left(\int_\Omega \uvec_{\mathrm{fol}}\cdot\Bmat^{-1}\uvec_{\mathrm{fol}}\,d^3x\right) = C_{\Bmat}\,R_{\mathrm{fol}},
+\end{equation}
+with equality if and only if $\uvec_{\mathrm{fol}} = c\,\Bmat\nabla\psi_{\Bmat}$ a.e.\ for a constant $c\neq 0$, i.e.\ $\Bmat^{-1}\Amat_D\nabla h = (c C_D)\nabla\psi_{\Bmat}$ a.e. For smooth $\Bmat$ and $\Amat_D$ on simply connected $\Omega$ with connected ports $\Gamma_1,\Gamma_2$, $\Bmat^{-1}\Amat_D\nabla h$ is a gradient $\nabla\chi$ iff its curl vanishes, and $\chi$ is constant on each port (hence an affine multiple of $\psi_{\Bmat}$, since $\nabla\cdot(\Bmat\nabla\chi) = \nabla\cdot(\Amat_D\nabla h) = 0$ and $(\Bmat\nabla\chi)\cdot\nvec|_{\Gamma_0}=0$) iff $\nvec\times(\Bmat^{-1}\Amat_D\nabla h)|_{\Gamma_1\cup\Gamma_2} = \mathbf{0}$. Direct algebraic evaluation on the 2-layer parallel composite gives $C_D = \frac{A}{L}(f_1 D_1 + f_2 D_2)$, $C_{\Bmat} = \frac{A}{L}(f_1\sigma_1 + f_2\sigma_2)$, and $R_{\mathrm{fol}} = \frac{L}{A}(f_1 D_1^2/\sigma_1 + f_2 D_2^2/\sigma_2)/(f_1 D_1 + f_2 D_2)^2$, whose difference simplifies identically to~\eqref{eq:thm4_2layer}.
+\end{proof}
+
+\subsection{Proof of Theorem~\texorpdfstring{\ref{thm:isoperimetric}}{5}}
+\label{app:thm5}
+
+\begin{proof}
+\emph{Step 5.1 (Proof of Part~1).} By the Szeg\H{o}--Weinberger inequality~\cite{Szego1954,Weinberger1956}, $\lambda_2(\Omega_\perp) \le \lambda_2(\Omega_\perp^\star) = (j'_{1,1})^2\pi/A_\perp$ with equality iff $\Omega_\perp$ is a disk. Because $D(\rho_0), \sigma(\rho_0), \sigma''(\rho_0) > 0$, monotonicity of $\lambda\mapsto D(\rho_0)\sqrt{2\sigma(\rho_0)\lambda/\sigma''(\rho_0)}$ gives~\eqref{eq:thm5_sw}.
+
+\emph{Step 5.2 (Proof of Part~2).} For $\varepsilon > 0$, define $A_\varepsilon(s) := \max(A(s), \varepsilon) \ge \varepsilon$, $R_\varepsilon := \int_0^L A_\varepsilon(s)^{-1}\,ds$, and the Lipschitz trial potential $\phi_\varepsilon(\xvec) := R_\varepsilon^{-1}\int_0^{f(\xvec)} A_\varepsilon(t)^{-1}\,dt \in H^1(\Omega)$ with $\phi_\varepsilon|_{\Gamma_1}=0$ and $\phi_\varepsilon|_{\Gamma_2}=1$. By Dirichlet's principle, $|\nabla f|\le 1$ a.e., and Federer's coarea formula~\cite{EvansGariepy2015},
+\begin{equation}
+  C(\Omega) \le \int_\Omega |\nabla\phi_\varepsilon|^2\,d^3x \le R_\varepsilon^{-2}\int_\Omega \frac{|\nabla f(\xvec)|}{A_\varepsilon(f(\xvec))^2}\,d^3x = R_\varepsilon^{-2}\int_0^L \frac{A(s)}{A_\varepsilon(s)^2}\,ds \le R_\varepsilon^{-1}.
+\end{equation}
+Sending $\varepsilon\to 0^+$ via monotone convergence yields $R_\varepsilon \to R_{\mathrm{bot}}$ and hence $C(\Omega) \le R_{\mathrm{bot}}^{-1}$. Combining $C(\Omega)^{-1} \ge R_{\mathrm{bot}}$ with Theorem~\ref{thm:multiterminal}(2) for $M=2$ (where $\Delta\Qvec^\top\Cmat_{\Imat}^+\Delta\Qvec = (Q^{\mathrm{bulk}}-\bar Q)^2/C(\Omega)$) gives~\eqref{eq:thm5_bot}.
+
+\emph{Step 5.3 (Proof of Part~3).} Let $h\in H^1(\Omega)$ be the harmonic potential ($h|_{\Gamma_1}=0, h|_{\Gamma_2}=1$), and set $u := 1-h \in H^1_0(\Omega_{\mathrm{out}})$ extended by $1$ on $\Omega_{\mathrm{in}}$. Its Schwarz symmetric decreasing rearrangement $u^* \in H^1_0(B_{r_{\mathrm{out}}})$ satisfies $u^*\equiv 1$ on $B_{r_{\mathrm{in}}}$. By the P\'olya--Szeg\H{o} inequality~\cite{PolyaSzego1951,LiebLoss2001} and its equality characterization~\cite{BrothersZiemer1988}, together with Dirichlet's principle on the spherical shell $B_{r_{\mathrm{out}}}\setminus\overline{B_{r_{\mathrm{in}}}}$, $C(\Omega) = \int_{\Omega_{\mathrm{out}}}|\nabla u|^2\,d^3x \ge \int_{B_{r_{\mathrm{out}}}}|\nabla u^*|^2\,d^3x \ge C_{\mathrm{ball}}(r_{\mathrm{in}},r_{\mathrm{out}}) = 4\pi/(r_{\mathrm{in}}^{-1}-r_{\mathrm{out}}^{-1})$, with equality iff $\Omega_{\mathrm{in}},\Omega_{\mathrm{out}}$ are concentric balls. Substituting into Theorem~\ref{thm:multiterminal}(1,3) completes the proof.
+\end{proof}
+
+\section{Numerical Methods}
+\label{sec:methods}
+
+All simulations were executed with deterministic fixed seeds and cell-centered finite-volume discretizations enforcing exact discrete conservation and orthonormal $V_0$ projection:
+\begin{itemize}
+  \item \textbf{Multi-terminal geometries and reservoir densities (Suite~1):} On $[0,1]^3$ with spacing $h=1/n$, channel cross-sections occupy $[0.30,0.70]$: \texttt{T3} is the union of $\{y,z\in[0.30,0.70]\}$ and $\{x\in[0.30,0.70],\,y\ge 0.30,\,z\in[0.30,0.70]\}$ with planar Dirichlet ports at $x=0, x=1, y=1$; \texttt{X4} is the union of the $x$-bar $\{y,z\in[0.30,0.70]\}$ and $y$-bar $\{x,z\in[0.30,0.70]\}$ with ports at $x=0,1$ and $y=0,1$. Continuum solves ($n\in\{16,24,32,40\}$) use interior face weight $h$, half-cell Dirichlet weight $2h$, and $K(\rho) = \rho + \frac{1}{2}\alpha_{\mathrm{nl}}\rho^2$ with port densities $(0.15,0.50,0.85)$ (\texttt{T3 SSEP\_NEQ}), $(0.50,1.00,2.00)$ (\texttt{T3 KMP\_NEQ}/\texttt{NL\_KMP}), $(0.15,0.40,0.65,0.85)$ (\texttt{X4 SSEP\_NEQ}), and $(0.40,0.90,1.40,2.00)$ (\texttt{X4 KMP}); the microscopic equilibrium controls in Suite~1B use uniform port densities $(0.50,0.50,0.50)$ (\texttt{T3 SSEP\_EQ}) and $(1.00,1.00,1.00)$ (\texttt{T3 KMP\_EQ}), while the nonequilibrium microscopic runs use the same port densities as the continuum solves.
+  \item \textbf{Microscopic 3D SSEP, KMP, and closed-box WASEP GPU KMC (Suites~1B \& 3B):} Using a 6-color disjoint bond-matching decomposition (axis $\times$ parity, with a common randomly permuted 6-color schedule shared across replicas at each timestep $\Delta t = 0.02$, plus a $\Delta t = 0.01$ refinement check, so replicas are conditionally independent given the schedule and bootstrap SEs reflect conditional Monte Carlo sampling variability), 3D SSEP applies the exact 2-site continuous-time Markov-chain odd-swap probability $p_{\mathrm{bond}} = \frac{1}{2}(1-e^{-2\Delta t})$ (exchange rate $r=1$ per directed bond; reservoir reset $p_{\mathrm{res}}=1-e^{-\Delta t}$ to $\mathrm{Bernoulli}(\bar\rho_a)$), while 3D KMP redistributes bond energy uniformly at rate $r=2$ ($p=1-e^{-2\Delta t}$, reservoir contact at rate $r_{\mathrm{res}}=2$ with $E_{\mathrm{res}}\sim\mathrm{Exp}(1/\bar\rho_a)$), realizing $D=1$ and $\sigma=\rho(1-\rho)$ or $\rho^2$ identically. Suite~1B runs $B=1536$ replicas ($n=12$, $35{,}000$ burn-in + $75{,}000$ measurement steps at $\Delta t=0.02$, $T_{\mathrm{meas}}=1500$, plus $70{,}000$ burn-in + $100{,}000$ measurement steps at $\Delta t=0.01$, $T_{\mathrm{meas}}=1000$; $200$-sample bootstrap SE on $(\Sigmat_Q^{\mathrm{emp}})_{11}$ and $\lambda_{\min}|_{V_0}$). Suite~3B runs closed-box 3D WASEP ($12^3$, i.i.d.\ $\mathrm{Bernoulli}(\frac{1}{2})$ initialization, $\Qvec\equiv\mathbf{0}$, $B=1024$, $20{,}000$ burn-in steps + $60{,}000$ measurement steps at $\Delta t=0.02$, $T_{\mathrm{meas}}=1200$) under solenoidal bulk field $\Evec(\xvec) = E_0(0, \sin(\pi y)\cos(\pi z), -\cos(\pi y)\sin(\pi z))$ with split-step bond-attempt probabilities $1-e^{-r_{\mathrm{fwd/bwd},e}\Delta t}$ ($r_{\mathrm{fwd/bwd},e} = e^{\pm\varepsilon_e/2}$, $\varepsilon_e = E_0\hat E_e h_b$, $h_b=1/12$), dipole weights $w_e = -\frac{1}{2}(z_e-\frac{1}{2})h_b$ ($y$-bonds) and $+\frac{1}{2}(y_e-\frac{1}{2})h_b$ ($z$-bonds), uniform-density eddy current $j_{e,\mathrm{eddy}} = \rho_0(1-\rho_0)(r_{\mathrm{fwd},e}-r_{\mathrm{bwd},e})$, modeled entropy production $\mathrm{EP}_{\mathrm{sol}} = \sum_e j_{e,\mathrm{eddy}}\varepsilon_e$, unprojected bond-activity benchmark $\Sigmat_{m_x}^{\mathrm{act}} = \sum_e w_e^2\rho_0(1-\rho_0)(r_{\mathrm{fwd},e}+r_{\mathrm{bwd},e})$, and equilibrium Leray-projected graph benchmark $\Sigmat_{m_x}^{\mathrm{Hodge}} = 2\rho_0(1-\rho_0)\|P_{\mathrm{sol}} w\|_2^2$.
+  \item \textbf{Variational cross-section, radial-sector, 3D duct, and 2D auxiliary Langevin solvers (Suites~2 \& 5):} Cross-section local optimization ($n=96$, L-BFGS-B up to $3000$ iterations, $91/91$ converged; near-uniform seeds at $j_*/j_c\le 1.2$ track local minima) optimizes $u=\ln\rho$ with exact cross-sectional mass normalization; the dumbbell section is the union of two circular lobes of radius $r_0=1$ centered at $(y,z)=(\pm 1.12,0)$ joined by the rectangular neck $|y|\le 1.12$, $|z|\le 0.24$, rasterized on $[-2.3,2.3]^2$ and rescaled by $h=1/\sqrt{N_{\mathrm{cells}}}$ to exact discrete area $A_\perp=1$. Radial-sector and 2D-strip local optimizations ($N_r=600, r_{\min}=10^{-8}R$; $N_y=1024$, strictly converged) test the sector symmetry-reduced and strip problems across $3.30$ decades; 3D duct multi-start local optimization ($32\times 20\times 20$) runs from both 3D corner-filament and 1D axial seeds (up to $350$ L-BFGS-B iterations, tolerances $f_{\mathrm{tol}}=10^{-12}$, $g_{\mathrm{tol}}=10^{-8}$). The auxiliary 2D overdamped Langevin relaxation for zero-mean $u=\ln\rho$ descends the constrained static KMP functional $\Phi_{\mathrm{fil}}^{\mathrm{2D}}[u;j_*]$ via $(I+\frac{1}{2}\Delta t L_N)u^{k+1} = u^k - \Delta t\,g_{\mathrm{nl}}(u^k) + \sqrt{2T_{\mathrm{eff}}\Delta t/h^2}\,\tilde\xi^k$ ($n=44$, $T_{\mathrm{eff}}=0.002$, $\Delta t=0.015$, $600$ steps, $B=64$ ensembles per $j_*$), where $\tilde\xi^k$ is mean-projected noise and each update projects out the spatial mean and clips $u^{k+1}$ to $[-6,6]$ for numerical stability.
+  \item \textbf{Open-port 3-way Hodge and 3D anisotropic non-proportional solvers (Suites~3A \& 4):} Suite~3A solves the $\sigma^{-1}$-weighted 3-way Hodge decomposition $\mathcal{G}_0\oplus\mathcal{H}_{\mathrm{harm}}\oplus\mathcal{S}_0$ on the open 2-terminal cube $[0,1]^3$ ($n\in\{16,24,32\}$, Dirichlet ports at $x=0,1$, Neumann side walls on $y,z\in\{0,1\}$) with the spatially varying scalar mobility $\sigma(x,y,z) = 0.25(1+0.5\cos(\pi x)\cos(\pi y))$ and with the raw tangential swirl $\uvec_{\mathrm{eddy}}^{\mathrm{raw}} = (0,\pi\sin(\pi y)\cos(\pi z),-\pi\cos(\pi y)\sin(\pi z))$ projected onto $\mathcal{S}_0$ ($\uvec_{\mathrm{eddy}}^{\mathcal{S}_0}$), comparing the three bulk drives $\Evec = \sigma^{-1}\uvec_{\mathrm{eddy}}^{\mathcal{S}_0}$ (\texttt{pure\_solenoidal}), $\Evec = 10\evec_x + \sigma^{-1}\uvec_{\mathrm{eddy}}^{\mathcal{S}_0}$ (\texttt{mixed\_curl\_harm}), and $\Evec = \nabla\psi_1$ (\texttt{pure\_harmonic}, where $\psi_1$ is the unit $\sigma$-harmonic potential). Suite~4 solves $[0,1]^3$ ($n=32$) with Dirichlet ports at $x=0,1$, $\Dmat(\xvec) = \mathrm{diag}(m_D, \gamma_D m_D, m_D)$ and $\sigmat(\xvec) = \mathrm{diag}(m_\sigma, \gamma_\sigma m_\sigma, m_\sigma)$ with $m_D(\xvec) = 1 + 0.65\cos(2\pi y)\sin(\pi x)$ and $m_\sigma(\xvec) = 1 + 0.65\cos(2\pi y+\delta)\sin(\pi x)$ swept over $5$ pairs $(\gamma_D,\gamma_\sigma)$ and $6$ phase shifts $\delta\in[0,\pi]$.
+\end{itemize}
+
+
+\begin{thebibliography}{99}
+\small
+
+\bibitem{BodineauDerrida2004}
+T.~Bodineau and B.~Derrida.
+\newblock {Current Fluctuations in Nonequilibrium Diffusive Systems: An
+  Additivity Principle}.
+\newblock {\em Physical Review Letters}, 92:180601, 2004.
+\newblock \href{https://doi.org/10.1103/PhysRevLett.92.180601}{\nolinkurl{doi:10.1103/PhysRevLett.92.180601}}.
+
+\bibitem{Bertini2015}
+Lorenzo Bertini, Alberto De~Sole, Davide Gabrielli, Giovanni Jona-Lasinio, and
+  Claudio Landim.
+\newblock {Macroscopic fluctuation theory}.
+\newblock {\em Reviews of Modern Physics}, 87:593--636, 2015.
+\newblock \href{https://doi.org/10.1103/RevModPhys.87.593}{\nolinkurl{doi:10.1103/RevModPhys.87.593}}.
+
+\bibitem{TizonEscamilla2017}
+N.~Tiz{\'o}n-Escamilla, C.~P{\'e}rez-Espigares, P.~L. Garrido, and P.~I.
+  Hurtado.
+\newblock {Order and Symmetry Breaking in the Fluctuations of Driven Systems}.
+\newblock {\em Physical Review Letters}, 119:090602, 2017.
+\newblock \href{https://doi.org/10.1103/PhysRevLett.119.090602}{\nolinkurl{doi:10.1103/PhysRevLett.119.090602}}.
+
+\bibitem{Heydecker2026}
+Daniel Heydecker.
+\newblock {Pathological Large Deviations of the KMP Process in Dimension $d \ge
+  2$}.
+\newblock \href{https://arxiv.org/abs/2605.26652}{arXiv:2605.26652}, 2026.
+
+\bibitem{Akkermans2013}
+{\'E}ric Akkermans, Thierry Bodineau, Bernard Derrida, and Ohad Shpielberg.
+\newblock {Universal current fluctuations in the symmetric exclusion process
+  and other diffusive systems}.
+\newblock {\em Europhysics Letters}, 103:20001, 2013.
+\newblock \href{https://doi.org/10.1209/0295-5075/103/20001}{\nolinkurl{doi:10.1209/0295-5075/103/20001}}.
+
+\bibitem{AgranovMeerson2017}
+Tal Agranov and Baruch Meerson.
+\newblock {Fluctuations of absorption of interacting diffusing particles by
+  multiple absorbers}.
+\newblock {\em Physical Review E}, 95:062124, 2017.
+\newblock \href{https://doi.org/10.1103/PhysRevE.95.062124}{\nolinkurl{doi:10.1103/PhysRevE.95.062124}}.
+
+\bibitem{Vroylandt2019}
+Hadrien Vroylandt, David Lacoste, and Gatien Verley.
+\newblock {An ordered set of power-efficiency trade-offs}.
+\newblock {\em Journal of Statistical Mechanics: Theory and Experiment},
+  2019:054002, 2019.
+\newblock \href{https://doi.org/10.1088/1742-5468/ab14d7}{\nolinkurl{doi:10.1088/1742-5468/ab14d7}}.
+
+\bibitem{Gutierrez2021}
+Ricardo Gutiérrez and Carlos Pérez-Espigares.
+\newblock {Dynamical phase transition to localized states in the
+  two-dimensional random walk conditioned on partial currents}.
+\newblock {\em Physical Review E}, 104:044134, 2021.
+\newblock \href{https://doi.org/10.1103/PhysRevE.104.044134}{\nolinkurl{doi:10.1103/PhysRevE.104.044134}}.
+
+\bibitem{Szego1954}
+G.~Szeg{\H{o}}.
+\newblock {Inequalities for Certain Eigenvalues of a Membrane of Given Area}.
+\newblock {\em Indiana University Mathematics Journal}, 3:343--356, 1954.
+\newblock \href{https://doi.org/10.1512/iumj.1954.3.53017}{\nolinkurl{doi:10.1512/iumj.1954.3.53017}}.
+
+\bibitem{Weinberger1956}
+H.~Weinberger.
+\newblock {An Isoperimetric Inequality for the N-Dimensional Free Membrane
+  Problem}.
+\newblock {\em Indiana University Mathematics Journal}, 5:633--636, 1956.
+\newblock \href{https://doi.org/10.1512/iumj.1956.5.55021}{\nolinkurl{doi:10.1512/iumj.1956.5.55021}}.
+
+\bibitem{PolyaSzego1951}
+George P\'olya and G\'abor Szeg\H{o}.
+\newblock {\em {Isoperimetric Inequalities in Mathematical Physics}}, volume~27
+  of {\em Annals of Mathematics Studies}.
+\newblock Princeton University Press, Princeton, NJ, 1951.
+
+\bibitem{Bertini2005PRL}
+L.~Bertini, A.~De~Sole, D.~Gabrielli, G.~Jona-Lasinio, and C.~Landim.
+\newblock {Current Fluctuations in Stochastic Lattice Gases}.
+\newblock {\em Physical Review Letters}, 94:030601, 2005.
+\newblock \href{https://doi.org/10.1103/PhysRevLett.94.030601}{\nolinkurl{doi:10.1103/PhysRevLett.94.030601}}.
+
+\bibitem{Bertini2006JSP}
+L.~Bertini, A.~De~Sole, D.~Gabrielli, G.~Jona-Lasinio, and C.~Landim.
+\newblock {Non Equilibrium Current Fluctuations in Stochastic Lattice Gases}.
+\newblock {\em Journal of Statistical Physics}, 123:237--276, 2006.
+\newblock \href{https://doi.org/10.1007/s10955-006-9056-4}{\nolinkurl{doi:10.1007/s10955-006-9056-4}}.
+
+\bibitem{BodineauDerrida2005}
+T.~Bodineau and B.~Derrida.
+\newblock {Distribution of current in nonequilibrium diffusive systems and
+  phase transitions}.
+\newblock {\em Physical Review E}, 72:066110, 2005.
+\newblock \href{https://doi.org/10.1103/PhysRevE.72.066110}{\nolinkurl{doi:10.1103/PhysRevE.72.066110}}.
+
+\bibitem{DerridaDoucotRoche2004}
+B.~Derrida, B.~Douçot, and P.-E. Roche.
+\newblock {Current Fluctuations in the One-Dimensional Symmetric Exclusion
+  Process with Open Boundaries}.
+\newblock {\em Journal of Statistical Physics}, 115:717--748, 2004.
+\newblock \href{https://doi.org/10.1023/b:joss.0000022379.95508.b2}{\nolinkurl{doi:10.1023/b:joss.0000022379.95508.b2}}.
+
+\bibitem{DerridaGerschenfeld2009}
+Bernard Derrida and Antoine Gerschenfeld.
+\newblock {Current Fluctuations of the One Dimensional Symmetric Simple
+  Exclusion Process with Step Initial Condition}.
+\newblock {\em Journal of Statistical Physics}, 136:1--15, 2009.
+\newblock \href{https://doi.org/10.1007/s10955-009-9772-7}{\nolinkurl{doi:10.1007/s10955-009-9772-7}}.
+
+\bibitem{KMP1982}
+C.~Kipnis, C.~Marchioro, and E.~Presutti.
+\newblock {Heat flow in an exactly solvable model}.
+\newblock {\em Journal of Statistical Physics}, 27:65--74, 1982.
+\newblock \href{https://doi.org/10.1007/BF01011740}{\nolinkurl{doi:10.1007/BF01011740}}.
+
+\bibitem{ZarfatyMeerson2016}
+Lior Zarfaty and Baruch Meerson.
+\newblock {Statistics of large currents in the Kipnis--Marchioro--Presutti
+  model in a ring geometry}.
+\newblock {\em Journal of Statistical Mechanics: Theory and Experiment},
+  2016:033304, 2016.
+\newblock \href{https://doi.org/10.1088/1742-5468/2016/03/033304}{\nolinkurl{doi:10.1088/1742-5468/2016/03/033304}}.
+
+\bibitem{MeersonSasorov2013}
+Baruch Meerson and Pavel~V Sasorov.
+\newblock {Extreme current fluctuations in a nonstationary stochastic heat
+  flow}.
+\newblock {\em Journal of Statistical Mechanics: Theory and Experiment},
+  2013:P12011, 2013.
+\newblock \href{https://doi.org/10.1088/1742-5468/2013/12/P12011}{\nolinkurl{doi:10.1088/1742-5468/2013/12/P12011}}.
+
+\bibitem{BodineauDerrida2006JSP}
+T.~Bodineau and B.~Derrida.
+\newblock {Current Large Deviations for Asymmetric Exclusion Processes with
+  Open Boundaries}.
+\newblock {\em Journal of Statistical Physics}, 123:277--300, 2006.
+\newblock \href{https://doi.org/10.1007/s10955-006-9048-4}{\nolinkurl{doi:10.1007/s10955-006-9048-4}}.
+
+\bibitem{EspigaresGarridoHurtado2013}
+Carlos~P. Espigares, Pedro~L. Garrido, and Pablo~I. Hurtado.
+\newblock {Dynamical phase transition for current statistics in a simple driven
+  diffusive system}.
+\newblock {\em Physical Review E}, 87:032115, 2013.
+\newblock \href{https://doi.org/10.1103/PhysRevE.87.032115}{\nolinkurl{doi:10.1103/PhysRevE.87.032115}}.
+
+\bibitem{BaekKafriLecomte2017}
+Yongjoo Baek, Yariv Kafri, and Vivien Lecomte.
+\newblock {Dynamical Symmetry Breaking and Phase Transitions in Driven
+  Diffusive Systems}.
+\newblock {\em Physical Review Letters}, 118:030604, 2017.
+\newblock \href{https://doi.org/10.1103/PhysRevLett.118.030604}{\nolinkurl{doi:10.1103/PhysRevLett.118.030604}}.
+
+\bibitem{Moser1971}
+J.~Moser.
+\newblock {A Sharp Form of an Inequality by N. Trudinger}.
+\newblock {\em Indiana University Mathematics Journal}, 20:1077, 1971.
+\newblock \href{https://doi.org/10.1512/iumj.1971.20.20101}{\nolinkurl{doi:10.1512/iumj.1971.20.20101}}.
+
+\bibitem{Onofri1982}
+E.~Onofri.
+\newblock {On the positivity of the effective action in a theory of random
+  surfaces}.
+\newblock {\em Communications in Mathematical Physics}, 86:321--326, 1982.
+\newblock \href{https://doi.org/10.1007/BF01212171}{\nolinkurl{doi:10.1007/BF01212171}}.
+
+\bibitem{ChangYang1988}
+Sun-Yung~A. Chang and Paul~C. Yang.
+\newblock {Conformal deformation of metrics on $S^2$}.
+\newblock {\em Journal of Differential Geometry}, 27:259--296, 1988.
+\newblock \href{https://doi.org/10.4310/jdg/1214441783}{\nolinkurl{doi:10.4310/jdg/1214441783}}.
+
+\bibitem{Fontana1993}
+Luigi Fontana.
+\newblock {Sharp borderline Sobolev inequalities on compact Riemannian
+  manifolds}.
+\newblock {\em Commentarii Mathematici Helvetici}, 68:415--454, 1993.
+\newblock \href{https://doi.org/10.1007/bf02565828}{\nolinkurl{doi:10.1007/bf02565828}}.
+
+\bibitem{DingJostLiWang1999}
+Weiyue Ding, J{\"u}rgen Jost, Jiayu Li, and Guofang Wang.
+\newblock {Existence results for mean field equations}.
+\newblock {\em Annales de l'Institut Henri Poincar{\'e} C, Analyse non
+  lin{\'e}aire}, 16:653--666, 1999.
+\newblock \href{https://doi.org/10.1016/s0294-1449(99)80031-6}{\nolinkurl{doi:10.1016/s0294-1449(99)80031-6}}.
+
+\bibitem{Cianchi2005}
+Andrea Cianchi.
+\newblock {Moser-Trudinger inequalities without boundary conditions and
+  isoperimetric problems}.
+\newblock {\em Indiana University Mathematics Journal}, 54:669--706, 2005.
+\newblock \href{https://doi.org/10.1512/iumj.2005.54.2589}{\nolinkurl{doi:10.1512/iumj.2005.54.2589}}.
+
+\bibitem{GingrichHorowitz2016}
+Todd~R. Gingrich, Jordan~M. Horowitz, Nikolay Perunov, and Jeremy~L. England.
+\newblock {Dissipation Bounds All Steady-State Current Fluctuations}.
+\newblock {\em Physical Review Letters}, 116:120601, 2016.
+\newblock \href{https://doi.org/10.1103/PhysRevLett.116.120601}{\nolinkurl{doi:10.1103/PhysRevLett.116.120601}}.
+
+\bibitem{Dechant2019JPA}
+Andreas Dechant.
+\newblock {Multidimensional thermodynamic uncertainty relations}.
+\newblock {\em Journal of Physics A: Mathematical and Theoretical}, 52:035001,
+  2019.
+\newblock \href{https://doi.org/10.1088/1751-8121/aaf3ff}{\nolinkurl{doi:10.1088/1751-8121/aaf3ff}}.
+
+\bibitem{DechantSasa2021}
+Andreas Dechant and Shin-ichi Sasa.
+\newblock {Improving Thermodynamic Bounds Using Correlations}.
+\newblock {\em Physical Review X}, 11:041061, 2021.
+\newblock \href{https://doi.org/10.1103/PhysRevX.11.041061}{\nolinkurl{doi:10.1103/PhysRevX.11.041061}}.
+
+\bibitem{ShpielbergAkkermans2016}
+O.~Shpielberg and E.~Akkermans.
+\newblock {Le Chatelier Principle for Out-of-Equilibrium and Boundary-Driven
+  Systems: Application to Dynamical Phase Transitions}.
+\newblock {\em Physical Review Letters}, 116:240603, 2016.
+\newblock \href{https://doi.org/10.1103/PhysRevLett.116.240603}{\nolinkurl{doi:10.1103/PhysRevLett.116.240603}}.
+
+\bibitem{Becker2015}
+T~Becker, K~Nelissen, and B~Cleuren.
+\newblock {Current fluctuations in boundary driven diffusive systems in
+  different dimensions: a numerical study}.
+\newblock {\em New Journal of Physics}, 17:055023, 2015.
+\newblock \href{https://doi.org/10.1088/1367-2630/17/5/055023}{\nolinkurl{doi:10.1088/1367-2630/17/5/055023}}.
+
+\bibitem{BodineauDerrida2026}
+Thierry Bodineau and Bernard Derrida.
+\newblock {System driven out-of equilibrium by weak contacts with reservoirs}.
+\newblock \href{https://arxiv.org/abs/2605.01900}{arXiv:2605.01900}, 2026.
+
+\bibitem{PerezEspigares2016}
+C.~Pérez-Espigares, P.~L. Garrido, and P.~I. Hurtado.
+\newblock {Weak additivity principle for current statistics in $d$-dimensions}.
+\newblock {\em Physical Review E}, 93:040103, 2016.
+\newblock \href{https://doi.org/10.1103/PhysRevE.93.040103}{\nolinkurl{doi:10.1103/PhysRevE.93.040103}}.
+
+\bibitem{HurtadoGarrido2009}
+Pablo~I. Hurtado and Pedro~L. Garrido.
+\newblock {Current fluctuations and statistics during a large deviation event
+  in an exactly solvable transport model}.
+\newblock {\em Journal of Statistical Mechanics: Theory and Experiment},
+  2009:P02032, 2009.
+\newblock \href{https://doi.org/10.1088/1742-5468/2009/02/p02032}{\nolinkurl{doi:10.1088/1742-5468/2009/02/p02032}}.
+
+\bibitem{Hurtado2014Review}
+Pablo~I. Hurtado, Carlos~P. Espigares, Jesús~J. del Pozo, and Pedro~L.
+  Garrido.
+\newblock {Thermodynamics of Currents in Nonequilibrium Diffusive Systems:
+  Theory and Simulation}.
+\newblock {\em Journal of Statistical Physics}, 154:214--264, 2014.
+\newblock \href{https://doi.org/10.1007/s10955-013-0894-6}{\nolinkurl{doi:10.1007/s10955-013-0894-6}}.
+
+\bibitem{Hurtado2026SciPost}
+Pablo Hurtado.
+\newblock {Optimal paths and dynamical symmetry breaking in the current
+  fluctuations of driven diffusive media}.
+\newblock {\em SciPost Physics Lecture Notes}, page 121, 2026.
+\newblock \href{https://doi.org/10.21468/scipostphyslectnotes.121}{\nolinkurl{doi:10.21468/scipostphyslectnotes.121}}.
+
+\bibitem{Evans2010}
+Lawrence~C. Evans.
+\newblock {\em {Partial Differential Equations}}, volume~19 of {\em Graduate
+  Studies in Mathematics}.
+\newblock American Mathematical Society, Providence, RI, 2nd edition, 2010.
+
+\bibitem{GiraultRaviart1986}
+Vivette Girault and Pierre-Arnaud Raviart.
+\newblock {\em {Finite Element Methods for Navier-Stokes Equations}}.
+\newblock Springer Berlin Heidelberg, 1986.
+\newblock \href{https://doi.org/10.1007/978-3-642-61623-5}{\nolinkurl{doi:10.1007/978-3-642-61623-5}}.
+
+\bibitem{Temam2001}
+Roger Temam.
+\newblock {\em {Navier--Stokes Equations: Theory and Numerical Analysis}}.
+\newblock AMS Chelsea Publishing, Providence, RI, 3rd edition, 2001.
+
+\bibitem{Rockafellar1970}
+R.~Tyrrell Rockafellar.
+\newblock {\em {Convex Analysis}}.
+\newblock Princeton University Press, Princeton, NJ, 1970.
+
+\bibitem{BrothersZiemer1988}
+John~E. Brothers and William~P. Ziemer.
+\newblock {Minimal rearrangements of Sobolev functions}.
+\newblock {\em Journal f{\"u}r die reine und angewandte Mathematik},
+  384:153--179, 1988.
+\newblock \href{https://doi.org/10.1515/crll.1988.384.153}{\nolinkurl{doi:10.1515/crll.1988.384.153}}.
+
+\bibitem{GilbargTrudinger2001}
+David Gilbarg and Neil~S. Trudinger.
+\newblock {\em {Elliptic Partial Differential Equations of Second Order}}.
+\newblock Springer, Berlin, 2nd edition, 2001.
+
+\bibitem{EvansGariepy2015}
+Lawrence~C. Evans and Ronald~F. Gariepy.
+\newblock {\em {Measure Theory and Fine Properties of Functions}}.
+\newblock CRC Press, Boca Raton, FL, revised edition, 2015.
+
+\bibitem{LiebLoss2001}
+Elliott~H. Lieb and Michael Loss.
+\newblock {\em {Analysis}}, volume~14 of {\em Graduate Studies in Mathematics}.
+\newblock American Mathematical Society, Providence, RI, 2nd edition, 2001.
+
+\end{thebibliography}
+
+\end{document}
