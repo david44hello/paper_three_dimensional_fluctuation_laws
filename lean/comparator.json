@@ -1,0 +1,30 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "theorem_names": [
+    "MFT3DLaws.s107_thm1_part1_conservation_and_stationary",
+    "MFT3DLaws.s107_thm1_part2_maxwell_lower_bound",
+    "MFT3DLaws.s107_thm1_part3_upper_and_cov_floor",
+    "MFT3DLaws.s107_thm1_part4_foliation_breakdown",
+    "MFT3DLaws.s107_thm2_part1_filamentation_dichotomy",
+    "MFT3DLaws.s107_thm2_part2_onofri_log_law",
+    "MFT3DLaws.s107_thm2_part3_uv_droplet_collapse",
+    "MFT3DLaws.s107_thm2_part3_bounded_mobility_floor",
+    "MFT3DLaws.s107_thm2_part4_open_reservoir_restoration",
+    "MFT3DLaws.s107_thm2_part4c_free_endpoint_collapse",
+    "MFT3DLaws.s107_thm3_part1_hodge_splitting",
+    "MFT3DLaws.s107_thm3_part2_dipole_law",
+    "MFT3DLaws.s107_thm3_part3_closed_box_and_sphere_pinch",
+    "MFT3DLaws.s107_thm4_part1_enclosures_and_coarea",
+    "MFT3DLaws.s107_thm4_part2_thomson_and_slab",
+    "MFT3DLaws.s107_thm5_part1_and_part2_isoperimetric",
+    "MFT3DLaws.s107_thm5_part3_nested_shell_minimality"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

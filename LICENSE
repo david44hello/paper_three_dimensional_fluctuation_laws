@@ -1,0 +1,8 @@
+Copyright (C) Dave Goel 2026--now. All rights reserved.
+
+No part of the Lean 4 source files, comparator configuration, or documentation
+in this folder may be reproduced, distributed, modified, or used to create
+derivative works without the prior written permission of the copyright holder,
+except that anyone may clone, build, and run Lean 4 and proof-verification
+tools on these files to independently verify the mathematical claims of the
+associated paper.
