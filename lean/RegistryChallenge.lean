@@ -346,6 +346,141 @@ def dipoleSusceptibilityMatrix (Ω : Set E3) (B : E3 → Matrix (Fin 3) (Fin 3) 
 /-- `3 × 3` unweighted Leray-projected Gram matrix `(G_v)_{kl} = ∫_Ω v_k · v_l d³x` (Theorem 3). -/
 def dipoleGramMatrix (Ω : Set E3) (v : Fin 3 → E3 → Fin 3 → ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=
   Matrix.of fun k l => ∫ x in Ω, vecDot (v k x) (v l x)
+/-- One-dimensional Sobolev space `H¹(0, L_x)` via the absolutely continuous representative `r(x) = ρ_a + ∫_0^x r'(s) ds` with weak derivative `r' ∈ L²(0, L_x)` and Dirichlet endpoints `r(0) = ρ_a`, `r(L_x) = ρ_b`. -/
+def IsH1_1D (Lx ρa ρb : ℝ) (r r' : ℝ → ℝ) : Prop :=
+  MemLp r' 2 (volume.restrict (Set.Ioc 0 Lx)) ∧
+  (∀ x ∈ Set.Icc 0 Lx, r x = ρa + ∫ s in (0 : ℝ)..x, r' s) ∧
+  r Lx = ρb
+/-- 1D open-reservoir KMP action per unit cross-sectional area: `F_{1D}[r] = (1 / (4 c_σ)) ∫_0^{L_x} (j_* + D_0 r'(x))² / r(x)² dx`. -/
+def open1DAction (Lx D0 cσ jstar : ℝ) (r r' : ℝ → ℝ) : ℝ :=
+  (1 / (4 * cσ)) * ∫ x in Set.Ioc 0 Lx, (jstar + D0 * r' x) ^ 2 / r x ^ 2
+/-- 1D admissible profile `r ∈ H¹(0, L_x)` with `r > 0` a.e. (no `essinf r > 0` assumption), Dirichlet endpoints `r(0) = ρ_a`, `r(L_x) = ρ_b`, and finite 1D KMP action. -/
+def IsOpen1DAdmissible (Lx D0 ρa ρb jstar : ℝ) (r r' : ℝ → ℝ) : Prop :=
+  IsH1_1D Lx ρa ρb r r' ∧
+  (∀ᵐ x ∂volume.restrict (Set.Ioc 0 Lx), 0 < r x) ∧
+  Integrable (fun x : ℝ => (jstar + D0 * r' x) ^ 2 / r x ^ 2)
+    (volume.restrict (Set.Ioc 0 Lx))
+/-- Concrete 1D KMP static cost set (per unit cross-sectional area) for Theorem 2(4). -/
+def open1DCostSet (Lx D0 cσ ρa ρb jstar : ℝ) : Set ℝ :=
+  {a : ℝ | ∃ r r' : ℝ → ℝ,
+    IsOpen1DAdmissible Lx D0 ρa ρb jstar r r' ∧
+    a = open1DAction Lx D0 cσ jstar r r'}
+/-- Exact 1D open-reservoir KMP rate function `Φ_{1D}^{open,KMP}(j_*)`. -/
+def open1DRate (Lx D0 cσ ρa ρb jstar : ℝ) : ℝ :=
+  sInf (open1DCostSet Lx D0 cσ ρa ρb jstar)
+/-- Spatial product measure on the open 3D tube `(0, L_x] × Ω_⊥`. -/
+def openSpaceMeasure (Lx : ℝ) (Ωp : Set E2) : Measure (ℝ × E2) :=
+  (volume.restrict (Set.Ioc 0 Lx)).prod (volume.restrict Ωp)
+/-- Space-time product measure on `(0, L_x] × ((0, T] × Ω_⊥)`. -/
+def openSpaceTimeMeasure (Lx T : ℝ) (Ωp : Set E2) : Measure (ℝ × ℝ × E2) :=
+  (volume.restrict (Set.Ioc 0 Lx)).prod
+    ((volume.restrict (Set.Ioc 0 T)).prod (volume.restrict Ωp))
+/-- Static 3D open-reservoir KMP action `(1 / (4 c_σ)) ∫_{(0, L_x] × Ω_⊥} |j + D_0 ∇ρ|² / ρ²`. -/
+def openStaticAction (Ωp : Set E2) (Lx D0 cσ : ℝ)
+    (ρ : ℝ × E2 → ℝ) (gradρ j : ℝ × E2 → Fin 3 → ℝ) : ℝ :=
+  (1 / (4 * cσ)) * ∫ p,
+    vecNormSq (fun i => j p i + D0 * gradρ p i) / (ρ p) ^ 2 ∂openSpaceMeasure Lx Ωp
+/-- Time-periodic 3D open-reservoir KMP action rate `(1 / (4 c_σ T)) ∫_{(0, L_x] × (0, T] × Ω_⊥} |j + D_0 ∇ρ|² / ρ²`. -/
+def openPeriodicAction (Ωp : Set E2) (Lx T D0 cσ : ℝ)
+    (ρ : ℝ × ℝ × E2 → ℝ) (gradρ j : ℝ × ℝ × E2 → Fin 3 → ℝ) : ℝ :=
+  (1 / (4 * cσ * T)) * ∫ p,
+    vecNormSq (fun i => j p i + D0 * gradρ p i) / (ρ p) ^ 2 ∂openSpaceTimeMeasure Lx T Ωp
+/-- Genuine distributional 3D weak gradient `∇u = g` on the open tube `(0, L_x) × Ω_⊥` against `C_c^∞((0, L_x) × Ω_⊥)` test functions (binding all three components `∂_x, ∂_{y₁}, ∂_{y₂}`). -/
+def HasOpenWeakGrad3D (Ωp : Set E2) (Lx : ℝ)
+    (u : ℝ × E2 → ℝ) (g : ℝ × E2 → Fin 3 → ℝ) : Prop :=
+  ∀ (φ : ℝ × E2 → ℝ),
+    ContDiff ℝ ∞ φ → HasCompactSupport φ → tsupport φ ⊆ Set.Ioo 0 Lx ×ˢ Ωp →
+    ((∫ p, u p * fderiv ℝ φ p (1, 0) ∂openSpaceMeasure Lx Ωp) =
+      -(∫ p, g p 0 * φ p ∂openSpaceMeasure Lx Ωp)) ∧
+    (∀ k : Fin 2,
+      (∫ p, u p * fderiv ℝ φ p (0, EuclideanSpace.single k 1) ∂openSpaceMeasure Lx Ωp) =
+        -(∫ p, g p k.succ * φ p ∂openSpaceMeasure Lx Ωp))
+/-- Spatial test function vanishing on the Dirichlet end-caps `x = 0` and `x = L_x`, with all three gradient components bound by genuine directional derivatives `(∂_x φ, ∂_{y₁} φ, ∂_{y₂} φ)`. -/
+def IsOpenSpatialTest (Ωp : Set E2) (Lx : ℝ)
+    (φ : ℝ × E2 → ℝ) (gradφ : ℝ × E2 → Fin 3 → ℝ) : Prop :=
+  (∀ y ∈ Ωp, φ (0, y) = 0 ∧ φ (Lx, y) = 0) ∧
+  (∀ x ∈ Set.Icc 0 Lx, ∀ y ∈ Ωp,
+    HasDerivAt (fun ξ => φ (ξ, y)) (gradφ (x, y) 0) x ∧
+    ∀ k : Fin 2,
+      HasDerivAt (fun s : ℝ => φ (x, y + s • EuclideanSpace.single k 1))
+        (gradφ (x, y) k.succ) 0) ∧
+  (∀ y ∈ Ωp, ContinuousOn (fun ξ => gradφ (ξ, y) 0) (Set.Icc 0 Lx)) ∧
+  (∀ i : Fin 3, MemLp (fun p => gradφ p i) 2 (openSpaceMeasure Lx Ωp))
+/-- Space-time `T`-periodic test function vanishing on the Dirichlet end-caps `x = 0, L_x`. -/
+def IsOpenPeriodicTest (Ωp : Set E2) (Lx T : ℝ)
+    (φ φt : ℝ × ℝ × E2 → ℝ) (gradφ : ℝ × ℝ × E2 → Fin 3 → ℝ) : Prop :=
+  (∀ x ∈ Set.Icc 0 Lx, ∀ y ∈ Ωp, φ (x, T, y) = φ (x, 0, y)) ∧
+  (∀ x ∈ Set.Icc 0 Lx, ∀ t ∈ Set.Icc 0 T, ∀ y ∈ Ωp,
+    HasDerivAt (fun τ => φ (x, τ, y)) (φt (x, t, y)) t) ∧
+  (∀ x ∈ Set.Icc 0 Lx, ∀ y ∈ Ωp, ContinuousOn (fun τ => φt (x, τ, y)) (Set.Icc 0 T)) ∧
+  MemLp φt 2 (openSpaceTimeMeasure Lx T Ωp) ∧
+  (∀ t ∈ Set.Ioc 0 T,
+    IsOpenSpatialTest Ωp Lx (fun xy => φ (xy.1, t, xy.2)) (fun xy => gradφ (xy.1, t, xy.2))) ∧
+  (∀ i : Fin 3, MemLp (fun p => gradφ p i) 2 (openSpaceTimeMeasure Lx T Ωp))
+/-- Static 3D admissible pair `(ρ, ∇ρ, j)` on the open tube `(0, L_x] × Ω_⊥` (insulating walls). -/
+def IsOpenStaticAdmissible (Ωp : Set E2) (Lx D0 ρa ρb jstar : ℝ)
+    (ρ : ℝ × E2 → ℝ) (gradρ j : ℝ × E2 → Fin 3 → ℝ) : Prop :=
+  (∀ᵐ p ∂openSpaceMeasure Lx Ωp, 0 < ρ p) ∧
+  MemLp ρ 2 (openSpaceMeasure Lx Ωp) ∧
+  (∀ i : Fin 3, MemLp (fun p => gradρ p i) 2 (openSpaceMeasure Lx Ωp)) ∧
+  HasOpenWeakGrad3D Ωp Lx ρ gradρ ∧
+  (∀ i : Fin 3, MemLp (fun p => j p i) 2 (openSpaceMeasure Lx Ωp)) ∧
+  Integrable (fun p => vecNormSq (fun i => j p i + D0 * gradρ p i) / (ρ p) ^ 2)
+    (openSpaceMeasure Lx Ωp) ∧
+  (∀ᵐ y ∂volume.restrict Ωp,
+    IsH1_1D Lx ρa ρb (fun x => ρ (x, y)) (fun x => gradρ (x, y) 0)) ∧
+  (∫ p, j p 0 ∂openSpaceMeasure Lx Ωp) = Lx * volume.real Ωp * jstar ∧
+  (∀ φ gradφ, IsOpenSpatialTest Ωp Lx φ gradφ →
+    (∫ p, vecDot (j p) (gradφ p) ∂openSpaceMeasure Lx Ωp) = 0)
+/-- Core regularity, positivity, interior 3D weak gradient, axial `H¹(0, L_x)` Dirichlet traces, finite KMP action, and space-time mean axial current shared by BOTH insulating-wall open tubes and flat-torus `𝕋²` cross-sections. -/
+def IsOpenPeriodicBase (Ωp : Set E2) (Lx T D0 ρa ρb jstar : ℝ)
+    (ρ : ℝ × ℝ × E2 → ℝ) (gradρ j : ℝ × ℝ × E2 → Fin 3 → ℝ) : Prop :=
+  (∀ᵐ p ∂openSpaceTimeMeasure Lx T Ωp, 0 < ρ p) ∧
+  MemLp ρ 2 (openSpaceTimeMeasure Lx T Ωp) ∧
+  (∀ i : Fin 3, MemLp (fun p => gradρ p i) 2 (openSpaceTimeMeasure Lx T Ωp)) ∧
+  (∀ᵐ t ∂volume.restrict (Set.Ioc 0 T),
+    HasOpenWeakGrad3D Ωp Lx (fun xy => ρ (xy.1, t, xy.2)) (fun xy => gradρ (xy.1, t, xy.2))) ∧
+  (∀ i : Fin 3, MemLp (fun p => j p i) 2 (openSpaceTimeMeasure Lx T Ωp)) ∧
+  Integrable (fun p => vecNormSq (fun i => j p i + D0 * gradρ p i) / (ρ p) ^ 2)
+    (openSpaceTimeMeasure Lx T Ωp) ∧
+  (∀ᵐ ty ∂((volume.restrict (Set.Ioc 0 T)).prod (volume.restrict Ωp)),
+    IsH1_1D Lx ρa ρb (fun x => ρ (x, ty)) (fun x => gradρ (x, ty) 0)) ∧
+  (1 / T) * (∫ p, j p 0 ∂openSpaceTimeMeasure Lx T Ωp) = Lx * volume.real Ωp * jstar
+/-- Time-periodic 3D admissible trajectory `(ρ, ∇ρ, j)` on an insulating-wall open tube `(0, L_x] × (0, T] × Ω_⊥`. -/
+def IsOpenPeriodicAdmissible (Ωp : Set E2) (Lx T D0 ρa ρb jstar : ℝ)
+    (ρ : ℝ × ℝ × E2 → ℝ) (gradρ j : ℝ × ℝ × E2 → Fin 3 → ℝ) : Prop :=
+  IsOpenPeriodicBase Ωp Lx T D0 ρa ρb jstar ρ gradρ j ∧
+  (∀ φ φt gradφ, IsOpenPeriodicTest Ωp Lx T φ φt gradφ →
+    (∫ p, (ρ p * φt p + vecDot (j p) (gradφ p)) ∂openSpaceTimeMeasure Lx T Ωp) = 0)
+/-- Concrete static 3D open-reservoir KMP cost set `S_{AP}(j_*)` (insulating walls). -/
+def openStaticCostSet (Ωp : Set E2) (Lx D0 cσ ρa ρb jstar : ℝ) : Set ℝ :=
+  {a : ℝ | ∃ (ρ : ℝ × E2 → ℝ) (gradρ j : ℝ × E2 → Fin 3 → ℝ),
+    IsOpenStaticAdmissible Ωp Lx D0 ρa ρb jstar ρ gradρ j ∧
+    a = openStaticAction Ωp Lx D0 cσ ρ gradρ j}
+/-- Exact static 3D Additivity Principle rate function `Φ_{AP}^{open,3D,KMP}(j_*)` (insulating walls). -/
+def openStaticRate (Ωp : Set E2) (Lx D0 cσ ρa ρb jstar : ℝ) : ℝ :=
+  sInf (openStaticCostSet Ωp Lx D0 cσ ρa ρb jstar)
+/-- Concrete `T`-periodic 3D open-reservoir KMP cost set `S_T(j_*)` (insulating walls). -/
+def openPeriodicCostSet (Ωp : Set E2) (Lx T D0 cσ ρa ρb jstar : ℝ) : Set ℝ :=
+  {a : ℝ | ∃ (ρ : ℝ × ℝ × E2 → ℝ) (gradρ j : ℝ × ℝ × E2 → Fin 3 → ℝ),
+    IsOpenPeriodicAdmissible Ωp Lx T D0 ρa ρb jstar ρ gradρ j ∧
+    a = openPeriodicAction Ωp Lx T D0 cσ ρ gradρ j}
+/-- Exact finite-period 3D open-reservoir KMP rate function `(1/T) inf_{T-per.} I_{[0,T]}` (insulating walls). -/
+def openPeriodicRate (Ωp : Set E2) (Lx T D0 cσ ρa ρb jstar : ℝ) : ℝ :=
+  sInf (openPeriodicCostSet Ωp Lx T D0 cσ ρa ρb jstar)
+/-- **OT-6 (Nonlinear `T`-periodic parabolic chain rule for mixed-boundary open tubes; Brézis 1973 Lemma 3.3 / Lions–Magenes framework, Evans 2010 §5.9.2 Thm 3).** -/
+def LionsMagenesChainRuleOT6 (Ωp : Set E2) (Lx T ρa ρb : ℝ)
+    (ρ : ℝ × ℝ × E2 → ℝ) (gradρ j : ℝ × ℝ × E2 → Fin 3 → ℝ) : Prop :=
+  ∀ (Hr Hxr Hrr : ℝ → ℝ → ℝ),
+    Hr 0 ρa = 0 → Hr Lx ρb = 0 →
+    (∀ x ∈ Set.Icc 0 Lx, ∀ r ≥ 0, HasDerivAt (fun ξ => Hr ξ r) (Hxr x r) x) →
+    (∀ x ∈ Set.Icc 0 Lx, ∀ r ≥ 0, HasDerivAt (fun s => Hr x s) (Hrr x r) r) →
+    ContinuousOn (fun q : ℝ × ℝ => Hxr q.1 q.2) (Set.Icc 0 Lx ×ˢ Set.Ici 0) →
+    ContinuousOn (fun q : ℝ × ℝ => Hrr q.1 q.2) (Set.Icc 0 Lx ×ˢ Set.Ici 0) →
+    (∃ M : ℝ, ∀ x ∈ Set.Icc 0 Lx, ∀ r ≥ 0, |Hxr x r| ≤ M ∧ |Hrr x r| ≤ M) →
+    (∫ p,
+      (j p 0 * Hxr p.1 (ρ p) + Hrr p.1 (ρ p) * vecDot (j p) (gradρ p))
+      ∂openSpaceTimeMeasure Lx T Ωp) = 0
 
 /-- **Theorem 1(1).** Zero-sum conservation of `qBulkTraj` (`T > 0`), conductance symmetry/PSD/kernel/range, and stationary Kirchhoff-field bounds (given ordered `kBar` bounds) and flux `Qbar = -C_A kBar` (does not prove stationary-density uniqueness or weak-flux agreement). Inputs include OT-1 (`MultiTerminalEllipticOT1` on measurable positive finite-volume `Ω` with uniformly elliptic measurable `A`, including basis partition, gradient-sum, and representation identities), spatial `L²` current at every real time, time-integrable harmonic projections, ordered `kBar` bounds. -/
 theorem s107_thm1_part1_conservation_and_stationary {M : ℕ} {Ω : Set E3}
@@ -595,79 +730,68 @@ theorem s107_thm2_part3_bounded_mobility_floor
       (1 / (4 * T)) * ∫ t in Set.Ioc 0 T,
         ∫ x in Ω, (σ (ρ t x))⁻¹ * vecNormSq (fun i => j t x i + (Kρ t).grad x i) := by
   sorry
-/-- **Theorem 2(4a–4b).** Conditional non-asymptotic `-O(1)` floor (eq. (4.7), p. 10), all-`j_*` 3D ≥ 1D lower bound across all four regimes, abstract infimum equality `sInf ST = sInf SAP = A_⊥ sInf S1D` (for nonempty, bounded-below `S1D`), asymptotic slopes, and uniqueness among positive `C¹([0, L_x])` 1D minimizers (attainment and physical-set realization are absent). Inputs include measurable `Ωp` of positive finite area, positive slicewise density, integrable unshifted action in space and time, `hSlice` (OT-6a `LionsMagenesSliceOT6` plus endpoint logarithmic integral identity and slice integrability), assumed 1D lifting, static-to-periodic inclusion (`SAP ⊆ ST`), and 3D domination for abstract sets `S1D, SAP, ST`, and assumed two-sided large-current bounds on `Φ`. -/
+/-- **Theorem 2(4a–4b).** Open-reservoir 3D KMP restoration of the Bodineau–Derrida Additivity Principle (`L_x, D_0, c_σ, ρ_a, ρ_b > 0`, measurable finite positive-area `Ωp`), taking the explicit wall nonlinear `T`-periodic chain-rule hypothesis `hOT6_wall` (`LionsMagenesChainRuleOT6`, mixed-boundary application motivated by Brézis 1973 Lemma 3.3 and Evans 2010 §5.9.2 Thm 3; zero assumed own-paper steps). Proves Part 4(a) `-O(1)` floor for `IsOpenPeriodicBase + LionsMagenesChainRuleOT6`, Part 4(b) exact equality `openPeriodicRate T = openStaticRate = A_⊥ * open1DRate` on concrete insulating-wall classes, `T → ∞` limit, existence of a strictly positive `C¹([0, L_x])` minimizer attaining `open1DRate` (four explicit regime formulas constructed in the proof), full `H¹(0, L_x)` uniqueness, conditional rate equality for any `(AdmS, AdmP)` satisfying the 1D-lift, static-embedding, and `IsOpenPeriodicBase + LionsMagenesChainRuleOT6` hypotheses (no separate flat-torus `𝕋²` predicate is defined in Lean), two-sided super-threshold bounds, and exact asymptotic slopes for `openStaticRate`. -/
 theorem s107_thm2_part4_open_reservoir_restoration
-    {Ωp : Set E2} {Lx T D0 cσ ρa ρb jstar : ℝ}
-    (hLx : 0 < Lx) (hT : 0 < T) (hD0 : 0 < D0) (hcσ : 0 < cσ) (hρa : 0 < ρa) (hρb : 0 < ρb)
+    {Ωp : Set E2} {Lx D0 cσ ρa ρb : ℝ}
+    (hLx : 0 < Lx) (hD0 : 0 < D0) (hcσ : 0 < cσ) (hρa : 0 < ρa) (hρb : 0 < ρb)
     (hΩp_meas : MeasurableSet Ωp) (hΩp_pos : 0 < volume.real Ωp) (hΩp_fin : volume Ωp ≠ ⊤)
-    (ρ : ℝ → ℝ → E2 → ℝ) (gradρ j : ℝ → ℝ → E2 → Fin 3 → ℝ)
-    (hρ_pos : ∀ x ∈ Set.Ioc 0 Lx, ∀ t ∈ Set.Ioc 0 T, ∀ᵐ y ∂volume.restrict Ωp, 0 < ρ t x y)
-    (hInt_act_y : ∀ x ∈ Set.Ioc 0 Lx, ∀ t ∈ Set.Ioc 0 T,
-      Integrable (fun y => vecNormSq (fun i => j t x y i + D0 * gradρ t x y i) / (ρ t x y) ^ 2)
-        (volume.restrict Ωp))
-    (hInt_act_t : ∀ x ∈ Set.Ioc 0 Lx,
-      Integrable (fun t => ∫ y in Ωp, vecNormSq (fun i => j t x y i + D0 * gradρ t x y i) / (ρ t x y) ^ 2)
-        (volume.restrict (Set.Ioc 0 T)))
-    (hInt_act_x : Integrable (fun x =>
-      ∫ t in Set.Ioc 0 T, ∫ y in Ωp,
-        vecNormSq (fun i => j t x y i + D0 * gradρ t x y i) / (ρ t x y) ^ 2)
-      (volume.restrict (Set.Ioc 0 Lx)))
-    (hSlice : ∀ δ : ℝ, 0 < δ →
-      let Ap : ℝ := volume.real Ωp
-      let fδ : ℝ → ℝ := fun x => (1 / (Ap * T)) * ∫ t in Set.Ioc 0 T, ∫ y in Ωp, j t x y 0 / (ρ t x y + δ)
-      let dfδ : ℝ → ℝ := fun x => (1 / (Ap * T)) * ∫ t in Set.Ioc 0 T, ∫ y in Ωp,
-        -(vecDot (j t x y) (gradρ t x y) / (ρ t x y + δ) ^ 2)
-      let gδ : ℝ → ℝ := fun x => (1 / (Ap * T)) * ∫ t in Set.Ioc 0 T, ∫ y in Ωp, D0 * gradρ t x y 0 / (ρ t x y + δ)
-      LionsMagenesSliceOT6 Lx Ap T ρa ρb jstar δ fδ dfδ ∧
-      (∫ x in Set.Ioc 0 Lx, gδ x) = D0 * Real.log ((ρb + δ) / (ρa + δ)) ∧
-      (∀ x ∈ Set.Ioc 0 Lx, ∀ t ∈ Set.Ioc 0 T,
-        Integrable (fun y => j t x y 0 / (ρ t x y + δ)) (volume.restrict Ωp) ∧
-        Integrable (fun y => (j t x y 0 / (ρ t x y + δ)) ^ 2) (volume.restrict Ωp) ∧
-        Integrable (fun y => D0 * gradρ t x y 0 / (ρ t x y + δ)) (volume.restrict Ωp) ∧
-        Integrable (fun y => (D0 * gradρ t x y 0 / (ρ t x y + δ)) ^ 2) (volume.restrict Ωp) ∧
-        Integrable (fun y => -(vecDot (j t x y) (gradρ t x y) / (ρ t x y + δ) ^ 2)) (volume.restrict Ωp)) ∧
-      (∀ x ∈ Set.Ioc 0 Lx,
-        Integrable (fun t => ∫ y in Ωp, j t x y 0 / (ρ t x y + δ)) (volume.restrict (Set.Ioc 0 T)) ∧
-        Integrable (fun t => ∫ y in Ωp, (j t x y 0 / (ρ t x y + δ)) ^ 2) (volume.restrict (Set.Ioc 0 T)) ∧
-        Integrable (fun t => ∫ y in Ωp, D0 * gradρ t x y 0 / (ρ t x y + δ)) (volume.restrict (Set.Ioc 0 T)) ∧
-        Integrable (fun t => ∫ y in Ωp, (D0 * gradρ t x y 0 / (ρ t x y + δ)) ^ 2) (volume.restrict (Set.Ioc 0 T)) ∧
-        Integrable (fun t => ∫ y in Ωp, -(vecDot (j t x y) (gradρ t x y) / (ρ t x y + δ) ^ 2))
-          (volume.restrict (Set.Ioc 0 T))) ∧
-      Integrable (fun x => fδ x ^ 2) (volume.restrict (Set.Ioc 0 Lx)) ∧
-      Integrable fδ (volume.restrict (Set.Ioc 0 Lx)) ∧
-      Integrable gδ (volume.restrict (Set.Ioc 0 Lx)) ∧
-      Integrable (fun x => gδ x ^ 2) (volume.restrict (Set.Ioc 0 Lx)) ∧
-      Integrable dfδ (volume.restrict (Set.Ioc 0 Lx))) :
+    (hOT6_wall : ∀ T > 0, ∀ jstar : ℝ, ∀ ρ gradρ j,
+      IsOpenPeriodicAdmissible Ωp Lx T D0 ρa ρb jstar ρ gradρ j →
+      LionsMagenesChainRuleOT6 Ωp Lx T ρa ρb ρ gradρ j) :
     let Ap : ℝ := volume.real Ωp
-    let ρin : ℝ := if 0 ≤ jstar then ρa else ρb
-    let Irate : ℝ := (1 / (4 * cσ * T)) *
-      ∫ x in Set.Ioc 0 Lx, ∫ t in Set.Ioc 0 T, ∫ y in Ωp,
-        vecNormSq (fun i => j t x y i + D0 * gradρ t x y i) / (ρ t x y) ^ 2
-    (D0 * Ap * |jstar| / (cσ * ρin) - Ap * D0 ^ 2 * Real.pi ^ 2 / (4 * cσ * Lx) ≤ Irate) ∧
-    (∃ (r r' : ℝ → ℝ), r 0 = ρa ∧ r Lx = ρb ∧ (∀ x ∈ Set.Icc 0 Lx, 0 < r x) ∧
-      (∀ x ∈ Set.Icc 0 Lx, HasDerivAt r (r' x) x) ∧ ContinuousOn r' (Set.Icc 0 Lx) ∧
-      Ap * ((1 / (4 * cσ)) * ∫ x in Set.Ioc 0 Lx, (jstar + D0 * r' x) ^ 2 / r x ^ 2) ≤ Irate) ∧
-    (∀ (S1D SAP ST : Set ℝ), S1D.Nonempty → BddBelow S1D →
-      (∀ b ∈ S1D, Ap * b ∈ SAP) → SAP ⊆ ST → (∀ a ∈ ST, ∃ b ∈ S1D, Ap * b ≤ a) →
-      sInf ST = Ap * sInf S1D ∧ sInf SAP = Ap * sInf S1D ∧ sInf ST = sInf SAP) ∧
-    (∀ Φ : ℝ → ℝ, (∀ j' : ℝ, D0 * |ρa - ρb| / Lx < |j'| →
-        let ρin' : ℝ := if 0 ≤ j' then ρa else ρb
-        D0 * Ap * |j'| / (cσ * ρin') - Ap * D0 ^ 2 * Real.pi ^ 2 / (4 * cσ * Lx) ≤ Φ j' ∧
-        Φ j' ≤ D0 * Ap * |j'| / (cσ * ρin')) →
-      Tendsto (fun j' : ℝ => Φ j' / j') atTop (𝓝 (D0 * Ap / (cσ * ρa))) ∧
-      Tendsto (fun j' : ℝ => Φ j' / |j'|) atBot (𝓝 (D0 * Ap / (cσ * ρb)))) ∧
-    (∀ (r1 r1' r2 r2' : ℝ → ℝ),
-      r1 0 = ρa → r1 Lx = ρb → r2 0 = ρa → r2 Lx = ρb →
-      (∀ x ∈ Set.Icc 0 Lx, 0 < r1 x) → (∀ x ∈ Set.Icc 0 Lx, 0 < r2 x) →
-      (∀ x ∈ Set.Icc 0 Lx, HasDerivAt r1 (r1' x) x) → (∀ x ∈ Set.Icc 0 Lx, HasDerivAt r2 (r2' x) x) →
-      ContinuousOn r1' (Set.Icc 0 Lx) → ContinuousOn r2' (Set.Icc 0 Lx) →
-      (∀ (r r' : ℝ → ℝ), r 0 = ρa → r Lx = ρb → (∀ x ∈ Set.Icc 0 Lx, 0 < r x) →
-        (∀ x ∈ Set.Icc 0 Lx, HasDerivAt r (r' x) x) → ContinuousOn r' (Set.Icc 0 Lx) →
-        (1 / (4 * cσ)) * (∫ x in Set.Ioc 0 Lx, (jstar + D0 * r1' x) ^ 2 / r1 x ^ 2) ≤
-          (1 / (4 * cσ)) * (∫ x in Set.Ioc 0 Lx, (jstar + D0 * r' x) ^ 2 / r x ^ 2)) →
-      (1 / (4 * cσ)) * (∫ x in Set.Ioc 0 Lx, (jstar + D0 * r2' x) ^ 2 / r2 x ^ 2) =
-        (1 / (4 * cσ)) * (∫ x in Set.Ioc 0 Lx, (jstar + D0 * r1' x) ^ 2 / r1 x ^ 2) →
-      ∀ x ∈ Set.Icc 0 Lx, r1 x = r2 x) := by
+    (∀ T > 0, ∀ jstar : ℝ, ∀ ρ gradρ j,
+      IsOpenPeriodicBase Ωp Lx T D0 ρa ρb jstar ρ gradρ j →
+      LionsMagenesChainRuleOT6 Ωp Lx T ρa ρb ρ gradρ j →
+      let ρin : ℝ := if 0 ≤ jstar then ρa else ρb
+      D0 * Ap * |jstar| / (cσ * ρin) - Ap * D0 ^ 2 * Real.pi ^ 2 / (4 * cσ * Lx) ≤
+        openPeriodicAction Ωp Lx T D0 cσ ρ gradρ j) ∧
+    (∀ jstar : ℝ,
+      (∀ T > 0,
+        openPeriodicRate Ωp Lx T D0 cσ ρa ρb jstar = Ap * open1DRate Lx D0 cσ ρa ρb jstar ∧
+        openPeriodicRate Ωp Lx T D0 cσ ρa ρb jstar = openStaticRate Ωp Lx D0 cσ ρa ρb jstar) ∧
+      openStaticRate Ωp Lx D0 cσ ρa ρb jstar = Ap * open1DRate Lx D0 cσ ρa ρb jstar ∧
+      Tendsto (fun T : ℝ => openPeriodicRate Ωp Lx T D0 cσ ρa ρb jstar) atTop
+        (𝓝 (Ap * open1DRate Lx D0 cσ ρa ρb jstar)) ∧
+      (∃ r r' : ℝ → ℝ,
+        r 0 = ρa ∧ r Lx = ρb ∧
+        (∀ x ∈ Set.Icc 0 Lx, 0 < r x) ∧
+        (∀ x ∈ Set.Icc 0 Lx, HasDerivAt r (r' x) x) ∧
+        ContinuousOn r' (Set.Icc 0 Lx) ∧
+        IsOpen1DAdmissible Lx D0 ρa ρb jstar r r' ∧
+        open1DAction Lx D0 cσ jstar r r' = open1DRate Lx D0 cσ ρa ρb jstar) ∧
+      (∀ r1 r1' r2 r2' : ℝ → ℝ,
+        IsOpen1DAdmissible Lx D0 ρa ρb jstar r1 r1' →
+        IsOpen1DAdmissible Lx D0 ρa ρb jstar r2 r2' →
+        open1DAction Lx D0 cσ jstar r1 r1' = open1DRate Lx D0 cσ ρa ρb jstar →
+        open1DAction Lx D0 cσ jstar r2 r2' = open1DRate Lx D0 cσ ρa ρb jstar →
+        ∀ x ∈ Set.Icc 0 Lx, r1 x = r2 x) ∧
+      (∀ T > 0,
+        ∀ (AdmS : (ℝ × E2 → ℝ) → (ℝ × E2 → Fin 3 → ℝ) → (ℝ × E2 → Fin 3 → ℝ) → Prop)
+          (AdmP : (ℝ × ℝ × E2 → ℝ) → (ℝ × ℝ × E2 → Fin 3 → ℝ) → (ℝ × ℝ × E2 → Fin 3 → ℝ) → Prop),
+        (∀ r r', IsOpen1DAdmissible Lx D0 ρa ρb jstar r r' →
+          AdmS (fun p => r p.1) (fun p i => if i = 0 then r' p.1 else 0)
+            (fun _ i => if i = 0 then jstar else 0)) →
+        (∀ ρ gradρ j, AdmS ρ gradρ j →
+          AdmP (fun p => ρ (p.1, p.2.2)) (fun p => gradρ (p.1, p.2.2)) (fun p => j (p.1, p.2.2))) →
+        (∀ ρ gradρ j, AdmP ρ gradρ j →
+          IsOpenPeriodicBase Ωp Lx T D0 ρa ρb jstar ρ gradρ j ∧
+          LionsMagenesChainRuleOT6 Ωp Lx T ρa ρb ρ gradρ j) →
+        sInf {a : ℝ | ∃ ρ gradρ j, AdmP ρ gradρ j ∧ a = openPeriodicAction Ωp Lx T D0 cσ ρ gradρ j} =
+          Ap * open1DRate Lx D0 cσ ρa ρb jstar ∧
+        sInf {a : ℝ | ∃ ρ gradρ j, AdmS ρ gradρ j ∧ a = openStaticAction Ωp Lx D0 cσ ρ gradρ j} =
+          Ap * open1DRate Lx D0 cσ ρa ρb jstar)) ∧
+    (∀ jstar : ℝ, D0 * |ρa - ρb| / Lx < |jstar| →
+      let ρin : ℝ := if 0 ≤ jstar then ρa else ρb
+      let ρm : ℝ := (ρa + ρb) / 2 + |jstar| * Lx / (2 * D0)
+      D0 * Ap * |jstar| / (cσ * ρin) - Ap * D0 ^ 2 * Real.pi ^ 2 / (4 * cσ * Lx) ≤
+        openStaticRate Ωp Lx D0 cσ ρa ρb jstar ∧
+      openStaticRate Ωp Lx D0 cσ ρa ρb jstar ≤
+        Ap * ((D0 * |jstar| / cσ) * (ρin⁻¹ - ρm⁻¹)) ∧
+      openStaticRate Ωp Lx D0 cσ ρa ρb jstar < D0 * Ap * |jstar| / (cσ * ρin)) ∧
+    Tendsto (fun j' : ℝ => openStaticRate Ωp Lx D0 cσ ρa ρb j' / j') atTop
+      (𝓝 (D0 * Ap / (cσ * ρa))) ∧
+    Tendsto (fun j' : ℝ => openStaticRate Ωp Lx D0 cσ ρa ρb j' / |j'|) atBot
+      (𝓝 (D0 * Ap / (cσ * ρb))) := by
   sorry
 /-- **Theorem 2(4c).** Explicit 1D family `(ρ_M, j_M)` with boundary, lower-bound (for `M ≥ 0`), continuity-derivative, instantaneous mean-current, and reduced-integral vanishing checks (does not establish smoothness or identify the reduced integral with the original action via spatial density derivative). This uses only positive parameters `Lx, Ap, T, D0, cσ, ρa, ρb > 0`. -/
 theorem s107_thm2_part4c_free_endpoint_collapse

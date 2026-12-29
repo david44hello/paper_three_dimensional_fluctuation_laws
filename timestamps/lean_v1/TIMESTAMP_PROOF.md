@@ -43,8 +43,11 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 
 ## How Anyone Can Independently Verify This Proof
 
+*(Historical snapshot: the `lean/` tree was updated in a later commit. To verify these `lean_v1` checksums against the exact certified files from the original Lean landing, first check out commit `e15bcc1508765ac47e7b111cfb6315019bce0227`:)*
+
 1. **Check that the artifact files match the signed manifest:**
    ```bash
+   git checkout e15bcc1508765ac47e7b111cfb6315019bce0227
    (cd ../.. && sha256sum -c timestamps/lean_v1/SHA256SUMS.txt)
    ```
 2. **Verify the OpenTimestamps Bitcoin proof (no installation required):**

@@ -15,8 +15,15 @@ Macroscopic Fluctuation Theory assigns a cost to every rare current in a diffusi
 - `paper/three_dimensional_fluctuation_laws_v1.pdf`: the paper (v1, 37 pages).
 - `paper/three_dimensional_fluctuation_laws_v1.tex`: its LaTeX source.
 - `paper/fig1_multiterminal_enclosures.pdf, paper/fig2_filamentation_szego_log_collapse.pdf, paper/fig3_uv_droplet_and_open_dirichlet.pdf, paper/fig4_curled_drive_and_anisotropic_dual.pdf`: the figures.
-- `lean/`: Lean 4.37.1 formalization of 17 compared results concerning portions of Theorems 1–5 of the paper.
+- `lean/`: Lean 4.37.1 partial formalization of 17 compared statements concerning portions of Theorems 1–5 of the paper.
 - `SHA256SUMS`: checksums of the files.
+
+## Lean 4 verification
+
+Lean 4 and nanoda checked 17 compared statements concerning portions of Theorems 1–5 of version 1 of the paper, and Comparator matched each proof to its stated Lean declaration. This is a partial formalization (none of the five printed main theorems is proved in full from first-principles 3D PDE admissibility alone): 1 statement (the reduced free-endpoint family in Theorem 2(4c)) is direct in its stated scope and 16 are conditional, with 14 of those conditional declarations taking explicit steps of this paper's own proof as hypotheses. For the open tube between reservoirs in Theorem 2(4a–4b), Lean proves the rate equalities, existence and uniqueness of the minimizing one-dimensional static profile, and asymptotic slopes for the stated insulating-wall classes given the external mixed-boundary nonlinear wall chain rule (without instantiating a separate flat-torus class). See [lean/WHAT_TO_READ.md](lean/WHAT_TO_READ.md) for all assumptions, declarations, and scope limits.
+
+- Lean 4 source: https://github.com/david44hello/paper_three_dimensional_fluctuation_laws/tree/main/lean (checked with `lake comparator` and `nanoda`).
+- Local verification (from `lean/`): `lake build MFT3DLaws RegistryChallenge RegistrySolution && lake env lean PrintAxioms.lean && lake --no-cache comparator`.
 
 ## License
 
@@ -29,7 +36,8 @@ Macroscopic Fluctuation Theory assigns a cost to every rare current in a diffusi
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
 - **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_three_dimensional_fluctuation_laws/blob/main/timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](https://github.com/david44hello/paper_three_dimensional_fluctuation_laws/blob/main/timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-29 09:05:34 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #982142** (`2026-12-29 09:42:40 UTC`)
-- **`lean_v1`** — [`timestamps/lean_v1/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_three_dimensional_fluctuation_laws/blob/main/timestamps/lean_v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/lean_v1/SHA256SUMS.txt`](https://github.com/david44hello/paper_three_dimensional_fluctuation_laws/blob/main/timestamps/lean_v1/SHA256SUMS.txt) (22 files in `lean/`) | RFC 3161 (DigiCert): `2026-12-29 12:34:23 UTC` (verified) | Bitcoin (OpenTimestamps): submitted (confirmation pending)
+- **`lean_v1`** — [`timestamps/lean_v1/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_three_dimensional_fluctuation_laws/blob/main/timestamps/lean_v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/lean_v1/SHA256SUMS.txt`](https://github.com/david44hello/paper_three_dimensional_fluctuation_laws/blob/main/timestamps/lean_v1/SHA256SUMS.txt) (22 files in `lean/`, historical snapshot at commit `e15bcc15`) | RFC 3161 (DigiCert): `2026-12-29 12:34:23 UTC` (verified) | Bitcoin (OpenTimestamps): submitted (confirmation pending)
+- **`lean_v2`** — [`timestamps/lean_v2/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_three_dimensional_fluctuation_laws/blob/main/timestamps/lean_v2/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/lean_v2/SHA256SUMS.txt`](https://github.com/david44hello/paper_three_dimensional_fluctuation_laws/blob/main/timestamps/lean_v2/SHA256SUMS.txt) (24 files in `lean/`) | RFC 3161 (DigiCert): `2026-12-29 17:07:36 UTC` (verified) | Bitcoin (OpenTimestamps): submitted (confirmation pending)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
 

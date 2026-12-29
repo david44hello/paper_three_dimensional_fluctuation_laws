@@ -58,3 +58,4 @@ public import MFT3DLaws.Witnesses
 #print axioms MFT3DLaws.multiTerminalEllipticOT1_unitCube
 #print axioms MFT3DLaws.weightedHodgeOT2_unitCube
 #print axioms MFT3DLaws.nonzero_smooth_bump_unitCube3
+#print axioms MFT3DLaws.lionsMagenesChainRuleOT6_unitSquare2

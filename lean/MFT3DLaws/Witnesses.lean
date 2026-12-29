@@ -6,6 +6,8 @@ public import MFT3DLaws.LinearAlgebra
 public import MFT3DLaws.Theorem1
 public import MFT3DLaws.Theorem2Static
 public import MFT3DLaws.Theorem2Dynamic
+public import MFT3DLaws.OpenReservoirH1
+public import MFT3DLaws.OpenReservoir3D
 public import MFT3DLaws.Theorem3
 public import MFT3DLaws.Theorem4
 public import MFT3DLaws.Theorem5
@@ -1624,6 +1626,45 @@ theorem nonzero_smooth_bump_unitCube3 :
         ENNReal.toReal_ofReal (by positivity)]
       positivity
     linarith
+
+/-- **Concrete witness of `LionsMagenesChainRuleOT6` + `IsOpenPeriodicAdmissible` on `unitSquare2`**
+(`L_x = T = D_0 = ρ_a = ρ_b = j_* = 1`, `ρ ≡ 1`, `∇ρ ≡ 0`, `j ≡ (1, 0, 0)`), certifying that the
+pure cited nonlinear chain rule hypothesis of `s107_thm2_part4_open_reservoir_restoration` is
+non-vacuous on an explicit 3D open tube. -/
+theorem lionsMagenesChainRuleOT6_unitSquare2 :
+    let ρ : ℝ × ℝ × E2 → ℝ := fun _ => 1
+    let gradρ : ℝ × ℝ × E2 → Fin 3 → ℝ := fun _ _ => 0
+    let j : ℝ × ℝ × E2 → Fin 3 → ℝ := fun _ i => if i = 0 then 1 else 0
+    IsOpenPeriodicAdmissible unitSquare2 1 1 1 1 1 1 ρ gradρ j ∧
+    LionsMagenesChainRuleOT6 unitSquare2 1 1 1 1 ρ gradρ j := by
+  intro ρ gradρ j
+  have h1d : IsOpen1DAdmissible 1 1 1 1 1 (fun _ => 1) (fun _ => 0) :=
+    smooth_1d_isOpen1DAdmissible zero_lt_one rfl rfl (fun _ _ => zero_lt_one)
+      (fun x _ => hasDerivAt_const x 1) continuousOn_const
+  have hΩfin : volume unitSquare2 ≠ ⊤ := by rw [volume_unitSquare2]; simp
+  have hst := (open1D_lift_to_static (cσ := 1) zero_lt_one measurableSet_unitSquare2 hΩfin h1d).1
+  have hper := (openStatic_to_periodic (cσ := 1) zero_lt_one zero_lt_one
+    measurableSet_unitSquare2 hΩfin hst).1
+  refine ⟨?_, ?_⟩
+  · convert hper using 1
+    funext p i; simp [gradρ]
+  · intro Hr Hxr Hrr h0 h1 hHxr _ hHxr_cont _ _
+    have hpt : ∀ p : ℝ × ℝ × E2,
+        j p 0 * Hxr p.1 (ρ p) + Hrr p.1 (ρ p) * vecDot (j p) (gradρ p) = Hxr p.1 1 * (1 : ℝ) := by
+      intro p; unfold vecDot; simp [j, gradρ, ρ]
+    simp_rw [hpt]
+    unfold openSpaceTimeMeasure
+    have hcont1 : ContinuousOn (fun x => Hxr x 1) (Set.Icc 0 1) :=
+      hHxr_cont.comp (continuousOn_id.prodMk continuousOn_const)
+        (fun x hx => ⟨hx, zero_le_one⟩)
+    rw [integral_prod_mul (f := fun x => Hxr x 1) (g := fun _ : ℝ × E2 => (1 : ℝ))]
+    have hftc : (∫ x in Set.Ioc (0 : ℝ) 1, Hxr x 1) = 0 := by
+      rw [← intervalIntegral.integral_of_le zero_le_one,
+        intervalIntegral.integral_eq_sub_of_hasDerivAt
+          (fun x hx => hHxr x (by rwa [Set.uIcc_of_le zero_le_one] at hx) 1 zero_le_one)
+          (hcont1.intervalIntegrable_of_Icc zero_le_one),
+        h1, h0, sub_self]
+    rw [hftc, zero_mul]
 
 end MFT3DLaws
 

@@ -477,6 +477,191 @@ def dipoleSusceptibilityMatrix (Ω : Set E3) (B : E3 → Matrix (Fin 3) (Fin 3) 
 def dipoleGramMatrix (Ω : Set E3) (v : Fin 3 → E3 → Fin 3 → ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=
   Matrix.of fun k l => ∫ x in Ω, vecDot (v k x) (v l x)
 
+/-! ## 5. Open-Reservoir 3D KMP Admissible Spaces, Cost Sets, and Pure OT-6 Chain Rule (Theorem 2(4)) -/
+
+/-- One-dimensional Sobolev space `H¹(0, L_x)` via the absolutely continuous representative
+`r(x) = ρ_a + ∫_0^x r'(s) ds` with weak derivative `r' ∈ L²(0, L_x)` and Dirichlet endpoints
+`r(0) = ρ_a`, `r(L_x) = ρ_b`. -/
+def IsH1_1D (Lx ρa ρb : ℝ) (r r' : ℝ → ℝ) : Prop :=
+  MemLp r' 2 (volume.restrict (Set.Ioc 0 Lx)) ∧
+  (∀ x ∈ Set.Icc 0 Lx, r x = ρa + ∫ s in (0 : ℝ)..x, r' s) ∧
+  r Lx = ρb
+
+/-- 1D open-reservoir KMP action per unit cross-sectional area:
+`F_{1D}[r] = (1 / (4 c_σ)) ∫_0^{L_x} (j_* + D_0 r'(x))² / r(x)² dx`. -/
+def open1DAction (Lx D0 cσ jstar : ℝ) (r r' : ℝ → ℝ) : ℝ :=
+  (1 / (4 * cσ)) * ∫ x in Set.Ioc 0 Lx, (jstar + D0 * r' x) ^ 2 / r x ^ 2
+
+/-- 1D admissible profile `r ∈ H¹(0, L_x)` with `r > 0` a.e. (no `essinf r > 0` assumption),
+Dirichlet endpoints `r(0) = ρ_a`, `r(L_x) = ρ_b`, and finite 1D KMP action. -/
+def IsOpen1DAdmissible (Lx D0 ρa ρb jstar : ℝ) (r r' : ℝ → ℝ) : Prop :=
+  IsH1_1D Lx ρa ρb r r' ∧
+  (∀ᵐ x ∂volume.restrict (Set.Ioc 0 Lx), 0 < r x) ∧
+  Integrable (fun x : ℝ => (jstar + D0 * r' x) ^ 2 / r x ^ 2)
+    (volume.restrict (Set.Ioc 0 Lx))
+
+/-- Concrete 1D KMP static cost set (per unit cross-sectional area) for Theorem 2(4). -/
+def open1DCostSet (Lx D0 cσ ρa ρb jstar : ℝ) : Set ℝ :=
+  {a : ℝ | ∃ r r' : ℝ → ℝ,
+    IsOpen1DAdmissible Lx D0 ρa ρb jstar r r' ∧
+    a = open1DAction Lx D0 cσ jstar r r'}
+
+/-- Exact 1D open-reservoir KMP rate function `Φ_{1D}^{open,KMP}(j_*)`. -/
+def open1DRate (Lx D0 cσ ρa ρb jstar : ℝ) : ℝ :=
+  sInf (open1DCostSet Lx D0 cσ ρa ρb jstar)
+
+/-- Spatial product measure on the open 3D tube `(0, L_x] × Ω_⊥`. -/
+def openSpaceMeasure (Lx : ℝ) (Ωp : Set E2) : Measure (ℝ × E2) :=
+  (volume.restrict (Set.Ioc 0 Lx)).prod (volume.restrict Ωp)
+
+/-- Space-time product measure on `(0, L_x] × ((0, T] × Ω_⊥)`. -/
+def openSpaceTimeMeasure (Lx T : ℝ) (Ωp : Set E2) : Measure (ℝ × ℝ × E2) :=
+  (volume.restrict (Set.Ioc 0 Lx)).prod
+    ((volume.restrict (Set.Ioc 0 T)).prod (volume.restrict Ωp))
+
+/-- Static 3D open-reservoir KMP action `(1 / (4 c_σ)) ∫_{(0, L_x] × Ω_⊥} |j + D_0 ∇ρ|² / ρ²`. -/
+def openStaticAction (Ωp : Set E2) (Lx D0 cσ : ℝ)
+    (ρ : ℝ × E2 → ℝ) (gradρ j : ℝ × E2 → Fin 3 → ℝ) : ℝ :=
+  (1 / (4 * cσ)) * ∫ p,
+    vecNormSq (fun i => j p i + D0 * gradρ p i) / (ρ p) ^ 2 ∂openSpaceMeasure Lx Ωp
+
+/-- Time-periodic 3D open-reservoir KMP action rate
+`(1 / (4 c_σ T)) ∫_{(0, L_x] × (0, T] × Ω_⊥} |j + D_0 ∇ρ|² / ρ²`. -/
+def openPeriodicAction (Ωp : Set E2) (Lx T D0 cσ : ℝ)
+    (ρ : ℝ × ℝ × E2 → ℝ) (gradρ j : ℝ × ℝ × E2 → Fin 3 → ℝ) : ℝ :=
+  (1 / (4 * cσ * T)) * ∫ p,
+    vecNormSq (fun i => j p i + D0 * gradρ p i) / (ρ p) ^ 2 ∂openSpaceTimeMeasure Lx T Ωp
+
+/-- Genuine distributional 3D weak gradient `∇u = g` on the open tube `(0, L_x) × Ω_⊥`
+against `C_c^∞((0, L_x) × Ω_⊥)` test functions (binding all three components `∂_x, ∂_{y₁}, ∂_{y₂}`). -/
+def HasOpenWeakGrad3D (Ωp : Set E2) (Lx : ℝ)
+    (u : ℝ × E2 → ℝ) (g : ℝ × E2 → Fin 3 → ℝ) : Prop :=
+  ∀ (φ : ℝ × E2 → ℝ),
+    ContDiff ℝ ∞ φ → HasCompactSupport φ → tsupport φ ⊆ Set.Ioo 0 Lx ×ˢ Ωp →
+    ((∫ p, u p * fderiv ℝ φ p (1, 0) ∂openSpaceMeasure Lx Ωp) =
+      -(∫ p, g p 0 * φ p ∂openSpaceMeasure Lx Ωp)) ∧
+    (∀ k : Fin 2,
+      (∫ p, u p * fderiv ℝ φ p (0, EuclideanSpace.single k 1) ∂openSpaceMeasure Lx Ωp) =
+        -(∫ p, g p k.succ * φ p ∂openSpaceMeasure Lx Ωp))
+
+/-- Spatial test function vanishing on the Dirichlet end-caps `x = 0` and `x = L_x`,
+with all three gradient components bound by genuine directional derivatives `(∂_x φ, ∂_{y₁} φ, ∂_{y₂} φ)`. -/
+def IsOpenSpatialTest (Ωp : Set E2) (Lx : ℝ)
+    (φ : ℝ × E2 → ℝ) (gradφ : ℝ × E2 → Fin 3 → ℝ) : Prop :=
+  (∀ y ∈ Ωp, φ (0, y) = 0 ∧ φ (Lx, y) = 0) ∧
+  (∀ x ∈ Set.Icc 0 Lx, ∀ y ∈ Ωp,
+    HasDerivAt (fun ξ => φ (ξ, y)) (gradφ (x, y) 0) x ∧
+    ∀ k : Fin 2,
+      HasDerivAt (fun s : ℝ => φ (x, y + s • EuclideanSpace.single k 1))
+        (gradφ (x, y) k.succ) 0) ∧
+  (∀ y ∈ Ωp, ContinuousOn (fun ξ => gradφ (ξ, y) 0) (Set.Icc 0 Lx)) ∧
+  (∀ i : Fin 3, MemLp (fun p => gradφ p i) 2 (openSpaceMeasure Lx Ωp))
+
+/-- Space-time `T`-periodic test function vanishing on the Dirichlet end-caps `x = 0, L_x`. -/
+def IsOpenPeriodicTest (Ωp : Set E2) (Lx T : ℝ)
+    (φ φt : ℝ × ℝ × E2 → ℝ) (gradφ : ℝ × ℝ × E2 → Fin 3 → ℝ) : Prop :=
+  (∀ x ∈ Set.Icc 0 Lx, ∀ y ∈ Ωp, φ (x, T, y) = φ (x, 0, y)) ∧
+  (∀ x ∈ Set.Icc 0 Lx, ∀ t ∈ Set.Icc 0 T, ∀ y ∈ Ωp,
+    HasDerivAt (fun τ => φ (x, τ, y)) (φt (x, t, y)) t) ∧
+  (∀ x ∈ Set.Icc 0 Lx, ∀ y ∈ Ωp, ContinuousOn (fun τ => φt (x, τ, y)) (Set.Icc 0 T)) ∧
+  MemLp φt 2 (openSpaceTimeMeasure Lx T Ωp) ∧
+  (∀ t ∈ Set.Ioc 0 T,
+    IsOpenSpatialTest Ωp Lx (fun xy => φ (xy.1, t, xy.2)) (fun xy => gradφ (xy.1, t, xy.2))) ∧
+  (∀ i : Fin 3, MemLp (fun p => gradφ p i) 2 (openSpaceTimeMeasure Lx T Ωp))
+
+/-- Static 3D admissible pair `(ρ, ∇ρ, j)` on the open tube `(0, L_x] × Ω_⊥` with
+`ρ > 0` a.e. (no `essinf ρ > 0`), `ρ, ∇ρ, j ∈ L²`, genuine 3D weak gradient `∇ρ`,
+finite KMP action, a.e. axial `H¹(0, L_x)` fibers with Dirichlet endpoints `(ρ_a, ρ_b)`,
+mean axial current `L_x A_⊥ j_*`, and weak divergence-free no-wall-flux condition
+`∫ j · ∇φ = 0` against Dirichlet tests. -/
+def IsOpenStaticAdmissible (Ωp : Set E2) (Lx D0 ρa ρb jstar : ℝ)
+    (ρ : ℝ × E2 → ℝ) (gradρ j : ℝ × E2 → Fin 3 → ℝ) : Prop :=
+  (∀ᵐ p ∂openSpaceMeasure Lx Ωp, 0 < ρ p) ∧
+  MemLp ρ 2 (openSpaceMeasure Lx Ωp) ∧
+  (∀ i : Fin 3, MemLp (fun p => gradρ p i) 2 (openSpaceMeasure Lx Ωp)) ∧
+  HasOpenWeakGrad3D Ωp Lx ρ gradρ ∧
+  (∀ i : Fin 3, MemLp (fun p => j p i) 2 (openSpaceMeasure Lx Ωp)) ∧
+  Integrable (fun p => vecNormSq (fun i => j p i + D0 * gradρ p i) / (ρ p) ^ 2)
+    (openSpaceMeasure Lx Ωp) ∧
+  (∀ᵐ y ∂volume.restrict Ωp,
+    IsH1_1D Lx ρa ρb (fun x => ρ (x, y)) (fun x => gradρ (x, y) 0)) ∧
+  (∫ p, j p 0 ∂openSpaceMeasure Lx Ωp) = Lx * volume.real Ωp * jstar ∧
+  (∀ φ gradφ, IsOpenSpatialTest Ωp Lx φ gradφ →
+    (∫ p, vecDot (j p) (gradφ p) ∂openSpaceMeasure Lx Ωp) = 0)
+
+/-- Core regularity, positivity, interior 3D weak gradient, axial `H¹(0, L_x)` Dirichlet traces,
+finite KMP action, and space-time mean axial current shared by BOTH insulating-wall open tubes
+and flat-torus `𝕋²` cross-sections (does not restrict transverse boundary fluxes on `∂Ω_⊥`, so
+constant transverse torus currents `(j_*, c_1, c_2)` belong to this class). -/
+def IsOpenPeriodicBase (Ωp : Set E2) (Lx T D0 ρa ρb jstar : ℝ)
+    (ρ : ℝ × ℝ × E2 → ℝ) (gradρ j : ℝ × ℝ × E2 → Fin 3 → ℝ) : Prop :=
+  (∀ᵐ p ∂openSpaceTimeMeasure Lx T Ωp, 0 < ρ p) ∧
+  MemLp ρ 2 (openSpaceTimeMeasure Lx T Ωp) ∧
+  (∀ i : Fin 3, MemLp (fun p => gradρ p i) 2 (openSpaceTimeMeasure Lx T Ωp)) ∧
+  (∀ᵐ t ∂volume.restrict (Set.Ioc 0 T),
+    HasOpenWeakGrad3D Ωp Lx (fun xy => ρ (xy.1, t, xy.2)) (fun xy => gradρ (xy.1, t, xy.2))) ∧
+  (∀ i : Fin 3, MemLp (fun p => j p i) 2 (openSpaceTimeMeasure Lx T Ωp)) ∧
+  Integrable (fun p => vecNormSq (fun i => j p i + D0 * gradρ p i) / (ρ p) ^ 2)
+    (openSpaceTimeMeasure Lx T Ωp) ∧
+  (∀ᵐ ty ∂((volume.restrict (Set.Ioc 0 T)).prod (volume.restrict Ωp)),
+    IsH1_1D Lx ρa ρb (fun x => ρ (x, ty)) (fun x => gradρ (x, ty) 0)) ∧
+  (1 / T) * (∫ p, j p 0 ∂openSpaceTimeMeasure Lx T Ωp) = Lx * volume.real Ωp * jstar
+
+/-- Time-periodic 3D admissible trajectory `(ρ, ∇ρ, j)` on an insulating-wall open tube
+`(0, L_x] × (0, T] × Ω_⊥` with `IsOpenPeriodicBase` and weak `T`-periodic continuity
+`∫ (ρ ∂_t φ + j · ∇φ) = 0` against Dirichlet-end-cap tests (`j · n_⊥ = 0` on `∂Ω_⊥`). -/
+def IsOpenPeriodicAdmissible (Ωp : Set E2) (Lx T D0 ρa ρb jstar : ℝ)
+    (ρ : ℝ × ℝ × E2 → ℝ) (gradρ j : ℝ × ℝ × E2 → Fin 3 → ℝ) : Prop :=
+  IsOpenPeriodicBase Ωp Lx T D0 ρa ρb jstar ρ gradρ j ∧
+  (∀ φ φt gradφ, IsOpenPeriodicTest Ωp Lx T φ φt gradφ →
+    (∫ p, (ρ p * φt p + vecDot (j p) (gradφ p)) ∂openSpaceTimeMeasure Lx T Ωp) = 0)
+
+/-- Concrete static 3D open-reservoir KMP cost set `S_{AP}(j_*)` (insulating walls). -/
+def openStaticCostSet (Ωp : Set E2) (Lx D0 cσ ρa ρb jstar : ℝ) : Set ℝ :=
+  {a : ℝ | ∃ (ρ : ℝ × E2 → ℝ) (gradρ j : ℝ × E2 → Fin 3 → ℝ),
+    IsOpenStaticAdmissible Ωp Lx D0 ρa ρb jstar ρ gradρ j ∧
+    a = openStaticAction Ωp Lx D0 cσ ρ gradρ j}
+
+/-- Exact static 3D Additivity Principle rate function `Φ_{AP}^{open,3D,KMP}(j_*)` (insulating walls). -/
+def openStaticRate (Ωp : Set E2) (Lx D0 cσ ρa ρb jstar : ℝ) : ℝ :=
+  sInf (openStaticCostSet Ωp Lx D0 cσ ρa ρb jstar)
+
+/-- Concrete `T`-periodic 3D open-reservoir KMP cost set `S_T(j_*)` (insulating walls). -/
+def openPeriodicCostSet (Ωp : Set E2) (Lx T D0 cσ ρa ρb jstar : ℝ) : Set ℝ :=
+  {a : ℝ | ∃ (ρ : ℝ × ℝ × E2 → ℝ) (gradρ j : ℝ × ℝ × E2 → Fin 3 → ℝ),
+    IsOpenPeriodicAdmissible Ωp Lx T D0 ρa ρb jstar ρ gradρ j ∧
+    a = openPeriodicAction Ωp Lx T D0 cσ ρ gradρ j}
+
+/-- Exact finite-period 3D open-reservoir KMP rate function `(1/T) inf_{T-per.} I_{[0,T]}`
+(insulating walls). -/
+def openPeriodicRate (Ωp : Set E2) (Lx T D0 cσ ρa ρb jstar : ℝ) : ℝ :=
+  sInf (openPeriodicCostSet Ωp Lx T D0 cσ ρa ρb jstar)
+
+/-- **OT-6 (Nonlinear `T`-periodic parabolic chain rule for mixed-boundary open tubes;
+Brézis 1973 Lemma 3.3 for convex subdifferentials in `V = H¹_0,x` / `V'` applied to
+`H(x, r) + C (r - b)² / 2` and `C (r - b)² / 2` with `C > sup |H_{rr}|`, alongside the
+Lions–Magenes Hilbert-space framework, Evans 2010 §5.9.2 Thm 3).**
+For a `T`-periodic trajectory `(ρ, ∇ρ, j)` on `(0, L_x] × (0, T] × Ω_⊥` with Dirichlet end-caps
+`(ρ_a, ρ_b)` and zero net transverse boundary flux (insulating walls or flat torus `𝕋²`), and any
+smooth potential `H(x, r)` (specified by its `r`-derivative `H_r` and bounded continuous second
+partials `H_{xr}, H_{rr}` on `[0, L_x] × [0, ∞)`) whose test function `ψ = H_r(x, ρ)` vanishes on
+the Dirichlet end-caps `H_r(0, ρ_a) = H_r(L_x, ρ_b) = 0`, `T`-periodicity gives
+`0 = ∫ [H(x, ρ(T)) - H(x, ρ(0))] = ∫_0^T ⟨∂_t ρ, ψ⟩ dt = ∫ (j_x H_{xr} + H_{rr} j · ∇ρ)`.
+No paper-specific slice function `f_δ`, flux endpoint, or logarithmic identity is assumed here;
+all of those are proved in Lean from this general nonlinear chain rule and admissibility. -/
+def LionsMagenesChainRuleOT6 (Ωp : Set E2) (Lx T ρa ρb : ℝ)
+    (ρ : ℝ × ℝ × E2 → ℝ) (gradρ j : ℝ × ℝ × E2 → Fin 3 → ℝ) : Prop :=
+  ∀ (Hr Hxr Hrr : ℝ → ℝ → ℝ),
+    Hr 0 ρa = 0 → Hr Lx ρb = 0 →
+    (∀ x ∈ Set.Icc 0 Lx, ∀ r ≥ 0, HasDerivAt (fun ξ => Hr ξ r) (Hxr x r) x) →
+    (∀ x ∈ Set.Icc 0 Lx, ∀ r ≥ 0, HasDerivAt (fun s => Hr x s) (Hrr x r) r) →
+    ContinuousOn (fun q : ℝ × ℝ => Hxr q.1 q.2) (Set.Icc 0 Lx ×ˢ Set.Ici 0) →
+    ContinuousOn (fun q : ℝ × ℝ => Hrr q.1 q.2) (Set.Icc 0 Lx ×ˢ Set.Ici 0) →
+    (∃ M : ℝ, ∀ x ∈ Set.Icc 0 Lx, ∀ r ≥ 0, |Hxr x r| ≤ M ∧ |Hrr x r| ≤ M) →
+    (∫ p,
+      (j p 0 * Hxr p.1 (ρ p) + Hrr p.1 (ρ p) * vecDot (j p) (gradρ p))
+      ∂openSpaceTimeMeasure Lx T Ωp) = 0
+
 end MFT3DLaws
 
 end
